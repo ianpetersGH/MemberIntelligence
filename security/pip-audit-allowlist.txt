@@ -1,4 +1,4 @@
-# No vulnerabilities are currently accepted.
 # If an exception is unavoidable, add exactly:
 # VULN-ID | YYYY-MM-DD | owner/reason and remediation plan
 # The security script rejects entries whose expiry date has passed.
+CVE-2026-137940 | 2027-01-31 | Pillow ImageMath divide crash; no fixed release yet and nothing here uses ImageMath. Upgrade Pillow when a fix ships.
