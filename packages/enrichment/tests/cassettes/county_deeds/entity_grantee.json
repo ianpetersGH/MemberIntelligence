@@ -1,0 +1,123 @@
+[
+  {
+    "request": {
+      "method": "POST",
+      "path": "/SALESWEBUC/fetchSalesWebData",
+      "body": {
+        "data": {
+          "counties": [
+            "990000"
+          ],
+          "munis": [],
+          "schools": [],
+          "criterias": [
+            {
+              "fieldName": "taxMapId",
+              "operator": "BEGIN_WITH",
+              "value": "204.-2-19"
+            }
+          ],
+          "sortBy": [],
+          "offset": 0,
+          "limit": 200
+        }
+      }
+    },
+    "response": {
+      "status": 200,
+      "json": {
+        "status": "success",
+        "app": {
+          "data": {
+            "oServiceResponse": {
+              "status": "SUCCESS",
+              "fullLength": 1,
+              "salesWebList": [
+                {
+                  "saleTranNmbr": 2099000102,
+                  "saleDt": "2023-04-02T04:00:00Z[UTC]",
+                  "salePriceAmt": 2650000,
+                  "buyerFirstName": "",
+                  "buyerLastName": "HEMLOCK RIDGE HOLDINGS LLC",
+                  "sellerFirstName": "ROY",
+                  "sellerLastName": "VANDERBECK",
+                  "swisCd": "992200",
+                  "swisCo": "99",
+                  "swisMuniCd": "",
+                  "printKey": "204.-2-19",
+                  "stNmbr": "44",
+                  "stName": "KLEIN AVE",
+                  "zipCd": "",
+                  "bookNmbr": 449,
+                  "pageNmbr": 645,
+                  "rptTypeCd": "1",
+                  "rollYr": 2023
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/SALESWEBUC/fetchSalesWebData",
+      "body": {
+        "data": {
+          "counties": [
+            "990000"
+          ],
+          "munis": [],
+          "schools": [],
+          "criterias": [
+            {
+              "fieldName": "buyer",
+              "value": "Quill"
+            }
+          ],
+          "sortBy": [],
+          "offset": 0,
+          "limit": 200
+        }
+      }
+    },
+    "response": {
+      "status": 200,
+      "json": {
+        "status": "success",
+        "app": {
+          "data": {
+            "oServiceResponse": {
+              "status": "SUCCESS",
+              "fullLength": 1,
+              "salesWebList": [
+                {
+                  "saleTranNmbr": 2099000103,
+                  "saleDt": "2022-02-01T05:00:00Z[UTC]",
+                  "salePriceAmt": 1,
+                  "buyerFirstName": "",
+                  "buyerLastName": "QUILL FAMILY TRUST",
+                  "sellerFirstName": "DANA",
+                  "sellerLastName": "QUILL",
+                  "swisCd": "993000",
+                  "swisCo": "99",
+                  "swisMuniCd": "",
+                  "printKey": "77.-1-5",
+                  "stNmbr": "9",
+                  "stName": "BROSS RD",
+                  "zipCd": "",
+                  "bookNmbr": 808,
+                  "pageNmbr": 114,
+                  "rptTypeCd": "1",
+                  "rollYr": 2022
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+]

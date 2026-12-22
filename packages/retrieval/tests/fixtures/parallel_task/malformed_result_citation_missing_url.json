@@ -1,0 +1,23 @@
+{
+  "run": {
+    "run_id": "trun_b8427c94ceeda47f2103fba51866fecc",
+    "status": "completed"
+  },
+  "output": {
+    "type": "json",
+    "content": {
+      "full_name": "Jane Doe"
+    },
+    "basis": [
+      {
+        "field": "full_name",
+        "citations": [
+          {
+            "title": "No URL citation"
+          }
+        ],
+        "reasoning": "Citation lacks the required url."
+      }
+    ]
+  }
+}

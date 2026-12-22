@@ -1,0 +1,108 @@
+[
+  {
+    "request": {
+      "method": "POST",
+      "url": "https://county.test/SALESWEBUC/fetchSalesWebData",
+      "body": {
+        "data": {
+          "counties": [],
+          "munis": [
+            "991200",
+            "992200",
+            "992202",
+            "992205",
+            "992280",
+            "992800",
+            "993400",
+            "994800"
+          ],
+          "schools": [],
+          "criterias": [
+            {
+              "fieldName": "saleDateRange",
+              "saleFromDt": "2026-01-01",
+              "saleToDt": "2026-01-31"
+            },
+            {
+              "fieldName": "salePriceRange",
+              "rangeFrom": "1000000",
+              "rangeTo": "999999999"
+            }
+          ],
+          "sortBy": [],
+          "offset": 0,
+          "limit": 500
+        }
+      }
+    },
+    "response": {
+      "status": 200,
+      "json": {
+        "status": "success",
+        "app": {
+          "data": {
+            "oServiceResponse": {
+              "status": "SUCCESS",
+              "fullLength": 1,
+              "salesWebList": [
+                {
+                  "saleTranNmbr": "2050516040",
+                  "saleDt": "2026-01-12T05:00:00Z[UTC]",
+                  "salePriceAmt": 1500000,
+                  "buyerFirstName": "Jane",
+                  "buyerLastName": "Example",
+                  "sellerFirstName": "Prior",
+                  "sellerLastName": "Owner",
+                  "swisCd": "992800",
+                  "swisCo": "99",
+                  "printKey": "P-1",
+                  "stNmbr": "77",
+                  "stName": "SUMMIT RIDGE RD",
+                  "bookNmbr": 2026,
+                  "pageNmbr": 118
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "url": "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/MapServer/1/query",
+      "params": {
+        "f": "json",
+        "where": "PRINT_KEY IN ('P-1')",
+        "outFields": "PRINT_KEY,COUNTY_NAME,MUNI_NAME,PRIMARY_OWNER,ROLL_YR,LOC_STREET,LOC_ZIP,MAIL_ADDR,MAIL_CITY,MAIL_STATE,MAIL_ZIP",
+        "returnGeometry": "true",
+        "outSR": "4326"
+      }
+    },
+    "response": {
+      "status": 200,
+      "json": {
+        "features": [
+          {
+            "attributes": {
+              "PRINT_KEY": "P-1",
+              "MUNI_NAME": "Alderbrook",
+              "PRIMARY_OWNER": "Jane Example",
+              "ROLL_YR": 2026,
+              "LOC_STREET": "77 Summit Ridge Road",
+              "LOC_ZIP": "00041",
+              "MAIL_ADDR": "77 Summit Ridge Road",
+              "MAIL_CITY": "Alderbrook",
+              "MAIL_STATE": "NY",
+              "MAIL_ZIP": "00041"
+            },
+            "geometry": {
+              "x": -100.25,
+              "y": 40.31
+            }
+          }
+        ]
+      }
+    }
+  }
+]

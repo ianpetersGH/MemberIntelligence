@@ -1,0 +1,22 @@
+[project]
+name = "mip-orchestrator"
+version = "0.1.0"
+description = "The stage runner — ladder execution, budgets, run_state — and the `mip` CLI"
+requires-python = ">=3.12,<3.13"
+# `mip-contracts` and a YAML reader, and that is the whole list. The CLI this package ships
+# drives six components; every one of them arrives by config-named entry point, never as a
+# dependency (Architecture E.1 / E.4).
+dependencies = ["mip-contracts", "pyyaml>=6.0"]
+
+[project.scripts]
+mip = "mip_orchestrator.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mip_orchestrator"]
+
+[tool.uv.sources]
+mip-contracts = { workspace = true }

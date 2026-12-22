@@ -1,0 +1,832 @@
+# Membership Intelligence Program — operator config (MVP).
+#
+# Secrets are NOT here: allowlisted keys live in the process environment. See
+# packages/llm/README.md.
+# Store selection: a DSN in MIP_PG_DSN picks Postgres via
+# mip_store:open_store; without one the conformance-locked InMemoryStore runs
+# (fine for a one-shot `mip seed <file> --run`, but nothing persists across
+# processes — start Postgres for real work).
+#
+# The ladder is v2 (Phase 2 step 2.9), declared in full below. Until this edit the file
+# carried no `ladder:` key at all and the AppConfig default MVP ladder applied:
+# [assemble, research_deep, features, score, dossier].
+
+# Phase 8.1 activation control plane. This is reviewed desired state, not effective state:
+# an operator must explicitly apply the matching canonical-config checksum before composition can
+# authorize a capability. Plural paid_vendor/watch_feed/incident_feed capabilities are absent
+# until a real independently approved instance exists; absence is disabled.
+activation:
+  capabilities:
+    - capability: {kind: patron_crm}
+      desired_state: disabled
+    - capability: {kind: retail_ticketing}
+      desired_state: disabled
+    - capability: {kind: pms}
+      desired_state: disabled
+    - capability: {kind: access_rfid}
+      desired_state: disabled
+    - capability: {kind: new_flow_delivery}
+      desired_state: disabled
+    - capability: {kind: watch_feed, instance: current-provider-monitor}
+      desired_state: active
+
+# Phase 8.9 source/capability status registry. These are source-neutral capability keys,
+# not vendor field contracts, URLs, or credentials. Threshold-free alerts render as
+# `unconfigured`/degraded; they never disappear. Schema/completeness are boolean predicates
+# and use 0 as an explicit checked enablement marker.
+operational:
+  sources:
+    - source_id: patron_crm
+      capability: {kind: patron_crm}
+      evidence_scope: production
+      thresholds: {schema_drift: 0, completeness_regression: 0}
+    - source_id: retail_ticketing
+      capability: {kind: retail_ticketing}
+      evidence_scope: production
+      thresholds: {schema_drift: 0, completeness_regression: 0}
+    - source_id: pms
+      capability: {kind: pms}
+      evidence_scope: production
+      thresholds: {schema_drift: 0, completeness_regression: 0}
+    - source_id: access_rfid
+      capability: {kind: access_rfid}
+      evidence_scope: production
+      thresholds: {schema_drift: 0, completeness_regression: 0}
+    - source_id: new_flow_delivery
+      capability: {kind: new_flow_delivery}
+      evidence_scope: production
+      thresholds: {schema_drift: 0, completeness_regression: 0}
+
+# Issue #524: isolated retrieval-evaluation policy. Provider credentials remain
+# environment-only. Neutral tiers map to Parallel Task lite/base/pro respectively.
+retrieval:
+  enabled: true
+  default_provider: parallel
+  default_mode: research
+  default_tier: deep
+  limits:
+    repeats: 2
+    call_ceiling: 4
+    call_ceiling_money: "5.00"
+    batch_call_ceiling: 500
+    batch_ceiling_money: "50.00"
+  pricing:
+    pricing_version: parallel-task-2026-08-28
+    effective_at: "2026-08-28"
+    rows:
+      - provider: parallel
+        mode: research
+        tier: cheap
+        unit_price: "0.005"
+        billing_unit: {kind: requests, name: Parallel Task runs, per_unit_count: 1}
+      - provider: parallel
+        mode: research
+        tier: standard
+        unit_price: "0.010"
+        billing_unit: {kind: requests, name: Parallel Task runs, per_unit_count: 1}
+      - provider: parallel
+        mode: research
+        tier: deep
+        unit_price: "0.100"
+        billing_unit: {kind: requests, name: Parallel Task runs, per_unit_count: 1}
+
+# Research bench. Add about ten seeded household ids of your own (two or three deliberately
+# ambiguous) here, with facts you can vouch for as truth anchors. Keep real people out of any
+# copy of this file you publish. `mip bench` refuses before any provider call while empty.
+#
+#   roster:
+#     - household_id: hh-source-000000000000
+#       rank: 10
+#       anchor_provenance: operator
+#       truth_anchors:
+#         - {value: "Example Company", kind: proper_noun}
+bench:
+  roster: []
+  # Issue #143 controlled routing comparison. Use `mip bench --tier NAME` against three
+  # clones of the same pre-bench database snapshot; never run these arms sequentially
+  # against one writable household state.
+  tiers:
+    - name: gemini-2.5-pro
+      chain: [google/gemini-2.5-pro]
+      rank: 10
+    - name: gemini-3.1-pro
+      chain: [google/gemini-3.1-pro-preview]
+      rank: 20
+    - name: production-waterfall
+      chain: [anthropic/claude-opus-5, google/gemini-2.5-pro]
+      rank: 30
+  # The matrix is households x tiers. Each ranked run reserves the amount below before a
+  # provider call, then reconciles to measured cost. One provider call can still overshoot
+  # its reservation, so also set a spend cap with your model provider.
+  ceiling_usd_total: "20.00"
+  reserve_usd_per_run: "4.40"
+  # ASSUMPTION(Phase 4.8): the plan leaves N configurable but supplies no starting value;
+  # three citations per tier keeps the operator hand-check bounded while sampling each.
+  citation_sample_size: 3
+
+# Provider/schema outages are transient operational failures, not season-long cache
+# answers. Refusal exhaustion still keeps the full research TTL; an unavailable or mixed
+# exhausted chain is eligible for a new attempt after this shorter interval.
+research:
+  outage_recheck_hours: 24
+  # Phase 7.19 D9: makes the corrected explicit-undated contract a new F3.15 cache key.
+  # ADR-0026 §3.5 bumped it to 12-v2.5; #461 (2026-08-28) bumped it to 12-v2.6;
+  # #465 (2026-08-29) bumped it to 12-v2.7, removing domain exclusions;
+  # #589 (2026-09-07) bumped it to 12-v2.8, admitting street addresses;
+  # #616 (2026-09-08) bumped it to 12-v2.9 for typed contact and family evidence.
+  prompt_version: 12-v2.9
+  # Phase 7.17 saturated 25/25 on every Gemini run. OpenRouter currently caps its shared
+  # server-tool budget at 30, so 30 is the highest enforceable step above saturation (the
+  # issue's provisional 40 cannot be sent). Live issue #143 calls measured the 2.5 Pro
+  # Exa fallback at $0.005/search, Gemini 3.1 native at $0.014/search, and Opus at
+  # $0.01/search; provider-reported actual cost is authoritative.
+  r2_max_searches: 30
+  # ADR-0017 (issue #102): the standing R1/R2 re-sweep window. It rides in the research
+  # cache key as `standing-180d`, so a change here invalidates exactly the window it
+  # replaces and leaves the prompt-version and routing-chain dimensions alone.
+  refresh_days: 180
+
+# --------------------------------------------------------------------------------------
+# Ladder v2 (Phase 2 §3 step 2.9). The whole of the step is this block plus the two
+# `budgets:`/`stage_estimates:` rows below: no component changed to gain three rungs,
+# which is the claim "the ladder is config" being a fact rather than a slogan.
+#
+#   assemble → enrich_free → light_score → research_r1 → research_deep → features → score
+#       → research_panel → dossier
+#
+# Read against the funnel in Functional §3: Stage 1 (free enrich + the light screen) is a
+# cut that keeps ~20%; Stage 1.5 (R1) is explicitly NOT a cut — it routes the dollar the
+# deep pass is about to spend. `semantics` is the only place that distinction lives.
+# --------------------------------------------------------------------------------------
+ladder:
+  - name: assemble
+    stage_fn_entrypoint: "mip_orchestrator.stages:assemble"
+    # Building the snapshot decides nothing about the household.
+    semantics: route
+
+  - name: enrich_free
+    stage_fn_entrypoint: "mip_enrichment.stages:enrich_free"
+    # Route, not cut, and deliberately: enrichment never eliminates a record for being
+    # hard to enrich (FR2/FR4, and F3.7's degrade-to-UNKNOWN rather than halt). Consent,
+    # age, life status, and person/household suppression do not cut this rung; identity,
+    # provenance, grounding, permitted-use, and other independent rails remain.
+    # No `stage_estimates` row: every connector here is free, and reserving against a
+    # ceiling for a rung that cannot spend would be theatre. Its cost line prints $0.00.
+    semantics: route
+
+  - name: light_score
+    stage_fn_entrypoint: "mip_enrichment.stages:light_score"
+    # The Stage-1 screen, and the ladder's first real cut (Functional §3: "Stage 1 · FREE
+    # ENRICH … keep ~20%"). Under `cut` semantics a `hold` verdict returns *deferred*, not
+    # `cut` — FR4 is explicit that a screen failure at low completeness leaves the record
+    # unproven and routed to the next pass rather than discarded, and step 2.7's stage
+    # function implements exactly that. Change this one word to `route` to run the screen
+    # in audit-only mode (every record advances, the verdict is still recorded) — which is
+    # what a first pool-wide pass on unfamiliar data should probably do.
+    semantics: cut
+
+  - name: research_r1
+    stage_fn_entrypoint: "mip_research.stages:research_r1"
+    # Route-only, and not merely by config: the stage function returns `advanced` on every
+    # verdict including `none_found` (FR2, FR8 — a household with no findable footprint is
+    # not thereby a worse candidate). Setting `cut` here would change nothing, which is the
+    # correct amount for a config key to be able to change about a spec rule.
+    semantics: route
+
+  - name: research_deep
+    stage_fn_entrypoint: "mip_research.stages:research_deep"
+    # Route: the deep pass parks an ambiguous identity (deferred, F3.12) but never cuts.
+    semantics: route
+
+  - name: features
+    stage_fn_entrypoint: "mip_features.stages:features"
+    # Builds and persists only grounded named measurements. Admission remains a recorded,
+    # reversible registry/ledger decision; unavailable inputs stay explicit.
+    semantics: route
+
+  - name: score
+    stage_fn_entrypoint: "mip_scoring.stages:score"
+    semantics: route
+
+  - name: research_panel
+    stage_fn_entrypoint: "mip_research.stages:research_panel"
+    # A completeness-only route over finalists after their R2 and deterministic score.
+    # The persistent weekly counter prevents this expensive rung from becoming pool-wide.
+    semantics: route
+
+  - name: score_final
+    stage_fn_entrypoint: "mip_scoring.stages:score"
+    semantics: route
+
+  - name: dossier
+    # Contracts v1.0 lacks score/run readers, so orchestrator's bridge supplies those
+    # collaborators; assembler cannot yet own this executable stage entry point itself.
+    stage_fn_entrypoint: "mip_orchestrator.bridges:dossier_stage"
+    semantics: route
+
+# Hard ceilings (F3.3). On breach the queue holds, ranked, and the record is flagged
+# `insufficient_data` — never overspend, never force-enrich, never silently downgrade to a
+# cheaper call.
+#
+# `per_stage_monthly_ceiling` is applied per stage name across every record. Each fresh
+# composition derives the current UTC month's stage and record spend from persisted
+# measured-cost `run_state` rows, then adds this process's spend, so separate nightly and
+# weekly processes share one ceiling without a rollover job. Each metered rung carries its
+# own monthly line against this number rather than sharing one pot. Set from the live cost
+# model rather than a round guess: the deep
+# pass reconciled at $1.13–$2.40 per household on the first runs, so $150 buys roughly
+# a hundred deep runs a month, and R1 — two orders of magnitude cheaper — cannot exhaust it
+# before it has triaged the whole pool many times over.
+#
+# ASSUMPTION(Phase 7.1): the runner's configured reservation is the outer admission bound
+# for each metered call. A research stage also reserves for its own cost shape and settles
+# that lease to measured actual; once it reports `self_metered`, the runner releases its
+# outer lease. Each rung therefore commits actual spend exactly once. The per-record ceiling
+# still needs headroom for both reservations while a rung is executing, but never for a
+# doubled committed cost.
+# These are conservative starter values: raise them deliberately. A single provider call can
+# overshoot its reservation, so a spend cap at the provider is still the final brake.
+budgets:
+  per_record_ceiling: "25.00"
+  per_stage_monthly_ceiling: "50.00"
+  # ADR-0023: each profiled adult receives the complete R1+R2 ladder. The profile
+  # coordinator reserves N of these caps for N admitted profiles; it does not average
+  # or borrow an adult's cap.
+  profile_research_ceiling: "4.50"
+  # The reservations the *stages* settle themselves (the runner's outer admission bound
+  # comes from runtime.stage_estimates below). Each measured actual is committed once.
+  research_run_estimate: "4.40"
+  research_r1_estimate: "0.05"
+  # Issue #93: reserve before constructing one current-provider monitor probe.
+  monitor: "0.50"
+
+# Phase 4.2 entry tuning. These are data so cooldown/strength changes do not touch the
+# detector or queue implementations (Architecture E.10).
+entry:
+  cooldown_days:
+    territorial: 90
+  # ASSUMPTION(Phase 4.2): the plan fixes no initial territorial strength. 0.65 starts
+  # above the manual-seed default while leaving stronger behavioral entries room to win.
+  territorial_strength: 0.65
+
+runtime:
+  strict_stages: true
+  # Phase 4.1 area-pull services. The CLI and Phase 4.7 cadence load only these names;
+  # orchestrator never imports the ingest implementation.
+  deed_feed: "mip_ingest.feeds.deeds:DeedFeedAdapter"
+  parcel_feed: "mip_ingest.feeds.parcel:ParcelFeedAdapter"
+  territorial_ingest: "mip_ingest.feeds.territorial:TerritorialIngest"
+  entity_record_source: "mip_entity_resolution:StoreEntityRecordSource"
+  entity_hypothesis_source: "mip_research.hypotheses:build_hypothesis_source"
+  entity_resolver: "mip_entity_resolution:build_resolver"
+  # The runner's outer one-profile admission reserve. The co-primary stage additionally
+  # preflights one full named sub-lease per admitted profile and settles measured actual.
+  stage_estimates:
+    research_deep: "4.50"
+    # Phase 4.4 panel. This is also what gives the panel its own monthly-ceiling line;
+    # the stage reserves the same ceiling internally and alone commits measured cost; the
+    # runner releases its outer reservation when the stage reports `self_metered`.
+    research_panel: "9.00"
+    # R1 triage (Phase 2 step 2.8). Two orders of magnitude below the deep pass, which is
+    # the economic argument for the rung: a cent decides where the dollar goes (H5).
+    # First live triage (2026-07-30, gemini-2.5-flash :online through the gateway):
+    # 4,428 in / 275 out = $0.0020 in model tokens, 3.3s, schema-valid verdict. The
+    # reserve sits above that because OpenRouter bills its web plugin per RESULT on top of
+    # tokens, and `pricing.per_search` below is still the operator's assumption rather
+    # than a reconciled bill. Correct both when the first statement lands.
+    research_r1: "0.05"
+    # The Stage-1 screen (step 2.7). A row here does two things: it reserves before the
+    # call, and — because `check_stage` only runs for a rung that declares an estimate — it
+    # is what puts the screen under the monthly ceiling at all. A cent is generous: the
+    # screen is a flash-lite batch over resolved factors, measured in the low hundredths of
+    # a cent per record, and it is the one rung that runs over 100% of the pool.
+    light_score: "0.01"
+    # `enrich_free` is deliberately absent. Every connector on that rung is free, so the
+    # rung cannot breach a ceiling and a reservation for it would be theatre. It still
+    # prints a cost line, at $0.00 — "this cost nothing" and "this did not run" are
+    # different facts and the report should not conflate them.
+
+  # The connector waterfall, as config (Architecture G.1, Phase 2 §3). One row per free
+  # connector; the composition root instantiates each and hands the registry to
+  # `enrich_free` on its stage settings. Adding a connector is this edit and nothing else.
+  # Steps 2.1–2.6 each append one line here as they merge:
+  #
+  #   sec_edgar:      "mip_enrichment.connectors.edgar:EdgarConnector"
+  #   fec_individual: "mip_enrichment.connectors.fec:FecConnector"
+  connectors:
+    # 2.1 — NYS GIS tax parcels, Larkspur County assessment roll. Free, public, dated at the
+    # source; resolves second_home_owner (F3.4), regional_property_tie and a capacity_band
+    # contribution. The parcel ids, the situs and mailing addresses as the roll states them,
+    # and their join-key hashes all travel (ADR-0029); the hash is what entity resolution
+    # joins on across the DOS, parcel and deed sources, the address is what renders.
+    nys_parcel: "mip_enrichment.connectors.parcel:ParcelConnector"
+    # 2.3 — SEC EDGAR full-text + Section 16 insider search by name. Free, no licence, no
+    # key. The live transport declines to send without a contact User-Agent: set
+    # SEC_EDGAR_USER_AGENT in .env (SEC fair access asks for contact info on every
+    # request); without it the connector degrades to UNKNOWN rather than scraping quietly.
+    sec_edgar: "mip_enrichment.connectors.edgar:EdgarConnector"
+    nys_dos: "mip_enrichment.connectors.dos:DosRegistryConnector"
+    # Step 2.4. Two rows for one feed, because `completeness` is one constant per source:
+    # FEC is complete for federal individual receipts (so its silence can resolve
+    # philanthropic_capacity ABSENT) and says nothing whatever about a capacity band.
+    # OFF by default: federal law restricts using FEC contributor data to solicit
+    # contributions or for commercial purposes (52 U.S.C. 30111(a)(4)). Read
+    # RESPONSIBLE-USE.md, then uncomment both rows here and their
+    # two matching rows under feed_completeness to turn it on.
+    # fec_individual: "mip_enrichment.connectors.fec:FecIndividualContributionsConnector"
+    # fec_giving_band: "mip_enrichment.connectors.fec:FecCapacityBandConnector"
+    # Step 2.5. IRS Form 990 ties via ProPublica's Nonprofit Explorer: board seats and
+    # foundation ties into club_or_membership_affiliation and philanthropic_capacity.
+    irs_990: "mip_enrichment.connectors.irs990:Irs990Connector"
+    # Step 2.2 / issue #84. RP-5217 transfer reports via NYS ORPTS SalesWeb. The endpoint
+    # is not named here: set MIP_COUNTY_DEEDS_BASE_URL in the runtime environment to
+    # https://pad.tax.ny.gov/api/nimu-pad-sales-web. With
+    # it unset the connector degrades to UNKNOWN rather than inventing a silence (F3.7),
+    # and that same gate is why no test can reach the network.
+    #
+    # Larkspur County's own clerk index is deliberately not the source: SearchIQS is
+    # name-indexed only, portal-gated and fee-bearing, and cannot answer an area query.
+    county_deeds: "mip_enrichment.connectors.deeds:DeedsConnector"
+
+  # Phase 4.2: detectors are composed from names just like enrichment connectors. The
+  # detector reads landed deed rows only; cadence owns invoking it (Phase 4.7).
+  entry_detectors:
+    - "mip_entry.detectors:TerritorialDeedDetector"
+  # Phase 4.7 standing jobs compose component-owned operations only by public name.
+  anchor_rebuild: "mip_watch:rebuild_anchor_index"
+  # Phase 8.6 graph core. The three always-on signals run every night; RFID
+  # co-presence stays behind the access_rfid activation gates and produces nothing
+  # outside a fixture corpus until Phase 9.3 opens all four of them.
+  graph_rebuild: "mip_graph:rebuild_graph"
+  # Issue #257 temporal paths consume the graph set above only to mark duplicate
+  # shared-employer presentation rows; they remain possible connections, never ties.
+  affiliation_rebuild: "mip_graph:rebuild_affiliations"
+  feed_transport: "mip_watch.feeds:RecordedFeedTransport"
+  feed_ingest: "mip_watch:ingest_hit"
+  queue_rows: "mip_entry.queue:read_queue"
+  digest_render: "mip_orchestrator.bridges:render_digest"
+  threshold_check: "mip_outcomes:check_thresholds"
+  phase85_effect_authorizer: "mip_orchestrator.phase85:capability_effect_authorizer"
+  phase85_delivery_authorizer: "mip_orchestrator.phase85:capability_delivery_authorizer"
+  watch_sweep: "mip_watch:run_sweep"
+  monitor_r4_probe: "mip_orchestrator.monitor:R4MonitorProbe"
+  monitor_retrieval_probe: "mip_orchestrator.monitor:RetrievalMonitorProbe"
+  monitor_route_policy_resolver: "mip_orchestrator.monitor:resolve_monitor_route_policy"
+
+# Per-feed completeness declarations (Functional §4, Phase 2 §4 — H6's mechanism).
+# This is the ONLY thing that lets a source's silence resolve a slot ABSENT rather than
+# leave it UNKNOWN. It is downgrade-only: declaring a source `complete` here cannot promote
+# a connector whose own declaration is `unestablished`, but declaring `unestablished` here
+# always retracts a connector's authority to establish absence. Steps 2.3 and 2.4 (EDGAR,
+# FEC) are the first sources expected to earn `complete` for their coverage class.
+feed_completeness:
+  # 2.1 — a county assessment roll is complete about *parcels in Larkspur County* and says
+  # nothing about property held anywhere else, or in a trust's name. Its silence lowers C
+  # and asserts nothing (FR8), so it is declared unestablished here and in code; this row
+  # exists to make that a stated operator decision rather than an omission.
+  - source_id: nys_parcel
+    completeness: unestablished
+  # EDGAR is complete for its coverage class and nothing wider: every Section 16 insider
+  # of every registrant files Forms 3/4/5, and every affiliate proposing a restricted-stock
+  # sale files a Form 144. So a checked no-hit is real negative evidence *about that class*
+  # — which is why the connector returns a MISS only where presence was likely, and returns
+  # no answer at all (UNKNOWN) otherwise. Change this row to `unestablished` to retract
+  # EDGAR's authority to establish absence; nothing here can widen it.
+  - source_id: sec_edgar
+    completeness: complete
+  # NYS DOS registry (step 2.6). `unestablished`, and not a candidate for promotion: the
+  # file is complete for New York entities, and a household with no NY filing may run three
+  # companies in Delaware. Its silence is UNKNOWN, never ABSENT (FR8).
+  - source_id: nys_dos
+    completeness: unestablished
+  # FEC is off by default. When you turn on its rows under runtime.connectors, turn these
+  # two on as well. Federal committees must itemize individual receipts above the reporting threshold, so
+  # an identity-anchored name that returns nothing is a real statement about federal
+  # political giving — H6's first door. Set this to `unestablished` to retract it.
+  # - source_id: fec_individual
+  #   completeness: complete
+  # The same feed, read as capacity evidence: an observed-giving band contributes to
+  # capacity_band and could never establish its absence. Declared explicitly so the
+  # asymmetry is visible in config rather than only in code.
+  # - source_id: fec_giving_band
+  #   completeness: unestablished
+  # Step 2.5. Declared explicitly rather than left undeclared, because "nobody has thought
+  # about this feed" and "this feed can never establish absence" should not look the same in
+  # config. 990 coverage of a PERSON is not complete: most board seats sit inside a filing's
+  # Part VII and never reach the API, and most people sit on no board at all. A silence from
+  # irs_990 therefore means "we do not know" — and the connector's own constant agrees, so
+  # this row can only ever confirm the floor, never raise it.
+  - source_id: irs_990
+    completeness: unestablished
+  # County clerk deeds (step 2.2). A county index is complete for its own county, but a
+  # deed recorded under a trust, an LLC, a spouse's maiden name or the next county over is
+  # invisible to a name search — and this connector attempts no entity resolution (that is
+  # I6). So its silence means UNKNOWN, and ABSENT is unreachable through it (FR8).
+  - source_id: county_deeds
+    completeness: unestablished
+
+# Entity resolution is a data walk over already-ingested records. Order is frozen by Tech
+# §3; §206 stays registered and inert until a source exists, and R3 is last.
+entity_resolution:
+  route_chain:
+    - parcel_tax_mailing_address
+    - dos_service_of_process
+    - rp_5217
+    - mortgage_instruments
+    - section_206_publication
+    - r3_name_semantics_hypothesis
+  # Phase 5 follow-up F1: registrations are validated config, not resolver constants.
+  # §206 remains explicitly inert until an approved public source is configured.
+  route_table:
+    - {route: parcel_tax_mailing_address, reader: _parcel_leads, source_kind: county_deed}
+    - {route: dos_service_of_process, reader: _dos_leads, source_kind: nys_dos}
+    - {route: rp_5217, reader: _vault_leads, source_kind: county_deed}
+    - {route: mortgage_instruments, reader: _vault_leads, source_kind: county_deed}
+    - {route: section_206_publication, reader: _inert_206_leads, source_kind: section_206_publication, inert: true}
+    - {route: r3_name_semantics_hypothesis, reader: _hypothesis_index_leads, source_kind: county_deed}
+  # ASSUMPTION(Phase 4.3): initial patterns reuse the reviewed Phase-2 DOS vocabulary.
+  # Operators append known shared agents here. A registered-agent address is reduced to a
+  # join-key hash (it locates the agent, not the person); the parcel and deed addresses
+  # persist and render in plaintext beside their own hashes (ADR-0029).
+  registered_agent_patterns:
+    - c t corporation
+    - ct corporation
+    - corporation service company
+    - registered agents inc
+    - national registered agents
+    - cogency global
+    - incorp services
+    - northwest registered agent
+  law_firm_patterns: [" llp", attorney, law office, law firm, " esq", counsel, " pllc"]
+  # ASSUMPTION(Phase 4.3): reuse the deed connector's price bands so the bias report and
+  # the ingested deed vocabulary have one meaning. `null` is the open upper band.
+  price_bands:
+    - {label: nominal, upper_bound: 100}
+    - {label: under_250k, upper_bound: 250000}
+    - {label: 250k_500k, upper_bound: 500000}
+    - {label: 500k_1m, upper_bound: 1000000}
+    - {label: 1m_2m, upper_bound: 2000000}
+    - {label: 2m_5m, upper_bound: 5000000}
+    - {label: 5m_plus, upper_bound: null}
+
+# Model cost profiles. Select `low` by default, set `MIP_LLM_COST_PROFILE=mid`, or pass
+# `mip --llm-cost low ...` for a single command. A profile owns the canonical app routing
+# table and the panel roster; config_io derives the LLM service routing from its entries.
+# `high` explicitly resolves to `mid` until a quality-first route is chosen. The loader logs
+# that resolution and `mip --llm-cost high` prints it, so the alias can never be silent.
+llm_profiles:
+  default: low
+  profiles:
+    mid: &mid
+      # AppConfig routing — research pins these rungs through complete(model=...).
+      routing:
+        entries:
+          - task: light_score
+            chain: [google/gemini-2.5-flash-lite]
+          - task: research_r1
+            chain: [google/gemini-2.5-flash]
+            search_backend: provider_native
+          - task: research_r2
+            chain: [anthropic/claude-opus-5, google/gemini-2.5-pro]
+            search_backend: provider_native
+          - task: research_r2_panel
+            chain: [anthropic/claude-opus-5, google/gemini-2.5-pro, anthropic/claude-sonnet-5]
+            search_backend: provider_native
+          - task: research_r3
+            chain: [google/gemini-2.5-flash-lite]
+          - task: research_r4
+            chain: [anthropic/claude-sonnet-5]
+            search_backend: provider_native
+          - task: research_review
+            chain: [x-ai/grok-4.3]
+          - task: dossier_prose
+            chain: [anthropic/claude-sonnet-5]
+          - task: render_review
+            chain: [x-ai/grok-4.3]
+
+      review: &review_policies
+        policies:
+          - task: research_review
+            independence: separate_model
+          - task: render_review
+            independence: separate_model
+
+      # Phase 4.4's current panel roster and hard weekly/per-panel bounds.
+      panel:
+        members: [anthropic/claude-opus-5, google/gemini-2.5-pro]
+        synthesis_model: anthropic/claude-sonnet-5
+        ceiling_usd_per_panel: "9.00"
+        max_per_week: 2
+
+      llm:
+        # Gateway path confirmed 2026-07-30 for Claude/Gemini, with url_citation
+        # annotations intact. One client, one key, one bill.
+        gateway:
+          enabled: true
+          base_url: https://openrouter.ai/api/v1
+          online_suffix: ":online"
+          title: Membership Intelligence Program
+        limits:
+          max_schema_retries: 2
+          request_timeout_s: 900
+          max_output_tokens: 16000
+        anthropic:
+          web_search_tool_type: web_search_20260209
+          search_engine: anthropic_web_search
+        gemini:
+          search_engine: google_search_grounding
+        # Dollars; feeds the call log and BudgetLease reconciliation.
+        pricing:
+          google/gemini-2.5-flash-lite: {input_per_mtok: "0.10", output_per_mtok: "0.40", per_search: "0.014"}
+          anthropic/claude-opus-5: {input_per_mtok: "5.00", output_per_mtok: "25.00", per_search: "0.01"}
+          anthropic/claude-sonnet-5: {input_per_mtok: "2.00", output_per_mtok: "10.00", per_search: "0.01"}
+          google/gemini-2.5-pro:
+            {input_per_mtok: "1.25", output_per_mtok: "10.00", per_search: "0.005", high_context_threshold_tokens: 200000, high_context_input_per_mtok: "2.50", high_context_output_per_mtok: "15.00"}
+          google/gemini-3.1-pro-preview:
+            {input_per_mtok: "2.00", output_per_mtok: "12.00", per_search: "0.014", high_context_threshold_tokens: 200000, high_context_input_per_mtok: "4.00", high_context_output_per_mtok: "18.00"}
+          x-ai/grok-4.3:
+            {input_per_mtok: "1.25", output_per_mtok: "2.50", per_search: "0.005", high_context_threshold_tokens: 200000, high_context_input_per_mtok: "2.50", high_context_output_per_mtok: "5.00"}
+          google/gemini-2.5-flash: {input_per_mtok: "0.30", output_per_mtok: "2.50", per_search: "0.014"}
+
+    high:
+      alias_of: mid
+
+    # Opt-in, single-operator subscription lane for issue #231. The workbench's LLM
+    # execution toggle selects this profile when set to Local CLI; Remote continues to
+    # select low/medium/high and send through OpenRouter. Panel remains off because three
+    # GPT identities are sufficient for producer/reviewer separation but not for a
+    # two-member panel, distinct synthesizer, and independent reviewer simultaneously.
+    local:
+      bench:
+        # Keep the root roster/ceilings but replace OpenRouter-only comparison tiers.
+        tiers:
+          - {name: gpt-5.6-sol-local, chain: [codex/gpt-5.6-sol], rank: 10}
+          - {name: gpt-5.6-terra-local, chain: [codex/gpt-5.6-terra], rank: 20}
+      routing:
+        entries:
+          - task: light_score
+            chain: [codex/gpt-5.6-luna]
+          - task: research_r1
+            chain: [codex/gpt-5.6-sol]
+            search_backend: codex_web_search
+          - task: research_r2
+            chain: [codex/gpt-5.6-sol]
+            search_backend: codex_web_search
+          - task: research_r2_panel
+            chain: [codex/gpt-5.6-sol, codex/gpt-5.6-terra]
+            search_backend: codex_web_search
+          - task: research_r3
+            chain: [codex/gpt-5.6-sol]
+          - task: research_r4
+            chain: [codex/gpt-5.6-sol]
+            search_backend: codex_web_search
+          - task: research_review
+            chain: [codex/gpt-5.6-luna]
+          - task: dossier_prose
+            chain: [codex/gpt-5.6-sol]
+          - task: render_review
+            chain: [codex/gpt-5.6-terra]
+
+      review: *review_policies
+
+      panel:
+        members: [codex/gpt-5.6-sol]
+        synthesis_model: codex/gpt-5.6-terra
+        ceiling_usd_per_panel: "9.00"
+        max_per_week: 2
+
+      llm:
+        execution:
+          kind: local
+          local_only: true
+        gateway:
+          enabled: false
+        codex_cli:
+          executable: codex
+          minimum_version: 0.146.0
+          search_mode: live
+        limits:
+          max_schema_retries: 2
+          # Live, search-heavy Sol calls can legitimately exceed the API-shaped
+          # 15-minute bound. Keep a firm local-only ceiling while leaving every
+          # metered remote profile at 900 seconds.
+          request_timeout_s: 1800
+          max_output_tokens: 16000
+        model_reasoning:
+          codex/gpt-5.6-luna: {effort: high, exclude: true}
+          codex/gpt-5.6-terra: {effort: high, exclude: true}
+          codex/gpt-5.6-sol: {effort: high, exclude: true}
+        # Subscription-backed local calls have no incremental charge. Keep explicit zero
+        # rows so pre-dispatch budgeting and immutable price snapshots also treat them free.
+        pricing:
+          codex/gpt-5.6-luna: {input_per_mtok: "0", output_per_mtok: "0", per_search: "0"}
+          codex/gpt-5.6-terra: {input_per_mtok: "0", output_per_mtok: "0", per_search: "0"}
+          codex/gpt-5.6-sol: {input_per_mtok: "0", output_per_mtok: "0", per_search: "0"}
+
+    low:
+      # DeepSeek V4 Flash 0731 is the low-cost producer on batch scoring, R1/R2/R3/R4, and
+      # one panel member. Its gateway web plugin falls back to Exa, so R1/R2/R4 retain
+      # grounded search rather than becoming blind. `research_r2` carries Terra as a second
+      # tier — real cross-vendor resilience against a hard refusal/outage on the cheap
+      # tier, though note it does NOT rescue a valid-but-not-CONFIRMED identity verdict:
+      # the chain only advances on LLMRefused/LLMUnavailable/LLMSchemaError, never on a
+      # low-confidence success (see mip_research.connector). `dossier_prose` moved to
+      # Sonnet 5 — instruction-following on the grounding/no-recommended-action rules
+      # proved unreliable on DeepSeek, and the call is cheap regardless of model (a few
+      # hundred output tokens), so there is little savings being protected by keeping it
+      # on the cheapest tier.
+      routing:
+        entries:
+          - task: light_score
+            chain: [deepseek/deepseek-v4-flash-0731]
+          - task: research_r1
+            chain: [deepseek/deepseek-v4-flash-0731]
+            search_backend: gateway_web_plugin
+          - task: research_r2
+            chain: [deepseek/deepseek-v4-flash-0731, openai/gpt-5.6-terra]
+            search_backend: gateway_web_plugin
+          # A panel needs two independent members, a distinct synthesizer, and a reviewer
+          # independent of all three. Terra is the second member; Sonnet is the rare fourth
+          # identity used only for panel synthesis; Luna independently reviews the result.
+          - task: research_r2_panel
+            chain: [deepseek/deepseek-v4-flash-0731, openai/gpt-5.6-terra, anthropic/claude-sonnet-5]
+            search_backend: provider_native
+          - task: research_r3
+            chain: [deepseek/deepseek-v4-flash-0731]
+          - task: research_r4
+            chain: [deepseek/deepseek-v4-flash-0731]
+            search_backend: gateway_web_plugin
+          - task: research_review
+            chain: [openai/gpt-5.6-luna]
+          - task: dossier_prose
+            chain: [anthropic/claude-sonnet-5]
+          - task: render_review
+            chain: [openai/gpt-5.6-terra]
+
+      review: *review_policies
+
+      panel:
+        members: [deepseek/deepseek-v4-flash-0731, openai/gpt-5.6-terra]
+        synthesis_model: anthropic/claude-sonnet-5
+        ceiling_usd_per_panel: "9.00"
+        max_per_week: 2
+
+      llm:
+        gateway:
+          enabled: true
+          base_url: https://openrouter.ai/api/v1
+          online_suffix: ":online"
+          title: Membership Intelligence Program
+        limits:
+          max_schema_retries: 2
+          request_timeout_s: 900
+          max_output_tokens: 16000
+        # DeepSeek's advertised default is high; state it explicitly. Luna and Terra use
+        # the requested extra-high effort, while `exclude` prevents reasoning traces from
+        # entering prompts, run records, or output artifacts.
+        model_reasoning:
+          deepseek/deepseek-v4-flash-0731: {effort: high, exclude: true}
+          openai/gpt-5.6-luna: {effort: xhigh, exclude: true}
+          openai/gpt-5.6-terra: {effort: xhigh, exclude: true}
+        anthropic:
+          web_search_tool_type: web_search_20260209
+          search_engine: anthropic_web_search
+        gemini:
+          search_engine: google_search_grounding
+        # OpenRouter's 2026-08-01 catalog prices. DeepSeek's generic web-plugin fallback
+        # is Exa at $0.005 per request; provider-native OpenAI search is $0.005 per call.
+        pricing:
+          deepseek/deepseek-v4-flash-0731: {input_per_mtok: "0.09", output_per_mtok: "0.18", per_search: "0.005"}
+          openai/gpt-5.6-luna:
+            {input_per_mtok: "0.10", output_per_mtok: "0.60", per_search: "0.005", high_context_threshold_tokens: 272000, high_context_input_per_mtok: "0.20", high_context_output_per_mtok: "0.90"}
+          openai/gpt-5.6-terra:
+            {input_per_mtok: "1.00", output_per_mtok: "6.00", per_search: "0.005", high_context_threshold_tokens: 272000, high_context_input_per_mtok: "2.00", high_context_output_per_mtok: "9.00"}
+          anthropic/claude-sonnet-5: {input_per_mtok: "2.00", output_per_mtok: "10.00", per_search: "0.01"}
+          anthropic/claude-opus-5: {input_per_mtok: "5.00", output_per_mtok: "25.00", per_search: "0.01"}
+          google/gemini-2.5-pro:
+            {input_per_mtok: "1.25", output_per_mtok: "10.00", per_search: "0.005", high_context_threshold_tokens: 200000, high_context_input_per_mtok: "2.50", high_context_output_per_mtok: "15.00"}
+          google/gemini-3.1-pro-preview:
+            {input_per_mtok: "2.00", output_per_mtok: "12.00", per_search: "0.014", high_context_threshold_tokens: 200000, high_context_input_per_mtok: "4.00", high_context_output_per_mtok: "18.00"}
+
+# Phase 4.5: production starts with no live watch feeds; recorded fixtures opt in.
+watch:
+  anchor_reconfirm_days: 180
+  r4_ttl_days: 45
+  rotation_fraction: 0.25
+  quiet_days: 30
+  precision_corpus_path: packages/watch/tests/fixtures/precision_corpus
+  feeds:
+    - feed_id: current-provider-monitor
+      url: "monitor:r4"
+      poller_entrypoint: mip_orchestrator.monitor:CurrentProviderMonitorPoller
+  monitor:
+    cadence_days: 14
+    max_subjects_per_cycle: 20
+    late_after_days: 7
+    repeat_window_days: 7
+    repeat_similarity: 0.6
+    failure_backoff_hours: 24
+    max_backoff_days: 14
+    retrieval_execution_policy_id: current-provider-monitor
+    route_policy:
+      route: R4
+      policy_version: incumbent-2026-09
+      recorded_by: "agent for #93"
+      evidence_ref: "specs/epic-614/93-current-provider-monitoring.md §3.2.6"
+  research_pass_entrypoint: mip_research.service:ResearchPass
+
+# Phase 5.1: approved live incident sources remain empty. The daemon is fixture-driven
+# until an operator selects sources; it shares delivery's one alert-recipient allowlist.
+fastlane:
+  feeds: []
+  poll_interval_seconds: 300
+  recipient_allowlist_ref: delivery.alert_recipient_allowlist
+
+# --------------------------------------------------------------------------------------
+# Six-dimension assessment (#596 / #601).
+#
+# `weights` is the opportunity formula. A dimension with no evidence is excluded from the
+# mean rather than scored as zero, so what these numbers set is how much each dimension
+# counts *when it is present*. `buying_readiness` is weight zero on purpose: readiness is
+# reported separately from opportunity and never folded into the rank.
+#
+# The two ranked-lane thresholds are how breadth is measured. They name no dimension, so a
+# household with no connected engagement feed and no affinity evidence is still rankable.
+# A household below them is labelled `thin_evidence` and still surfaced — never cut.
+#
+# Every number here is a provisional placeholder to be calibrated against real member data.
+# --------------------------------------------------------------------------------------
+assessment:
+  weights_version: sixdim-provisional-1
+  weights:
+    capacity: 0.30
+    engagement: 0.15
+    use_case_fit: 0.25
+    regional_attachment: 0.20
+    member_relationships: 0.10
+    buying_readiness: 0.00
+  ranked_lane_min_assessed_weight: 0.35
+  ranked_lane_min_assessed_dimensions: 2
+  active_model_version: scoring-sixdim-1.0.0
+
+# Phase 4.7: a household's standing score is reconsidered after approximately two months.
+cadence:
+  resweep_days: 60
+
+# --------------------------------------------------------------------------------------
+# Digest configuration (Phase 3 step 3.3 / Functional §7).
+# --------------------------------------------------------------------------------------
+digest:
+  sections:
+    - tours_needing_dossiers
+    - in_motion
+    - net_new
+    - territorial
+    - rated_inbound
+    - promising_thin
+    - member_follower_signals
+  completeness_floor: 0.20
+  thin_week_threshold: 3
+  # Phase 8.7 / F4.7. The exploration slice comes out of ranked capacity: at 10 slots and a
+  # 0.1 share the digest ranks 9 and explores 1, and raising the share trades ranked slots
+  # rather than lengthening the digest.
+  ranked_capacity: 10
+  exploration_share: 0.1
+  exploration_seed: mip-exploration-v1
+
+# ASSUMPTION(Phase 4.6): the plan defines these knobs but not their starting values.
+outcomes:
+  thin_weeks_window: 4
+  thin_row_floor: 3
+  surfacing_bar_notch: 0.05
+  surfacing_bar_min: 0.05
+
+# --------------------------------------------------------------------------------------
+# Delivery configuration (Phase 3 step 3.4 / Functional §7.9).
+# --------------------------------------------------------------------------------------
+delivery:
+  # Phase 5.0: alerts may go only to a named operator address. This list is deliberately
+  # separate from normal digest delivery so an alert recipient change remains conspicuous.
+  alert_recipient_allowlist:
+    - "operator@example.com"
+  email:
+    # Live pilot transport (issue #82). Gmail submission over STARTTLS; the credentials are
+    # a Gmail app password read from the environment (see `.env`), never from here — a test
+    # in the delivery package fails this file if a credential ever appears in it. Gmail
+    # rewrites From: to the authenticated account, so from_address matches that account —
+    # a different from_address would be silently replaced and make the header a lie.
+    host: "smtp.gmail.com"
+    port: 587
+    from_address: "operator@example.com"
+    # Single named recipient for pilot (F7.9 / Phase 3 §3 Step 3.4)
+    recipient: "operator@example.com"
+
+# --------------------------------------------------------------------------------------
+# The output surface's two coupled flags (Phase 3 §3.1 / MVP §6).
+#
+# Prose ON turns the adversarial render review on with it — the pairing is enforced at load
+# in AppConfig and again in config_io, which also refuses to start unless both task kinds
+# are routed above. Free LLM prose and the gate that reads it arrive together or not at all.
+# --------------------------------------------------------------------------------------
+dossier_prose_enabled: true
+adversarial_render_review_enabled: true

@@ -1,0 +1,97 @@
+{
+  "castellan": {
+    "subject": "Marina Castellan",
+    "relationship": {
+      "claim_id": "run-ee50a597a09c-c3",
+      "claim": "Fernwood identifies Marina Castellan as Victor Lindahl's wife.",
+      "source_url": "https://example.org/source-5e269bb1",
+      "source_date": null,
+      "related_person_name": "Victor Lindahl",
+      "relationship_type": "SPOUSE",
+      "direction": "subject_is"
+    },
+    "claims": [
+      {
+        "claim_id": "run-ee50a597a09c-c18",
+        "category": "capacity",
+        "claim": "Fernwood announced that its Harborworks Fund, led by Victor Lindahl, closed at over $640 million.",
+        "source_url": "https://example.org/source-e5260670",
+        "source_date": "2021-03-08",
+        "slot": "liquidity_event",
+        "attribution": "spouse"
+      }
+    ]
+  },
+  "thornbury": {
+    "subject": "Phil Thornbury",
+    "relationship_source": "https://example.org/source-7337e87f",
+    "relationship_date": "2011-04-02",
+    "relationships": [
+      {"claim_id": "run-59c163556380-c18-stanley", "related_person_name": "Stanley Thornbury"},
+      {"claim_id": "run-59c163556380-c18-miriam", "related_person_name": "Miriam Thornbury"}
+    ],
+    "claims": [
+      {
+        "claim_id": "run-59c163556380-c19",
+        "category": "career",
+        "claim": "State University identifies Stanley Thornbury as the founder of Juniper Canning Cooperative.",
+        "source_url": "https://example.org/source-f4c3bb84",
+        "source_date": null,
+        "slot": "exec_or_founder_role",
+        "attribution": "parent"
+      },
+      {
+        "claim_id": "run-59c163556380-c20",
+        "category": "affiliation",
+        "claim": "The Thornbury Family Foundation's 2021 Form 990-PF lists Stanley and Miriam Thornbury as trustees.",
+        "source_url": "https://projects.propublica.org/nonprofits/organizations/820000791",
+        "source_date": "2022-08-01",
+        "slot": "philanthropic_capacity",
+        "attribution": "parent"
+      },
+      {
+        "claim_id": "run-59c163556380-c21",
+        "category": "capacity",
+        "claim": "The Thornbury Family Foundation's 2021 Form 990-PF reported $411,900 in year-end net assets.",
+        "source_url": "https://projects.propublica.org/nonprofits/organizations/820000791",
+        "source_date": "2022-08-01",
+        "slot": "liquidity_event",
+        "attribution": "other"
+      },
+      {
+        "claim_id": "run-59c163556380-c22",
+        "category": "regional",
+        "claim": "The 2012 Larkspur County assessment roll lists Stanley and Miriam V. Thornbury as owners of a 6-acre one-family residential parcel in Alderbrook.",
+        "source_url": "https://example.org/source-eaa10a81",
+        "source_date": null,
+        "slot": "regional_property_tie",
+        "attribution": "parent"
+      },
+      {
+        "claim_id": "run-59c163556380-c23",
+        "category": "affiliation",
+        "claim": "The Fieldstone Library lists Stanley Thornbury on its board of directors.",
+        "source_url": "https://example.org/source-2699560f",
+        "source_date": null,
+        "slot": "club_or_membership_affiliation",
+        "attribution": "parent"
+      }
+    ]
+  },
+  "osgood": {
+    "subject": "Freddie Osgood",
+    "subject_variants": ["Frederick Osgood", "Osgood Frederick"],
+    "source_url": "https://example.org/source-96691030",
+    "related_person_name": "Osgood Nell",
+    "claims": [
+      {
+        "claim_id": "run-d5e43c4b38b9-c1",
+        "claim": "Larkspur County's 2022 tentative assessment roll lists Osgood Frederick and Osgood Nell as co-owners of a one-family residence in Alderbrook."
+      },
+      {
+        "claim_id": "run-d5e43c4b38b9-c3",
+        "claim": "The tentative assessment roll lists Osgood Frederick and Osgood Nell as co-owners of a separate 6-acre rural-vacant parcel in Alderbrook."
+      }
+    ]
+  }
+}

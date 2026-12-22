@@ -1,0 +1,108 @@
+{
+  "schema_version": "phase85-effect-matrix-v1",
+  "description": "Scoped Phase 8.5 effect authorization cases; fixture rows never prove live effects.",
+  "cases": [
+    {
+      "case_id": "eligible-live-production",
+      "capability": {
+        "kind": "watch_feed",
+        "instance": "club-news"
+      },
+      "observed_state": "active",
+      "evidence_scope": "production",
+      "origin_class": "live",
+      "production_effect": true,
+      "delivery_allowed": false,
+      "predicate_results": [
+        {
+          "kind": "source_configured",
+          "inspected": true,
+          "satisfied": true,
+          "observed": "watch feed is declared"
+        },
+        {
+          "kind": "source_use_terms_recorded",
+          "inspected": true,
+          "satisfied": true,
+          "observed": "terms:club-news-v1"
+        },
+        {
+          "kind": "credential_present",
+          "inspected": true,
+          "satisfied": true,
+          "observed": "credential reference is present"
+        }
+      ],
+      "expected_effect_authorized": true,
+      "expected_reason": "all declared requirement predicates are satisfied"
+    },
+    {
+      "case_id": "ineligible-pending-production",
+      "capability": {
+        "kind": "watch_feed",
+        "instance": "club-news"
+      },
+      "observed_state": "pending",
+      "evidence_scope": "production",
+      "origin_class": "live",
+      "production_effect": true,
+      "delivery_allowed": false,
+      "predicate_results": [
+        {
+          "kind": "source_configured",
+          "inspected": true,
+          "satisfied": true,
+          "observed": "watch feed is declared"
+        },
+        {
+          "kind": "source_use_terms_recorded",
+          "inspected": true,
+          "satisfied": false,
+          "observed": "terms record is absent"
+        },
+        {
+          "kind": "credential_present",
+          "inspected": true,
+          "satisfied": true,
+          "observed": "credential reference is present"
+        }
+      ],
+      "expected_effect_authorized": false,
+      "expected_reason": "capability state pending while source_use_terms_recorded is unsatisfied"
+    },
+    {
+      "case_id": "fixture-scope-production-effect-shape-guard",
+      "capability": {
+        "kind": "watch_feed",
+        "instance": "club-news"
+      },
+      "observed_state": "active",
+      "evidence_scope": "fixture",
+      "origin_class": "synthetic",
+      "production_effect": true,
+      "delivery_allowed": false,
+      "predicate_results": [
+        {
+          "kind": "source_configured",
+          "inspected": true,
+          "satisfied": true,
+          "observed": "watch feed is declared"
+        },
+        {
+          "kind": "source_use_terms_recorded",
+          "inspected": true,
+          "satisfied": true,
+          "observed": "terms:club-news-v1"
+        },
+        {
+          "kind": "credential_present",
+          "inspected": true,
+          "satisfied": true,
+          "observed": "credential reference is present"
+        }
+      ],
+      "expected_effect_authorized": false,
+      "expected_reason": "production effects require production evidence scope and live origin"
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+[
+  {
+    "request": {
+      "method": "POST",
+      "path": "/SALESWEBUC/fetchSalesWebData",
+      "body": {
+        "data": {
+          "counties": [
+            "990000"
+          ],
+          "munis": [],
+          "schools": [],
+          "criterias": [
+            {
+              "fieldName": "buyer",
+              "value": "Here"
+            }
+          ],
+          "sortBy": [],
+          "offset": 0,
+          "limit": 200
+        }
+      }
+    },
+    "response": {
+      "status": 200,
+      "json": {
+        "status": "success",
+        "app": {
+          "data": {
+            "oServiceResponse": {
+              "status": "SUCCESS",
+              "fullLength": 0,
+              "salesWebList": []
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/SALESWEBUC/fetchSalesWebData",
+      "body": {
+        "data": {
+          "counties": [
+            "990000"
+          ],
+          "munis": [],
+          "schools": [],
+          "criterias": [
+            {
+              "fieldName": "buyer",
+              "value": "Vale"
+            }
+          ],
+          "sortBy": [],
+          "offset": 0,
+          "limit": 200
+        }
+      }
+    },
+    "response": {
+      "status": 200,
+      "json": {
+        "status": "success",
+        "app": {
+          "data": {
+            "oServiceResponse": {
+              "status": "SUCCESS",
+              "fullLength": 1,
+              "salesWebList": [
+                {
+                  "saleTranNmbr": 2099000100,
+                  "saleDt": "2021-07-12T04:00:00Z[UTC]",
+                  "salePriceAmt": 890000,
+                  "buyerFirstName": "MORGAN",
+                  "buyerLastName": "VALE",
+                  "sellerFirstName": "",
+                  "sellerLastName": "WILLOWMERE HOLDINGS INC",
+                  "swisCd": "515600",
+                  "swisCo": "51",
+                  "swisMuniCd": "",
+                  "printKey": "31.-4-2",
+                  "stNmbr": "12",
+                  "stName": "TANNER ST",
+                  "zipCd": "00027",
+                  "bookNmbr": 0,
+                  "pageNmbr": 0,
+                  "rptTypeCd": "1",
+                  "rollYr": 2021
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/SALESWEBUC/fetchSalesWebData",
+      "body": {
+        "data": {
+          "counties": [
+            "990000"
+          ],
+          "munis": [],
+          "schools": [],
+          "criterias": [
+            {
+              "fieldName": "buyer",
+              "value": "Thorne"
+            }
+          ],
+          "sortBy": [],
+          "offset": 0,
+          "limit": 200
+        }
+      }
+    },
+    "response": {
+      "status": 200,
+      "json": {
+        "status": "success",
+        "app": {
+          "data": {
+            "oServiceResponse": {
+              "status": "SUCCESS",
+              "fullLength": 1,
+              "salesWebList": [
+                {
+                  "saleTranNmbr": 2099000101,
+                  "saleDt": "2020-10-21T04:00:00Z[UTC]",
+                  "salePriceAmt": null,
+                  "buyerFirstName": "IRIS",
+                  "buyerLastName": "THORNE",
+                  "sellerFirstName": "BERNARD",
+                  "sellerLastName": "THORNE",
+                  "swisCd": "995000",
+                  "swisCo": "99",
+                  "swisMuniCd": "",
+                  "printKey": "45.-2-11",
+                  "stNmbr": "6",
+                  "stName": "WASHINGTON ST",
+                  "zipCd": "00063",
+                  "bookNmbr": 0,
+                  "pageNmbr": 0,
+                  "rptTypeCd": "1",
+                  "rollYr": 2020
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/SALESWEBUC/fetchSalesWebData",
+      "body": {
+        "data": {
+          "counties": [
+            "990000"
+          ],
+          "munis": [],
+          "schools": [],
+          "criterias": [
+            {
+              "fieldName": "buyer",
+              "value": "Person"
+            }
+          ],
+          "sortBy": [],
+          "offset": 0,
+          "limit": 200
+        }
+      }
+    },
+    "response": {
+      "status": 503,
+      "json": null
+    }
+  }
+]

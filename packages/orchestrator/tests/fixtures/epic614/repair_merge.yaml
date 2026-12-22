@@ -1,0 +1,23 @@
+fixture_id: epic614-repair-merge
+kind: merge
+reason: duplicate people confirmed by an operator disposition
+operator: fixture-operator
+disposition_ref: operator-disposition:epic614-merge
+primary:
+  household_id: hh-epic614-merge-primary
+  person_id: person-epic614-merge-primary
+  profile_id: profile-epic614-merge-primary
+  full_name: Morgan Vale
+  source:
+    upstream_id: epic614-merge-primary
+    payload_fingerprint: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  confirmed_slot: exec_or_founder_role
+secondary:
+  household_id: hh-epic614-merge-secondary
+  person_id: person-epic614-merge-secondary
+  profile_id: profile-epic614-merge-secondary
+  full_name: Morgan Vale
+  source:
+    upstream_id: epic614-merge-secondary
+    payload_fingerprint: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  confirmed_slot: capacity_band

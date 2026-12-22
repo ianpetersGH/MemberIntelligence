@@ -1,0 +1,321 @@
+[project]
+name = "mip"
+version = "0.1.0"
+description = "Membership Intelligence Program — monorepo root (uv workspace)"
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+dependencies = [
+    "mip-assembler",
+    "mip-backtest",
+    "mip-contracts",
+    "mip-delivery",
+    "mip-enrichment",
+    "mip-entity-resolution",
+    "mip-entry",
+    "mip-fastlane",
+    "mip-features",
+    "mip-gates",
+    "mip-graph",
+    "mip-ingest",
+    "mip-learning",
+    "mip-llm",
+    "mip-orchestrator",
+    "mip-outcomes",
+    "mip-research",
+    "mip-retrieval",
+    "mip-scoring",
+    "mip-store",
+    "mip-watch",
+    "mip-workbench",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+bypass-selection = true
+
+[tool.uv.workspace]
+members = ["packages/*"]
+
+[tool.uv.sources]
+mip-assembler = { workspace = true }
+mip-backtest = { workspace = true }
+mip-contracts = { workspace = true }
+mip-delivery = { workspace = true }
+mip-enrichment = { workspace = true }
+mip-entity-resolution = { workspace = true }
+mip-entry = { workspace = true }
+mip-fastlane = { workspace = true }
+mip-features = { workspace = true }
+mip-gates = { workspace = true }
+mip-graph = { workspace = true }
+mip-ingest = { workspace = true }
+mip-learning = { workspace = true }
+mip-llm = { workspace = true }
+mip-orchestrator = { workspace = true }
+mip-outcomes = { workspace = true }
+mip-research = { workspace = true }
+mip-retrieval = { workspace = true }
+mip-scoring = { workspace = true }
+mip-store = { workspace = true }
+mip-watch = { workspace = true }
+mip-workbench = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.8",
+    "jsonschema>=4.23",
+    "playwright>=1.40",
+    "mypy>=1.11",
+    "coverage>=7.6",
+    "pip-audit>=2.7",
+    "bandit>=1.7",
+    "hypothesis>=6.100",
+    "shellcheck-py>=0.11.0.1",
+    "pytest-xdist>=3.8.0",
+    "pytest-cov>=7.1.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["packages"]
+addopts = "-q"
+markers = [
+    "browser: real Chromium acceptance tests",
+    "postgres: needs the Postgres service container; CI's Postgres leg selects exactly these tests",
+    "retrieval_postgres: destructive tests for the dedicated retrieval Postgres service",
+]
+
+[tool.coverage.run]
+# Both CI legs measure on different self-hosted runners with different workspace paths;
+# relative paths let the gate job combine them and let check-coverage.sh's --include
+# patterns keep matching.
+relative_files = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["packages"]
+
+[tool.ruff.lint]
+# The Phase 7.15 families are enabled together. Existing findings stay explicit below so
+# this ratchet cannot turn into a behavior-changing autofix sweep.
+select = ["E4", "E7", "E9", "F", "I", "B", "DTZ", "SIM", "PERF"]
+ignore = [
+    "E741", # 1 existing intentionally short loop variable in a frozen scanner seam.
+]
+
+[tool.ruff.lint.per-file-ignores]
+# B: these are reviewed, counted exceptions. The default-value calls are immutable contract
+# values; the test exceptions and capability probes are intentionally retained until their
+# owning phase changes the seam.
+"packages/contracts/src/mip_contracts/evaluation_projection.py" = [
+    "B008", # 2 immutable Money defaults are part of the projection's public defaults.
+]
+"packages/contracts/src/mip_contracts/testing/conformance/store.py" = [
+    "B009", # 1 constant getattr is a compatibility audit over a frozen protocol surface.
+]
+"packages/contracts/src/mip_contracts/testing/fakes.py" = [
+    "B008", # 1 immutable Money default keeps the fake aligned with the contract fixture.
+]
+"packages/delivery/tests/test_file_delivery_durability.py" = [
+    "B017", # 1 broad exception is the deliberate failure boundary under test.
+]
+"packages/enrichment/src/mip_enrichment/service.py" = [
+    "B008", # 1 immutable Money default is the service's documented zero-cost value.
+]
+"packages/enrichment/src/mip_enrichment/connectors/fec.py" = [
+    "I001", # 1 import block is retained with the connector's concurrent source edit.
+]
+"packages/enrichment/tests/test_fec_connector.py" = [
+    "B017", # 1 broad exception is the connector's malformed-response assertion.
+]
+"packages/gates/src/mip_gates/review.py" = [
+    "B008", # 1 immutable ModelRef default is a stable review fixture value.
+    "I001", # 1 import block is retained with the gate's concurrent source edit.
+]
+"packages/gates/src/mip_gates/text.py" = [
+    "B007", # 1 unused term documents the scanner's intentionally fixed vocabulary loop.
+]
+"packages/orchestrator/src/mip_orchestrator/budget.py" = [
+    "B008", # 3 immutable Money defaults preserve the budget API's zero-value semantics.
+]
+"packages/orchestrator/src/mip_orchestrator/evaluation.py" = [
+    "B009", # 1 constant getattr is retained for the frozen evaluation compatibility seam.
+]
+"packages/orchestrator/src/mip_orchestrator/runner.py" = [
+    "B008", # 1 immutable Money default is the runner's explicit zero-spend value.
+]
+"packages/fastlane/src/mip_fastlane/feeds.py" = [
+    "I001", # 1 import block is retained with the feed adapter's concurrent source edit.
+]
+"packages/orchestrator/tests/runner_fixtures.py" = [
+    "B008", # 1 immutable Money default keeps the runner fixture deterministic.
+]
+"packages/scoring/tests/test_engine_contract.py" = [
+    "B017", # 1 broad exception is the contract's rejection assertion.
+]
+"packages/store/tests/test_evaluation_persistence.py" = [
+    "B017", # 1 broad exception is the persistence failure-boundary assertion.
+    "B904", # 1 intentional re-raise preserves the process-boundary test's original shape.
+]
+"packages/store/tests/test_retention.py" = [
+    "B008", # 1 immutable PersonId fixture default is stable across retention cases.
+]
+"packages/store/tests/test_workbench_browser.py" = [
+    "B904", # 1 intentional re-raise keeps browser-server cleanup failures visible.
+    "SIM117", # 9 nested contexts preserve browser/process cleanup ownership.
+]
+"packages/workbench/src/mip_workbench/app.py" = [
+    "B905", # 1 zip is intentionally positional over two equal-length contract sequences.
+]
+
+# DTZ: these two naive values are deliberate sentinels/test inputs for time validation.
+"packages/contracts/src/mip_contracts/testing/memory_store.py" = [
+    "DTZ901", # 1 naive datetime.min is the in-memory store's historical lower sentinel.
+    "SIM102", # 1 nested guard mirrors the fake-store transition invariant.
+]
+"packages/contracts/tests/test_timeutil.py" = [
+    "DTZ001", # 1 naive datetime is the input used to prove timezone rejection.
+]
+
+# SIM: retain the existing shapes where a simplification would obscure a domain rail or alter
+# a test fixture's readability. Each entry is the current finding count for that file.
+"packages/assembler/src/mip_assembler/__init__.py" = [
+    "SIM102", # 1 nested guard mirrors the dossier's two-stage optionality rule.
+]
+"packages/assembler/src/mip_assembler/digest.py" = [
+    "SIM108", # 1 explicit branch keeps the thin-week selection policy readable.
+    "PERF401", # 6 explicit selection loops preserve the digest section boundaries.
+]
+"packages/assembler/src/mip_assembler/gaps.py" = [
+    "SIM114", # 1 separate branch preserves the two named gap categories.
+    "PERF401", # 1 explicit gap loop keeps the missing-slot reason attached.
+]
+"packages/contracts/src/mip_contracts/domain.py" = [
+    "SIM102", # 1 nested guard makes the domain invariant's prerequisites explicit.
+]
+"packages/contracts/src/mip_contracts/evaluation.py" = [
+    "SIM102", # 1 nested guard mirrors the evaluation request validation rule.
+]
+"packages/contracts/src/mip_contracts/testing/memory_repositories/evaluation.py" = [
+    "SIM102", # 1 nested guard keeps repository filtering steps visible.
+]
+"packages/contracts/src/mip_contracts/testing/memory_repositories/identity.py" = [
+    "SIM102", # 1 nested guard keeps identity-repair preconditions visible.
+]
+"packages/contracts/tests/test_evaluation_contracts.py" = [
+    "SIM300", # 4 Yoda assertions are retained as the existing contract fixture idiom.
+]
+"packages/contracts/tests/test_rails.py" = [
+    "SIM300", # 1 Yoda assertion keeps the rail's literal-first wording unchanged.
+]
+"packages/enrichment/tests/test_light_score.py" = [
+    "SIM115", # 1 fixture file handle is intentionally left open for the injected reader.
+]
+"packages/entity_resolution/tests/test_entity_resolution.py" = [
+    "SIM300", # 1 Yoda assertion preserves the adversarial fixture's existing form.
+]
+"packages/gates/tests/test_assertions.py" = [
+    "SIM300", # 1 Yoda assertion is part of the frozen gate wording.
+]
+"packages/ingest/src/mip_ingest/vault.py" = [
+    "SIM105", # 3 explicit missing-file races keep filesystem cleanup best-effort and clear.
+]
+"packages/ingest/tests/test_source_records.py" = [
+    "SIM117", # 1 nested context spells out the two independent source-record resources.
+]
+"packages/llm/tests/test_llm_stub.py" = [
+    "SIM300", # 1 Yoda assertion preserves the stub's expected error wording.
+]
+"packages/llm/src/mip_llm/service.py" = [
+    "I001", # 1 import block is retained with the LLM service's concurrent source edit.
+]
+"packages/llm/src/mip_llm/settings.py" = [
+    "I001", # 1 import block is retained with the LLM settings' concurrent source edit.
+]
+"packages/llm/tests/test_service.py" = [
+    "SIM300", # 3 Yoda assertions preserve the service contract fixture idiom.
+]
+"packages/orchestrator/src/mip_orchestrator/config_io.py" = [
+    "SIM102", # 1 nested guard reflects the config's explicit optional override path.
+]
+"packages/store/tests/test_postgres_bypass.py" = [
+    "SIM117", # 1 nested context keeps raw-connection and store lifetimes distinct.
+]
+"packages/store/src/mip_store/repositories/_base.py" = [
+    "I001", # 1 import block is retained with the repository typing change.
+]
+"packages/store/tests/test_postgres_store.py" = [
+    "SIM117", # 8 nested contexts make transaction/connection ownership explicit.
+]
+"packages/workbench/tests/test_phase713_router.py" = [
+    "SIM300", # 1 Yoda assertion is retained in the router's frozen fixture.
+]
+
+# This Phase 7.14 matrix is owned by the concurrent test-depth work; keep its deliberate
+# naive-time and lambda fixtures out of this tooling-only ratchet until that work lands.
+"packages/store/tests/test_cross_store_protocol_matrix.py" = [
+    "I001", # 1 import ordering belongs to the matrix owner.
+    "DTZ001", # 1 naive datetime is the matrix's timezone-rejection input.
+    "E731", # 4 lambdas keep the four boundary operations compact and parameterized.
+]
+
+# These import-order findings are in concurrent typed-source edits; do not rewrite their
+# import blocks from this tooling-only change.
+"packages/ingest/src/mip_ingest/identity.py" = [
+    "I001", # 1 import order is owned by the identity-spine typing change.
+]
+"packages/store/src/mip_store/repositories/facts.py" = [
+    "I001", # 1 TYPE_CHECKING import order is owned by the repository typing change.
+]
+"packages/store/src/mip_store/repositories/identity.py" = [
+    "I001", # 1 TYPE_CHECKING import order is owned by the repository typing change.
+]
+
+# PERF: list-comprehension rewrites were reviewed but left unchanged because each loop's
+# intermediate structure is part of the domain explanation. Counts are the current findings.
+"packages/assembler/src/mip_assembler/grounding.py" = [
+    "PERF401", # 1 explicit token loop preserves the grounding filter's audit shape.
+]
+"packages/enrichment/src/mip_enrichment/connectors/irs990.py" = [
+    "PERF401", # 1 explicit connector loop preserves source-row provenance.
+]
+"packages/entity_resolution/src/mip_entity_resolution/resolver.py" = [
+    "PERF401", # 1 explicit candidate loop keeps ambiguity evidence readable.
+]
+"packages/ingest/src/mip_ingest/seed.py" = [
+    "PERF401", # 1 explicit materialization loop preserves seed ordering.
+]
+"packages/watch/src/mip_watch/service.py" = [
+    "PERF401", # 1 explicit watch loop keeps event attribution adjacent to its row.
+]
+"packages/workbench/src/mip_workbench/views.py" = [
+    "PERF401", # 1 explicit view loop preserves the rendered row grouping.
+]
+
+[tool.ruff.lint.isort]
+known-first-party = [
+    "mip_assembler",
+    "mip_backtest",
+    "mip_contracts",
+    "mip_delivery",
+    "mip_enrichment",
+    "mip_entity_resolution",
+    "mip_entry",
+    "mip_fastlane",
+    "mip_gates",
+    "mip_graph",
+    "mip_ingest",
+    "mip_llm",
+    "mip_orchestrator",
+    "mip_outcomes",
+    "mip_research",
+    "mip_retrieval",
+    "mip_scoring",
+    "mip_store",
+    "mip_watch",
+    "mip_workbench",
+]

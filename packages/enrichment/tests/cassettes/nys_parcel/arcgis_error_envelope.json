@@ -1,0 +1,20 @@
+{
+  "_comment": "The failure mode that matters most: ArcGIS returns its error envelope with HTTP 200. It is a transport failure and must raise ConnectorUnavailable, never read as 'no parcels' (F3.7).",
+  "request": {
+    "url": "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/MapServer/1/query",
+    "params": {
+      "where": "COUNTY_NAME = 'Larkspur' AND UPPER(PRIMARY_OWNER) LIKE '%VANDERMEER%'",
+      "outFields": "*",
+      "returnGeometry": "false",
+      "outSR": "4326",
+      "f": "json"
+    }
+  },
+  "response": {
+    "error": {
+      "code": 500,
+      "message": "Unable to complete operation.",
+      "details": ["Error performing query operation"]
+    }
+  }
+}

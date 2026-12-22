@@ -1,0 +1,29 @@
+[project]
+name = "mip-llm"
+version = "0.1.0"
+description = "The LLMService — typed task routing, structured output, cost logging"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "mip-contracts",
+    "anthropic>=0.40",
+    "google-genai>=1.0",
+    "httpx>=0.27",
+    "jsonschema>=4.23",
+    "pydantic-settings>=2.6",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+# The two live acceptance criteria, shipped as runnable artefacts (see README).
+mip-llm-gateway-smoke = "mip_llm.live:gateway_smoke_main"
+mip-llm-research-r2 = "mip_llm.live:research_r2_main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mip_llm"]
+
+[tool.uv.sources]
+mip-contracts = { workspace = true }

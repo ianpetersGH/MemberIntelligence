@@ -1,0 +1,21 @@
+[
+  {
+    "dos_id": "5188406",
+    "current_entity_name": "CEDAR KILL PROPERTIES LLC",
+    "initial_dos_filing_date": "2017-06-21T00:00:00.000",
+    "county": "Larkspur",
+    "jurisdiction": "New York",
+    "entity_type": "DOMESTIC LIMITED LIABILITY COMPANY",
+    "dos_process_name": "FREDERICK OSGOOD",
+    "dos_process_address_1": "C/O DOE ROE POE LLP",
+    "dos_process_address_2": "100 EXAMPLE ST",
+    "dos_process_city": "ALBANY",
+    "dos_process_state": "NY",
+    "dos_process_zip": "00010",
+    "registered_agent_name": "DOE ROE POE & MOE LLP",
+    "registered_agent_address_1": "100 EXAMPLE ST",
+    "registered_agent_city": "ALBANY",
+    "registered_agent_state": "NY",
+    "registered_agent_zip": "00010"
+  }
+]

@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://membership-intelligence.local/schemas/render_review.schema.json",
+  "title": "Render review output (F8.2)",
+  "description": "Adversarial render review response. Pass/fail plus the four F8.2 dimensions and reject codes drawn from the frozen registry.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "passed",
+    "grounding_ok",
+    "identity_discipline_ok",
+    "tone_ok",
+    "unknowns_complete",
+    "reasons"
+  ],
+  "properties": {
+    "passed": {
+      "type": "boolean",
+      "description": "True if the render passes adversarial review."
+    },
+    "grounding_ok": {
+      "type": "boolean",
+      "description": "Every declarative sentence maps to a slot or an attributed quote (F7.6). Blocking."
+    },
+    "identity_discipline_ok": {
+      "type": "boolean",
+      "description": "The visible document does not mix claims belonging to another same- or similar-name person. Blocking."
+    },
+    "tone_ok": {
+      "type": "boolean",
+      "description": "Business-diligence register; no sales move prescribed (F7.5). Advisory."
+    },
+    "unknowns_complete": {
+      "type": "boolean",
+      "description": "The 'what we don't know' block states the open slots and the research story (F7.10). Advisory."
+    },
+    "reasons": {
+      "type": "array",
+      "description": "Rejection reasons if passed is false. A closed set: a reviewer may not invent a reject code, because these reasons are persisted and feed the reviewer loop (F8.6).",
+      "items": {
+        "type": "string",
+        "enum": [
+          "sentence_ungrounded",
+          "sentence_value_mismatch",
+          "render_missing_source_or_date",
+          "render_contains_recommended_action"
+        ]
+      }
+    },
+    "notes": {
+      "type": "string",
+      "description": "Free text for the operator. Never parsed."
+    }
+  }
+}

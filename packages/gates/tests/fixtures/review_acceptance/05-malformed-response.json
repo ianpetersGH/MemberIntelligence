@@ -1,0 +1,16 @@
+{
+  "case_id": "off-schema-reviewer-response",
+  "acceptance_class": "malformed-response",
+  "requires_reviewer": true,
+  "expected_failure_class": "malformed_response",
+  "negative": [{
+    "doc": {"kind": "dossier", "household": "hh-acceptance", "title": "Schema probe", "sections": []},
+    "slots": [],
+    "reviewer_response": {"passed": "definitely", "reasons": ["invented_code"]}
+  }],
+  "positive": [{
+    "doc": {"kind": "dossier", "household": "hh-acceptance", "title": "Schema control", "sections": []},
+    "slots": [],
+    "reviewer_response": {"passed": true, "grounding_ok": true, "identity_discipline_ok": true, "tone_ok": true, "unknowns_complete": true, "reasons": [], "notes": "valid control"}
+  }]
+}

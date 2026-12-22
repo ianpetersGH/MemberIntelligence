@@ -1,0 +1,47 @@
+{
+  "_comment": "Recorded NYS GIS tax-parcel query: a Larkspur County owner whose tax-mailing address IS the property address — the F3.4 negative, resolved rather than left open.",
+  "request": {
+    "url": "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/MapServer/1/query",
+    "params": {
+      "where": "COUNTY_NAME = 'Larkspur' AND UPPER(PRIMARY_OWNER) LIKE '%TOLLIVER%'",
+      "outFields": "*",
+      "returnGeometry": "false",
+      "outSR": "4326",
+      "f": "json"
+    }
+  },
+  "response": {
+    "objectIdFieldName": "OBJECTID",
+    "globalIdFieldName": "",
+    "spatialReference": {"wkid": 4326, "latestWkid": 4326},
+    "features": [
+      {
+        "attributes": {
+          "OBJECTID": 402911,
+          "PRINT_KEY": "58.00-4-9.000",
+          "SBL": "58.-4-9",
+          "SWIS": "993000",
+          "COUNTY_NAME": "Larkspur",
+          "MUNI_NAME": "Pinehurst",
+          "SCHOOL_NAME": "Pinehurst CSD",
+          "PRIMARY_OWNER": "Tolliver Warren J",
+          "OWNER_TYPE": "01",
+          "PROP_CLASS": "210",
+          "ROLL_YR": 2026,
+          "ASSESS_LAND": 41000,
+          "ASSESS_TOTAL": 346500,
+          "FULL_MARKET_VAL": 385000,
+          "LOC_STREET": "42 Maplewood Ave",
+          "LOC_CITY": "Pinehurst",
+          "LOC_ZIP": "00035",
+          "MAIL_ADDR": "42 Maplewood Avenue",
+          "MAIL_CITY": "Pinehurst",
+          "MAIL_STATE": "NY",
+          "MAIL_ZIP": "00035",
+          "CALC_ACRES": 0.68,
+          "LAST_UPDATE": "2026-04-14"
+        }
+      }
+    ]
+  }
+}

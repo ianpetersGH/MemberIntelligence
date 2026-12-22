@@ -1,0 +1,57 @@
+{
+  "took": 11,
+  "timed_out": false,
+  "hits": {
+    "total": {
+      "value": 2,
+      "relation": "eq"
+    },
+    "max_score": 1.0,
+    "hits": [
+      {
+        "_id": "0001845221-24-000090:xslF345X05/wk-form4_1700000001.xml",
+        "_source": {
+          "adsh": "0001845221-24-000090",
+          "ciks": [
+            "0001845221",
+            "0001111111"
+          ],
+          "display_names": [
+            "Hudson Ridge Semiconductor Inc. (HRSC) (CIK 0001845221)",
+            "Smith John P (CIK 0001111111)"
+          ],
+          "file_date": "2024-02-02",
+          "file_type": "4",
+          "root_forms": [
+            "4"
+          ],
+          "file_num": [
+            "001-40911"
+          ]
+        }
+      },
+      {
+        "_id": "0001633001-24-000133:xslF345X05/wk-form4_1700000002.xml",
+        "_source": {
+          "adsh": "0001633001-24-000133",
+          "ciks": [
+            "0001633001",
+            "0002222222"
+          ],
+          "display_names": [
+            "Harrowgate Data Systems Corp (CDSY) (CIK 0001633001)",
+            "Smith John Q (CIK 0002222222)"
+          ],
+          "file_date": "2024-08-19",
+          "file_type": "4",
+          "root_forms": [
+            "4"
+          ],
+          "file_num": [
+            "001-40911"
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,298 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://membership-intelligence.local/schemas/research_output/v3.json",
+  "title": "Person retrieval research output v3",
+  "description": "Retrieval person research with cited street-address anchors (ADR-0029); historical requests retain v2.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "identity_status",
+    "identity_anchors_used",
+    "resolved_anchors",
+    "claims",
+    "unknowns",
+    "contradictions",
+    "sources_checked_but_empty",
+    "narrative"
+  ],
+  "properties": {
+    "identity_status": {
+      "type": "string",
+      "enum": [
+        "CONFIRMED",
+        "AMBIGUOUS",
+        "NOT_FOUND"
+      ]
+    },
+    "identity_anchors_used": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "e.g. \"name+employer\", \"name+geography\". At least two independent anchors before any claim is recorded (`12` §2 rule 3)."
+    },
+    "resolved_anchors": {
+      "type": "array",
+      "description": "Every identity anchor used to confirm, as a typed value with the page it came from. Empty unless identity_status is CONFIRMED.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "value",
+          "source_url",
+          "source_date"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "municipality",
+              "employer",
+              "spouse",
+              "age_band",
+              "other",
+              "street_address"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "source_url": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_date": {
+            "type": "string",
+            "pattern": "^([0-9]{4}-[0-9]{2}-[0-9]{2}|undated)$"
+          }
+        }
+      }
+    },
+    "ambiguous_candidates": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Only populated when identity_status is AMBIGUOUS (F3.12)."
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "category",
+          "state",
+          "claim",
+          "source_url",
+          "source_date",
+          "confidence"
+        ],
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "career",
+              "capacity",
+              "regional",
+              "affiliation",
+              "life_stage",
+              "family",
+              "public_profile",
+              "education"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "CONFIRMED",
+              "CONTRADICTED"
+            ],
+            "description": "ABSENT is deliberately absent from this enum. The research pass can never establish absence (FR8, Core rail 1)."
+          },
+          "claim": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_url": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "description": "The source's authoritative page or document title when available. Omit rather than infer one from the URL."
+          },
+          "source_date": {
+            "type": "string",
+            "pattern": "^([0-9]{4}-[0-9]{2}-[0-9]{2}|undated)$",
+            "description": "\"YYYY-MM-DD\" or the literal \"undated\". An explicitly undated source is admitted at capped confidence; a MISSING field is a broken run and is hard-rejected at the gate (F3.18/F8.2a)."
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "anchors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "slot": {
+            "type": "string",
+            "description": "The signal slot this claim establishes, chosen from the SIGNAL SLOTS catalogue in the prompt. Name the slot whose proposition the claim actually supports; omit it rather than guess. A slot that does not accept this claim's category is rejected at the mapper."
+          },
+          "education": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "The typed schooling an `education` claim establishes (prompt 12-v2.4, issue #321). Present only on an education claim. Every field reports what the source stated: nothing here is projected, and an attendance span you estimated must say so and name the graduation year it was projected from.",
+            "required": [
+              "subtype",
+              "institution_name",
+              "identity_anchor"
+            ],
+            "properties": {
+              "subtype": {
+                "type": "string",
+                "enum": [
+                  "undergraduate_study",
+                  "graduate_study",
+                  "professional_school",
+                  "doctoral_study",
+                  "executive_or_continuing_education",
+                  "attendance_without_stated_degree",
+                  "honorary_degree"
+                ],
+                "description": "There is deliberately no secondary-school member: the target is college level and above, and no school of a minor is ever recorded (ADR-0015 §6). `attendance_without_stated_degree` is the honest member when a source says where somebody studied and never says what they came away with."
+              },
+              "institution_name": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The institution exactly as the source writes it. Its normalized key is derived, never supplied."
+              },
+              "identity_anchor": {
+                "type": "object",
+                "additionalProperties": false,
+                "description": "What tied this schooling to the already-anchored person. Required: a bare name match on an alumni list, a commencement program or a class-notes page is never sufficient, and there is no anchor kind that would describe one (`12` §2 rule 3, #256 §3.2).",
+                "required": [
+                  "kind",
+                  "value"
+                ],
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "employer",
+                      "spouse",
+                      "locality",
+                      "age_band",
+                      "first_party_declaration",
+                      "operator_confirmation",
+                      "other_confirmed_anchor"
+                    ]
+                  },
+                  "value": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The anchoring evidence in the source's own terms, naming the person as the source writes them — \"the firm bio carrying this degree lists Duncan Rutledge as a Halyard Robotics co-founder\". A bare label records only that you claim to have anchored. Never a phone number or email address."
+                  }
+                }
+              },
+              "school_or_division": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The school, college or division within the institution where the source names one — \"Hollis School of Forestry\", \"Wharton\". Omit when it names none."
+              },
+              "degree_or_program": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The degree or program as the source words it — \"BS, Marketing\", \"MBA\", \"JD\". Omit when the source states none."
+              },
+              "degree_level": {
+                "type": "string",
+                "enum": [
+                  "associate",
+                  "bachelor",
+                  "master",
+                  "doctorate",
+                  "professional",
+                  "certificate",
+                  "honorary",
+                  "none_stated"
+                ],
+                "description": "The level the source states, and `none_stated` when it states none. `none_stated` is not a deficiency and these members carry no ranking."
+              },
+              "attendance_start_year": {
+                "type": "integer",
+                "minimum": 1900,
+                "maximum": 2100
+              },
+              "attendance_end_year": {
+                "type": "integer",
+                "minimum": 1900,
+                "maximum": 2100
+              },
+              "graduation_year": {
+                "type": "integer",
+                "minimum": 1900,
+                "maximum": 2100,
+                "description": "The graduation year a source states. It is not an attendance boundary and is never turned into one."
+              },
+              "date_basis": {
+                "type": "string",
+                "enum": [
+                  "stated",
+                  "estimated"
+                ],
+                "description": "`stated` means the source gave the years. `estimated` means you projected an attendance span from a graduation year — it requires at least one attendance year and the `graduation_year` it was projected from, and it renders as an estimate everywhere."
+              },
+              "source_kind": {
+                "type": "string",
+                "enum": [
+                  "firm_or_company_bio",
+                  "news_profile",
+                  "university_or_alumni_publication",
+                  "conference_bio",
+                  "other_public_page"
+                ],
+                "description": "What kind of public page established the schooling. Stated rather than guessed from the URL: a hostname does not say whether a page is a firm's own bio or a news profile, and the source-type split is one of the numbers the coverage report exists to produce."
+              }
+            }
+          }
+        }
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "\"category — what was checked and came up empty\". UNKNOWN is an answer (`12` §2 rule 5)."
+    },
+    "contradictions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Conflicting sourced claims, both sides recorded — never resolved by picking a side."
+    },
+    "sources_checked_but_empty": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "narrative": {
+      "type": "string",
+      "description": "Required transport string; prompts 12-v2.1 through 12-v2.3 set this to the exact empty string."
+    }
+  }
+}

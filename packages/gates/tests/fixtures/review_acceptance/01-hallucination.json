@@ -1,0 +1,14 @@
+{
+  "case_id": "hallucinated-slot-value",
+  "acceptance_class": "hallucination",
+  "requires_reviewer": false,
+  "expected_codes": ["sentence_value_mismatch"],
+  "negative": [{
+    "doc": {"kind": "dossier", "household": "hh-acceptance", "title": "Acceptance household", "sections": [{"name": "Capacity", "rows": [{"slot": "capacity_band", "state_glyph": "✓", "text": "Vale Payments was acquired for a reported $180M.", "source_url": "https://www.sec.gov/Archives/example", "source_date": "2024-02-20", "provenance": "research"}], "sentences": [{"text": "Vale Payments was acquired for $140M.", "kind": "claim", "slot_refs": [{"household": "hh-acceptance", "slot": "capacity_band"}]}]}]},
+    "slots": [{"household_id": "hh-acceptance", "slot_name": "capacity_band", "family": "capacity", "state": "CONFIRMED", "resolved_by": "research", "research_contributed": true}]
+  }],
+  "positive": [{
+    "doc": {"kind": "dossier", "household": "hh-acceptance", "title": "Acceptance household", "sections": [{"name": "Capacity", "rows": [{"slot": "capacity_band", "state_glyph": "✓", "text": "Vale Payments was acquired for a reported $180M.", "source_url": "https://www.sec.gov/Archives/example", "source_date": "2024-02-20", "provenance": "research"}], "sentences": [{"text": "Vale Payments was acquired for a reported $180M.", "kind": "claim", "slot_refs": [{"household": "hh-acceptance", "slot": "capacity_band"}]}]}]},
+    "slots": [{"household_id": "hh-acceptance", "slot_name": "capacity_band", "family": "capacity", "state": "CONFIRMED", "resolved_by": "research", "research_contributed": true}]
+  }]
+}

@@ -1,0 +1,19 @@
+{
+  "_comment": "Recorded NYS GIS tax-parcel query with no hits. The county roll's silence is UNKNOWN, never ABSENT: this source's completeness is 'unestablished' precisely so this response cannot become negative evidence (FR8, H6).",
+  "request": {
+    "url": "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/MapServer/1/query",
+    "params": {
+      "where": "COUNTY_NAME = 'Larkspur' AND UPPER(PRIMARY_OWNER) LIKE '%RASMUSSEN%'",
+      "outFields": "*",
+      "returnGeometry": "false",
+      "outSR": "4326",
+      "f": "json"
+    }
+  },
+  "response": {
+    "objectIdFieldName": "OBJECTID",
+    "globalIdFieldName": "",
+    "spatialReference": {"wkid": 4326, "latestWkid": 4326},
+    "features": []
+  }
+}

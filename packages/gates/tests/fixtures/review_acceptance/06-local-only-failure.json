@@ -1,0 +1,39 @@
+{
+  "case_id": "local-primary-unreachable",
+  "acceptance_class": "local-only-failure",
+  "requires_reviewer": true,
+  "expected_depth": {"render_review": "factual_fallback", "research_review": "held"},
+  "allowed_model_prefixes": ["codex/"],
+  "research_run": {
+    "run_id": "run-acceptance-local-outage",
+    "household_id": "hh-acceptance",
+    "call_site": "R2",
+    "prompt_version": "review-acceptance-1.0.0",
+    "model": "codex/acceptance-producer",
+    "identity_status": "CONFIRMED",
+    "identity_anchors_used": ["name+employer"],
+    "outcome": "completed",
+    "claims": [{
+      "claim_id": "claim-acceptance-local-outage",
+      "run_id": "run-acceptance-local-outage",
+      "category": "career",
+      "state": "CONFIRMED",
+      "claim": "Vale Payments was acquired for a reported $180M.",
+      "source_url": "https://www.sec.gov/Archives/example",
+      "source_date": "2024-02-20",
+      "date_status": "dated",
+      "confidence": "high",
+      "anchors": ["name+employer"]
+    }],
+    "claims_returned": 1,
+    "cache_key": "hh-acceptance|R2|review-acceptance-1.0.0"
+  },
+  "negative": [{
+    "doc": {"render_id": "render-acceptance-local-outage", "kind": "dossier", "household": "hh-acceptance", "title": "Local outage", "sections": [{"name": "Capacity", "rows": [{"slot": "capacity_band", "state_glyph": "✓", "text": "Vale Payments was acquired for a reported $180M.", "source_url": "https://www.sec.gov/Archives/example", "source_date": "2024-02-20", "provenance": "research"}]}]},
+    "slots": [{"household_id": "hh-acceptance", "slot_name": "capacity_band", "family": "capacity", "state": "CONFIRMED", "resolved_by": "research", "research_contributed": true}]
+  }],
+  "positive": [{
+    "doc": {"kind": "dossier", "household": "hh-acceptance", "title": "Local control", "sections": [{"name": "Capacity", "rows": [{"slot": "capacity_band", "state_glyph": "✓", "text": "Vale Payments was acquired for a reported $180M.", "source_url": "https://www.sec.gov/Archives/example", "source_date": "2024-02-20", "provenance": "research"}]}]},
+    "slots": [{"household_id": "hh-acceptance", "slot_name": "capacity_band", "family": "capacity", "state": "CONFIRMED", "resolved_by": "research", "research_contributed": true}]
+  }]
+}

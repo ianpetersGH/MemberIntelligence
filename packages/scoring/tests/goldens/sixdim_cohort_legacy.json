@@ -1,0 +1,881 @@
+{
+  "A_capacity_unknown": {
+    "capacity_norm": 0.0,
+    "completeness": 0.4392523364485982,
+    "computed_at": null,
+    "evaluation_run_id": null,
+    "evidence_strength": 87.16917627161995,
+    "exploration_eligible": false,
+    "families_evidenced": 4,
+    "fit": 0.0,
+    "household_id": "hh-596-a-capacity-unknown",
+    "include_research": true,
+    "lookalike_norm": 0.6676791272468694,
+    "model_version": "scoring-mvp-0.1.3",
+    "quadrant": "promising_thin",
+    "reason_codes": [
+      {
+        "code": "capacity_below_floor",
+        "contribution": 0.0,
+        "phrase": "Capacity score below configured floor"
+      },
+      {
+        "code": "regional_tie_confirmed",
+        "contribution": null,
+        "phrase": "Confirmed tie to the region"
+      },
+      {
+        "code": "second_home_derived",
+        "contribution": null,
+        "phrase": "Second-home ownership signal confirmed"
+      },
+      {
+        "code": "life_stage_confirmed",
+        "contribution": null,
+        "phrase": "Life-stage signal confirmed"
+      },
+      {
+        "code": "member_tie_unknown",
+        "contribution": null,
+        "phrase": "No tie detected \u2014 unknown, not absent"
+      },
+      {
+        "code": "archetype_match",
+        "contribution": 0.6676791272468694,
+        "phrase": "Archetype similarity meets configured threshold"
+      },
+      {
+        "code": "thin_picture",
+        "contribution": null,
+        "phrase": "Promising evidence with an incomplete picture"
+      }
+    ],
+    "referral_route": null,
+    "run_id": null,
+    "social_boost": 0.0,
+    "surfaced_by": "Three family season passes on one household",
+    "territorial_ceiling_applied": false,
+    "tier": "watch"
+  },
+  "A_engagement_confirmed_low": {
+    "capacity_norm": 0.9666267300396739,
+    "completeness": 0.5981308411214954,
+    "computed_at": null,
+    "evaluation_run_id": null,
+    "evidence_strength": 55.91015402006091,
+    "exploration_eligible": false,
+    "families_evidenced": 4,
+    "fit": 86.1428560294092,
+    "household_id": "hh-596-a-engagement-confirmed-low",
+    "include_research": true,
+    "lookalike_norm": 0.7676791272468695,
+    "model_version": "scoring-mvp-0.1.3",
+    "quadrant": "strong",
+    "reason_codes": [
+      {
+        "code": "capacity_confirmed",
+        "contribution": 0.9666267300396739,
+        "phrase": "Capacity signal confirmed"
+      },
+      {
+        "code": "regional_tie_confirmed",
+        "contribution": null,
+        "phrase": "Confirmed tie to the region"
+      },
+      {
+        "code": "second_home_derived",
+        "contribution": null,
+        "phrase": "Second-home ownership signal confirmed"
+      },
+      {
+        "code": "life_stage_confirmed",
+        "contribution": null,
+        "phrase": "Life-stage signal confirmed"
+      },
+      {
+        "code": "member_tie_unknown",
+        "contribution": null,
+        "phrase": "No tie detected \u2014 unknown, not absent"
+      },
+      {
+        "code": "archetype_match",
+        "contribution": 0.7676791272468695,
+        "phrase": "Archetype similarity meets configured threshold"
+      }
+    ],
+    "referral_route": null,
+    "run_id": null,
+    "social_boost": 0.0,
+    "surfaced_by": "Three family season passes on one household",
+    "territorial_ceiling_applied": false,
+    "tier": "A"
+  },
+  "A_engagement_unavailable": {
+    "capacity_norm": 0.9666267300396739,
+    "completeness": 0.40186915887850466,
+    "computed_at": null,
+    "evaluation_run_id": null,
+    "evidence_strength": 85.16160641162818,
+    "exploration_eligible": false,
+    "families_evidenced": 4,
+    "fit": 86.1428560294092,
+    "household_id": "hh-596-a-engagement-unavailable",
+    "include_research": true,
+    "lookalike_norm": 0.7676791272468695,
+    "model_version": "scoring-mvp-0.1.3",
+    "quadrant": "promising_thin",
+    "reason_codes": [
+      {
+        "code": "capacity_confirmed",
+        "contribution": 0.9666267300396739,
+        "phrase": "Capacity signal confirmed"
+      },
+      {
+        "code": "regional_tie_confirmed",
+        "contribution": null,
+        "phrase": "Confirmed tie to the region"
+      },
+      {
+        "code": "second_home_derived",
+        "contribution": null,
+        "phrase": "Second-home ownership signal confirmed"
+      },
+      {
+        "code": "life_stage_confirmed",
+        "contribution": null,
+        "phrase": "Life-stage signal confirmed"
+      },
+      {
+        "code": "member_tie_unknown",
+        "contribution": null,
+        "phrase": "No tie detected \u2014 unknown, not absent"
+      },
+      {
+        "code": "archetype_match",
+        "contribution": 0.7676791272468695,
+        "phrase": "Archetype similarity meets configured threshold"
+      },
+      {
+        "code": "thin_picture",
+        "contribution": null,
+        "phrase": "Promising evidence with an incomplete picture"
+      }
+    ],
+    "referral_route": null,
+    "run_id": null,
+    "social_boost": 0.0,
+    "surfaced_by": "Three family season passes on one household",
+    "territorial_ceiling_applied": false,
+    "tier": "A"
+  },
+  "A_engagement_unknown": {
+    "capacity_norm": 0.9666267300396739,
+    "completeness": 0.40186915887850466,
+    "computed_at": null,
+    "evaluation_run_id": null,
+    "evidence_strength": 85.16160641162818,
+    "exploration_eligible": false,
+    "families_evidenced": 4,
+    "fit": 86.1428560294092,
+    "household_id": "hh-596-a-engagement-unknown",
+    "include_research": true,
+    "lookalike_norm": 0.7676791272468695,
+    "model_version": "scoring-mvp-0.1.3",
+    "quadrant": "promising_thin",
+    "reason_codes": [
+      {
+        "code": "capacity_confirmed",
+        "contribution": 0.9666267300396739,
+        "phrase": "Capacity signal confirmed"
+      },
+      {
+        "code": "regional_tie_confirmed",
+        "contribution": null,
+        "phrase": "Confirmed tie to the region"
+      },
+      {
+        "code": "second_home_derived",
+        "contribution": null,
+        "phrase": "Second-home ownership signal confirmed"
+      },
+      {
+        "code": "life_stage_confirmed",
+        "contribution": null,
+        "phrase": "Life-stage signal confirmed"
+      },
+      {
+        "code": "member_tie_unknown",
+        "contribution": null,
+        "phrase": "No tie detected \u2014 unknown, not absent"
+      },
+      {
+        "code": "archetype_match",
+        "contribution": 0.7676791272468695,
+        "phrase": "Archetype similarity meets configured threshold"
+      },
+      {
+        "code": "thin_picture",
+        "contribution": null,
+        "phrase": "Promising evidence with an incomplete picture"
+      }
+    ],
+    "referral_route": null,
+    "run_id": null,
+    "social_boost": 0.0,
+    "surfaced_by": "Three family season passes on one household",
+    "territorial_ceiling_applied": false,
+    "tier": "A"
+  },
+  "A_full": {
+    "capacity_norm": 0.9666267300396739,
+    "completeness": 0.5981308411214954,
+    "computed_at": null,
+    "evaluation_run_id": null,
+    "evidence_strength": 100.0,
+    "exploration_eligible": false,
+    "families_evidenced": 5,
+    "fit": 96.7152785498903,
+    "household_id": "hh-596-a-full",
+    "include_research": true,
+    "lookalike_norm": 0.9676791272468694,
+    "model_version": "scoring-mvp-0.1.3",
+    "quadrant": "strong",
+    "reason_codes": [
+      {
+        "code": "capacity_confirmed",
+        "contribution": 0.9666267300396739,
+        "phrase": "Capacity signal confirmed"
+      },
+      {
+        "code": "regional_tie_confirmed",
+        "contribution": null,
+        "phrase": "Confirmed tie to the region"
+      },
+      {
+        "code": "second_home_derived",
+        "contribution": null,
+        "phrase": "Second-home ownership signal confirmed"
+      },
+      {
+        "code": "life_stage_confirmed",
+        "contribution": null,
+        "phrase": "Life-stage signal confirmed"
+      },
+      {
+        "code": "member_tie_unknown",
+        "contribution": null,
+        "phrase": "No tie detected \u2014 unknown, not absent"
+      },
+      {
+        "code": "archetype_match",
+        "contribution": 0.9676791272468694,
+        "phrase": "Archetype similarity meets configured threshold"
+      }
+    ],
+    "referral_route": null,
+    "run_id": null,
+    "social_boost": 0.0,
+    "surfaced_by": "Three family season passes on one household",
+    "territorial_ceiling_applied": false,
+    "tier": "A"
+  },
+  "B_absent_reads": {
+    "capacity_norm": 0.9726762775527075,
+    "completeness": 0.5420560747663552,
+    "computed_at": null,
+    "evaluation_run_id": null,
+    "evidence_strength": 36.18492104543576,
+    "exploration_eligible": true,
+    "families_evidenced": 2,
+    "fit": 66.38096654235392,
+    "household_id": "hh-596-b-absent-reads",
+    "include_research": true,
+    "lookalike_norm": 0.4530215057967561,
+    "model_version": "scoring-mvp-0.1.3",
+    "quadrant": "looked_not_there",
+    "reason_codes": [
+      {
+        "code": "breadth_gate_capped",
+        "contribution": null,
+        "phrase": "Capped at B: fewer than three families"
+      },
+      {
+        "code": "capacity_confirmed",
+        "contribution": 0.9726762775527075,
+        "phrase": "Capacity signal confirmed"
+      },
+      {
+        "code": "member_tie_unknown",
+        "contribution": null,
+        "phrase": "No tie detected \u2014 unknown, not absent"
+      },
+      {
+        "code": "archetype_no_match",
+        "contribution": 0.4530215057967561,
+        "phrase": "Archetype similarity is below configured threshold"
+      },
+      {
+        "code": "exploration_slice",
+        "contribution": 0.9726762775527075,
+        "phrase": "Surfaced as an exploration-slice record"
+      }
+    ],
+    "referral_route": null,
+    "run_id": null,
+    "social_boost": 0.0,
+    "surfaced_by": "Single premium day ticket",
+    "territorial_ceiling_applied": false,
+    "tier": "B"
+  },
+  "C_confirmed_tie": {
+    "capacity_norm": 0.9666267300396739,
+    "completeness": 0.6728971962616823,
+    "computed_at": null,
+    "evaluation_run_id": null,
+    "evidence_strength": 100.0,
+    "exploration_eligible": false,
+    "families_evidenced": 5,
+    "fit": 100.0,
+    "household_id": "hh-596-c-confirmed-tie",
+    "include_research": true,
+    "lookalike_norm": 0.9676791272468694,
+    "model_version": "scoring-mvp-0.1.3",
+    "quadrant": "strong",
+    "reason_codes": [
+      {
+        "code": "capacity_confirmed",
+        "contribution": 0.9666267300396739,
+        "phrase": "Capacity signal confirmed"
+      },
+      {
+        "code": "regional_tie_confirmed",
+        "contribution": null,
+        "phrase": "Confirmed tie to the region"
+      },
+      {
+        "code": "second_home_derived",
+        "contribution": null,
+        "phrase": "Second-home ownership signal confirmed"
+      },
+      {
+        "code": "life_stage_confirmed",
+        "contribution": null,
+        "phrase": "Life-stage signal confirmed"
+      },
+      {
+        "code": "member_tie_detected",
+        "contribution": 0.5,
+        "phrase": "Detected tie to a current member"
+      },
+      {
+        "code": "archetype_match",
+        "contribution": 0.9676791272468694,
+        "phrase": "Archetype similarity meets configured threshold"
+      }
+    ],
+    "referral_route": "member-0001",
+    "run_id": null,
+    "social_boost": 0.5,
+    "surfaced_by": "Persistent co-presence with a current member",
+    "territorial_ceiling_applied": false,
+    "tier": "A"
+  },
+  "D_crossed": {
+    "capacity_norm": 0.8646647167633873,
+    "completeness": 0.2616822429906542,
+    "computed_at": null,
+    "evaluation_run_id": null,
+    "evidence_strength": 60.632707978245314,
+    "exploration_eligible": false,
+    "families_evidenced": 3,
+    "fit": 68.17648523337563,
+    "household_id": "hh-596-d-territorial",
+    "include_research": true,
+    "lookalike_norm": 0.537553232908034,
+    "model_version": "scoring-mvp-0.1.3",
+    "quadrant": "promising_thin",
+    "reason_codes": [
+      {
+        "code": "capacity_confirmed",
+        "contribution": 0.8646647167633873,
+        "phrase": "Capacity signal confirmed"
+      },
+      {
+        "code": "regional_tie_confirmed",
+        "contribution": null,
+        "phrase": "Confirmed tie to the region"
+      },
+      {
+        "code": "second_home_derived",
+        "contribution": null,
+        "phrase": "Second-home ownership signal confirmed"
+      },
+      {
+        "code": "member_tie_unknown",
+        "contribution": null,
+        "phrase": "No tie detected \u2014 unknown, not absent"
+      },
+      {
+        "code": "archetype_match",
+        "contribution": 0.537553232908034,
+        "phrase": "Archetype similarity meets configured threshold"
+      },
+      {
+        "code": "thin_picture",
+        "contribution": null,
+        "phrase": "Promising evidence with an incomplete picture"
+      }
+    ],
+    "referral_route": null,
+    "run_id": null,
+    "social_boost": 0.0,
+    "surfaced_by": "Qualifying deed recorded in the territory",
+    "territorial_ceiling_applied": false,
+    "tier": "A"
+  },
+  "D_territorial": {
+    "capacity_norm": 0.8646647167633873,
+    "completeness": 0.2616822429906542,
+    "computed_at": null,
+    "evaluation_run_id": null,
+    "evidence_strength": 60.632707978245314,
+    "exploration_eligible": false,
+    "families_evidenced": 3,
+    "fit": 68.17648523337563,
+    "household_id": "hh-596-d-territorial",
+    "include_research": true,
+    "lookalike_norm": 0.537553232908034,
+    "model_version": "scoring-mvp-0.1.3",
+    "quadrant": "promising_thin",
+    "reason_codes": [
+      {
+        "code": "territorial_ceiling",
+        "contribution": null,
+        "phrase": "Territorial entry: score ceiling armed"
+      },
+      {
+        "code": "capacity_confirmed",
+        "contribution": 0.8646647167633873,
+        "phrase": "Capacity signal confirmed"
+      },
+      {
+        "code": "regional_tie_confirmed",
+        "contribution": null,
+        "phrase": "Confirmed tie to the region"
+      },
+      {
+        "code": "second_home_derived",
+        "contribution": null,
+        "phrase": "Second-home ownership signal confirmed"
+      },
+      {
+        "code": "member_tie_unknown",
+        "contribution": null,
+        "phrase": "No tie detected \u2014 unknown, not absent"
+      },
+      {
+        "code": "archetype_match",
+        "contribution": 0.537553232908034,
+        "phrase": "Archetype similarity meets configured threshold"
+      },
+      {
+        "code": "thin_picture",
+        "contribution": null,
+        "phrase": "Promising evidence with an incomplete picture"
+      }
+    ],
+    "referral_route": null,
+    "run_id": null,
+    "social_boost": 0.0,
+    "surfaced_by": "Qualifying deed recorded in the territory",
+    "territorial_ceiling_applied": true,
+    "tier": "C"
+  },
+  "all_unknown": {
+    "capacity_norm": 0.0,
+    "completeness": 0.0,
+    "computed_at": null,
+    "evaluation_run_id": null,
+    "evidence_strength": 0.0,
+    "exploration_eligible": false,
+    "families_evidenced": 0,
+    "fit": 0.0,
+    "household_id": "hh-596-all-unknown",
+    "include_research": true,
+    "lookalike_norm": 0.0,
+    "model_version": "scoring-mvp-0.1.3",
+    "quadrant": "unknown",
+    "reason_codes": [
+      {
+        "code": "capacity_below_floor",
+        "contribution": 0.0,
+        "phrase": "Capacity score below configured floor"
+      },
+      {
+        "code": "member_tie_unknown",
+        "contribution": null,
+        "phrase": "No tie detected \u2014 unknown, not absent"
+      },
+      {
+        "code": "archetype_no_match",
+        "contribution": 0.0,
+        "phrase": "Archetype similarity is below configured threshold"
+      }
+    ],
+    "referral_route": null,
+    "run_id": null,
+    "social_boost": 0.0,
+    "surfaced_by": null,
+    "territorial_ceiling_applied": false,
+    "tier": "watch"
+  },
+  "capacity_confirmed_low": {
+    "capacity_norm": 0.0,
+    "completeness": 0.09345794392523366,
+    "computed_at": null,
+    "evaluation_run_id": null,
+    "evidence_strength": 0.0,
+    "exploration_eligible": false,
+    "families_evidenced": 0,
+    "fit": 0.0,
+    "household_id": "hh-596-capacity-confirmed-low",
+    "include_research": true,
+    "lookalike_norm": 0.0,
+    "model_version": "scoring-mvp-0.1.3",
+    "quadrant": "unknown",
+    "reason_codes": [
+      {
+        "code": "capacity_contradicted",
+        "contribution": null,
+        "phrase": "A confident low-capacity read"
+      },
+      {
+        "code": "capacity_below_floor",
+        "contribution": 0.0,
+        "phrase": "Capacity score below configured floor"
+      },
+      {
+        "code": "member_tie_unknown",
+        "contribution": null,
+        "phrase": "No tie detected \u2014 unknown, not absent"
+      },
+      {
+        "code": "archetype_no_match",
+        "contribution": 0.0,
+        "phrase": "Archetype similarity is below configured threshold"
+      }
+    ],
+    "referral_route": null,
+    "run_id": null,
+    "social_boost": 0.0,
+    "surfaced_by": "Fixture cohort row (#596 S0)",
+    "territorial_ceiling_applied": false,
+    "tier": "watch"
+  },
+  "capacity_conflicting": {
+    "capacity_norm": 0.3296799539643607,
+    "completeness": 0.16822429906542058,
+    "computed_at": null,
+    "evaluation_run_id": null,
+    "evidence_strength": 6.042308230733936,
+    "exploration_eligible": false,
+    "families_evidenced": 1,
+    "fit": 19.33431607069366,
+    "household_id": "hh-596-capacity-conflicting",
+    "include_research": true,
+    "lookalike_norm": 0.11338747577048429,
+    "model_version": "scoring-mvp-0.1.3",
+    "quadrant": "unknown",
+    "reason_codes": [
+      {
+        "code": "capacity_confirmed",
+        "contribution": 0.3296799539643607,
+        "phrase": "Capacity signal confirmed"
+      },
+      {
+        "code": "capacity_contradicted",
+        "contribution": null,
+        "phrase": "A confident low-capacity read"
+      },
+      {
+        "code": "member_tie_unknown",
+        "contribution": null,
+        "phrase": "No tie detected \u2014 unknown, not absent"
+      },
+      {
+        "code": "archetype_no_match",
+        "contribution": 0.11338747577048429,
+        "phrase": "Archetype similarity is below configured threshold"
+      }
+    ],
+    "referral_route": null,
+    "run_id": null,
+    "social_boost": 0.0,
+    "surfaced_by": "Fixture cohort row (#596 S0)",
+    "territorial_ceiling_applied": false,
+    "tier": "watch"
+  },
+  "inbound_lead_ready": {
+    "capacity_norm": 0.9666267300396739,
+    "completeness": 0.5981308411214954,
+    "computed_at": null,
+    "evaluation_run_id": null,
+    "evidence_strength": 100.0,
+    "exploration_eligible": false,
+    "families_evidenced": 5,
+    "fit": 96.7152785498903,
+    "household_id": "hh-596-inbound-lead-ready",
+    "include_research": true,
+    "lookalike_norm": 0.9676791272468694,
+    "model_version": "scoring-mvp-0.1.3",
+    "quadrant": "strong",
+    "reason_codes": [
+      {
+        "code": "capacity_confirmed",
+        "contribution": 0.9666267300396739,
+        "phrase": "Capacity signal confirmed"
+      },
+      {
+        "code": "regional_tie_confirmed",
+        "contribution": null,
+        "phrase": "Confirmed tie to the region"
+      },
+      {
+        "code": "second_home_derived",
+        "contribution": null,
+        "phrase": "Second-home ownership signal confirmed"
+      },
+      {
+        "code": "life_stage_confirmed",
+        "contribution": null,
+        "phrase": "Life-stage signal confirmed"
+      },
+      {
+        "code": "member_tie_unknown",
+        "contribution": null,
+        "phrase": "No tie detected \u2014 unknown, not absent"
+      },
+      {
+        "code": "archetype_match",
+        "contribution": 0.9676791272468694,
+        "phrase": "Archetype similarity meets configured threshold"
+      }
+    ],
+    "referral_route": null,
+    "run_id": null,
+    "social_boost": 0.0,
+    "surfaced_by": "Household submitted a membership inquiry form",
+    "territorial_ceiling_applied": false,
+    "tier": "A"
+  },
+  "joint_instrument_two_adults": {
+    "capacity_norm": 0.9816843611112658,
+    "completeness": 0.17094017094017094,
+    "computed_at": null,
+    "evaluation_run_id": null,
+    "evidence_strength": 28.822157225446244,
+    "exploration_eligible": true,
+    "families_evidenced": 1,
+    "fit": 54.268343289009636,
+    "household_id": "hh-596-joint-instrument-two-adults",
+    "include_research": true,
+    "lookalike_norm": 0.3,
+    "model_version": "scoring-mvp-0.1.3",
+    "quadrant": "unknown",
+    "reason_codes": [
+      {
+        "code": "capacity_confirmed",
+        "contribution": 0.9816843611112658,
+        "phrase": "Capacity signal confirmed"
+      },
+      {
+        "code": "member_tie_unknown",
+        "contribution": null,
+        "phrase": "No tie detected \u2014 unknown, not absent"
+      },
+      {
+        "code": "archetype_no_match",
+        "contribution": 0.3,
+        "phrase": "Archetype similarity is below configured threshold"
+      },
+      {
+        "code": "exploration_slice",
+        "contribution": 0.9816843611112658,
+        "phrase": "Surfaced as an exploration-slice record"
+      }
+    ],
+    "referral_route": null,
+    "run_id": null,
+    "social_boost": 0.0,
+    "surfaced_by": "Fixture cohort row (#596 S0)",
+    "territorial_ceiling_applied": false,
+    "tier": "B"
+  },
+  "possible_path_only": {
+    "capacity_norm": 0.8646647167633873,
+    "completeness": 0.09345794392523366,
+    "computed_at": null,
+    "evaluation_run_id": null,
+    "evidence_strength": 21.070685294285255,
+    "exploration_eligible": true,
+    "families_evidenced": 1,
+    "fit": 50.93126888553006,
+    "household_id": "hh-596-possible-path-only",
+    "include_research": true,
+    "lookalike_norm": 0.3,
+    "model_version": "scoring-mvp-0.1.3",
+    "quadrant": "unknown",
+    "reason_codes": [
+      {
+        "code": "capacity_confirmed",
+        "contribution": 0.8646647167633873,
+        "phrase": "Capacity signal confirmed"
+      },
+      {
+        "code": "member_tie_unknown",
+        "contribution": null,
+        "phrase": "No tie detected \u2014 unknown, not absent"
+      },
+      {
+        "code": "archetype_no_match",
+        "contribution": 0.3,
+        "phrase": "Archetype similarity is below configured threshold"
+      },
+      {
+        "code": "exploration_slice",
+        "contribution": 0.8646647167633873,
+        "phrase": "Surfaced as an exploration-slice record"
+      }
+    ],
+    "referral_route": null,
+    "run_id": null,
+    "social_boost": 0.0,
+    "surfaced_by": "Fixture cohort row (#596 S0)",
+    "territorial_ceiling_applied": false,
+    "tier": "B"
+  },
+  "publicity_only": {
+    "capacity_norm": 0.0,
+    "completeness": 0.03738317757009346,
+    "computed_at": null,
+    "evaluation_run_id": null,
+    "evidence_strength": 10.989331798812023,
+    "exploration_eligible": false,
+    "families_evidenced": 1,
+    "fit": 0.0,
+    "household_id": "hh-596-publicity-only",
+    "include_research": true,
+    "lookalike_norm": 0.0,
+    "model_version": "scoring-mvp-0.1.3",
+    "quadrant": "unknown",
+    "reason_codes": [
+      {
+        "code": "capacity_below_floor",
+        "contribution": 0.0,
+        "phrase": "Capacity score below configured floor"
+      },
+      {
+        "code": "member_tie_unknown",
+        "contribution": null,
+        "phrase": "No tie detected \u2014 unknown, not absent"
+      },
+      {
+        "code": "archetype_no_match",
+        "contribution": 0.0,
+        "phrase": "Archetype similarity is below configured threshold"
+      }
+    ],
+    "referral_route": null,
+    "run_id": null,
+    "social_boost": 0.0,
+    "surfaced_by": "Fixture cohort row (#596 S0)",
+    "territorial_ceiling_applied": false,
+    "tier": "watch"
+  },
+  "sparse_positive_capacity_only": {
+    "capacity_norm": 0.8646647167633873,
+    "completeness": 0.09345794392523366,
+    "computed_at": null,
+    "evaluation_run_id": null,
+    "evidence_strength": 21.070685294285255,
+    "exploration_eligible": true,
+    "families_evidenced": 1,
+    "fit": 50.93126888553006,
+    "household_id": "hh-596-sparse-positive-capacity-only",
+    "include_research": true,
+    "lookalike_norm": 0.3,
+    "model_version": "scoring-mvp-0.1.3",
+    "quadrant": "unknown",
+    "reason_codes": [
+      {
+        "code": "capacity_confirmed",
+        "contribution": 0.8646647167633873,
+        "phrase": "Capacity signal confirmed"
+      },
+      {
+        "code": "member_tie_unknown",
+        "contribution": null,
+        "phrase": "No tie detected \u2014 unknown, not absent"
+      },
+      {
+        "code": "archetype_no_match",
+        "contribution": 0.3,
+        "phrase": "Archetype similarity is below configured threshold"
+      },
+      {
+        "code": "exploration_slice",
+        "contribution": 0.8646647167633873,
+        "phrase": "Surfaced as an exploration-slice record"
+      }
+    ],
+    "referral_route": null,
+    "run_id": null,
+    "social_boost": 0.0,
+    "surfaced_by": "Fixture cohort row (#596 S0)",
+    "territorial_ceiling_applied": false,
+    "tier": "B"
+  },
+  "sparse_positive_regional": {
+    "capacity_norm": 0.0,
+    "completeness": 0.08411214953271029,
+    "computed_at": null,
+    "evaluation_run_id": null,
+    "evidence_strength": 19.78101134198003,
+    "exploration_eligible": false,
+    "families_evidenced": 1,
+    "fit": 0.0,
+    "household_id": "hh-596-sparse-positive-regional",
+    "include_research": true,
+    "lookalike_norm": 0.19421745996289255,
+    "model_version": "scoring-mvp-0.1.3",
+    "quadrant": "unknown",
+    "reason_codes": [
+      {
+        "code": "capacity_below_floor",
+        "contribution": 0.0,
+        "phrase": "Capacity score below configured floor"
+      },
+      {
+        "code": "regional_tie_confirmed",
+        "contribution": null,
+        "phrase": "Confirmed tie to the region"
+      },
+      {
+        "code": "member_tie_unknown",
+        "contribution": null,
+        "phrase": "No tie detected \u2014 unknown, not absent"
+      },
+      {
+        "code": "archetype_no_match",
+        "contribution": 0.19421745996289255,
+        "phrase": "Archetype similarity is below configured threshold"
+      }
+    ],
+    "referral_route": null,
+    "run_id": null,
+    "social_boost": 0.0,
+    "surfaced_by": "Fixture cohort row (#596 S0)",
+    "territorial_ceiling_applied": false,
+    "tier": "watch"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "label": "recorded_fixture",
+  "files": [
+    "anchors.json",
+    "expected.json",
+    "retrieval/01_duplicate_retrieval.json",
+    "retrieval/02_retrieval_outage.json",
+    "runs/01_appointment.json",
+    "runs/02_acquisition.json",
+    "runs/03_bereavement.json",
+    "runs/04_local_fire_employer.json",
+    "runs/05_honour_undated.json",
+    "runs/06_namesake_other_household.json",
+    "runs/07_syndicated_repeat.json",
+    "runs/08_divorce_sourced_date.json",
+    "runs/09_run_refused.json",
+    "runs/10_contradicted_claim.json",
+    "runs/11_claim_missing_source_url.json"
+  ]
+}

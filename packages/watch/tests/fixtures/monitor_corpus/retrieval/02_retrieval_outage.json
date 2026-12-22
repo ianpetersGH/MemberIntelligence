@@ -1,0 +1,7 @@
+{
+  "id": "retrieval_outage",
+  "error": "RetrievalOutcomeUnknown",
+  "provider": "parallel",
+  "reason": "gateway timeout on provider task dispatch",
+  "provider_run_id": "probe-outage-001"
+}

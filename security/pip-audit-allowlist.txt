@@ -1,0 +1,4 @@
+# No vulnerabilities are currently accepted.
+# If an exception is unavoidable, add exactly:
+# VULN-ID | YYYY-MM-DD | owner/reason and remediation plan
+# The security script rejects entries whose expiry date has passed.

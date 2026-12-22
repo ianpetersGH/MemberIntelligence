@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>org.memberintelligence.llama-server</string>
+  <key>UserName</key>
+  <string>_mipinference</string>
+  <key>WorkingDirectory</key>
+  <string>/var/empty</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>@LLAMA_SERVER_PATH@</string>
+    <string>--model</string>
+    <string>@MODEL_FILE_PATH@</string>
+    <string>--host</string>
+    <string>@PRIVATE_BIND_ADDRESS@</string>
+    <string>--port</string>
+    <string>@PORT@</string>
+    <string>--ssl-cert-file</string>
+    <string>@TLS_CERTIFICATE_PATH@</string>
+    <string>--ssl-key-file</string>
+    <string>@TLS_PRIVATE_KEY_PATH@</string>
+    <string>--api-key-file</string>
+    <string>@API_TOKEN_FILE_PATH@</string>
+    <string>--no-webui</string>
+    <string>--no-slots</string>
+    <string>--no-cache-prompt</string>
+    <string>--offline</string>
+    <string>--log-disable</string>
+  </array>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <dict>
+    <key>SuccessfulExit</key>
+    <false/>
+  </dict>
+  <key>ThrottleInterval</key>
+  <integer>10</integer>
+  <key>ProcessType</key>
+  <string>Background</string>
+  <key>Umask</key>
+  <integer>63</integer>
+  <key>StandardOutPath</key>
+  <string>/dev/null</string>
+  <key>StandardErrorPath</key>
+  <string>/dev/null</string>
+</dict>
+</plist>

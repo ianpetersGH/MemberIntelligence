@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://membership-intelligence.local/schemas/dossier_prose.schema.json",
+  "title": "Dossier prose output (Tech §6 job 3)",
+  "description": "Short-version narrative prose over resolved slots and the gated narrative only.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["sentences"],
+  "properties": {
+    "sentences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text", "slot_names"],
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "description": "One declarative sentence of grounded narrative prose."
+          },
+          "slot_names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The names of the resolved slots this sentence grounds on."
+          }
+        }
+      }
+    }
+  }
+}

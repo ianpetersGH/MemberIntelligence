@@ -1,0 +1,82 @@
+[
+  {
+    "request": {
+      "method": "POST",
+      "path": "/SALESWEBUC/fetchSalesWebData",
+      "body": {
+        "data": {
+          "counties": [
+            "990000"
+          ],
+          "munis": [],
+          "schools": [],
+          "criterias": [
+            {
+              "fieldName": "buyer",
+              "value": "Osgood"
+            }
+          ],
+          "sortBy": [],
+          "offset": 0,
+          "limit": 200
+        }
+      }
+    },
+    "response": {
+      "status": 200,
+      "json": {
+        "status": "success",
+        "app": {
+          "data": {
+            "oServiceResponse": {
+              "status": "SUCCESS",
+              "fullLength": 2,
+              "salesWebList": [
+                {
+                  "saleTranNmbr": 2099000104,
+                  "saleDt": "2024-05-20T04:00:00Z[UTC]",
+                  "salePriceAmt": 1450000,
+                  "buyerFirstName": "FREDERICK R",
+                  "buyerLastName": "OSGOOD",
+                  "sellerFirstName": "",
+                  "sellerLastName": "HALCYON RIDGE PARTNERS LLC",
+                  "swisCd": "992800",
+                  "swisCo": "99",
+                  "swisMuniCd": "",
+                  "printKey": "12.-1-34.1",
+                  "stNmbr": "118",
+                  "stName": "JUNIPER MEADOW RD",
+                  "zipCd": "00041",
+                  "bookNmbr": 102,
+                  "pageNmbr": 932,
+                  "rptTypeCd": "1",
+                  "rollYr": 2024
+                },
+                {
+                  "saleTranNmbr": 2099000105,
+                  "saleDt": "2019-08-29T04:00:00Z[UTC]",
+                  "salePriceAmt": 320000,
+                  "buyerFirstName": "FREDERICK R",
+                  "buyerLastName": "OSGOOD",
+                  "sellerFirstName": "MARIE",
+                  "sellerLastName": "PENDERGAST",
+                  "swisCd": "993400",
+                  "swisCo": "99",
+                  "swisMuniCd": "",
+                  "printKey": "89.-3-7",
+                  "stNmbr": "",
+                  "stName": "COUNTY ROUTE 900C",
+                  "zipCd": "",
+                  "bookNmbr": 598,
+                  "pageNmbr": 389,
+                  "rptTypeCd": "1",
+                  "rollYr": 2019
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+]

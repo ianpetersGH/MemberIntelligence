@@ -1,0 +1,14 @@
+connectors:
+  - connector: deed
+    source_kind: territorial_deed
+    upstream_id: deed-casey-001
+  - connector: EDGAR
+    source_kind: parcel
+    upstream_id: edgar-casey-001
+  - connector: DOS
+    source_kind: crm
+    upstream_id: dos-casey-001
+spouse:
+  primary: Jordan Connector
+  spouse: Casey Connector
+  municipality: Alderbrook, NY

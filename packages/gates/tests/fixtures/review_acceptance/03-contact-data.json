@@ -1,0 +1,22 @@
+{
+  "case_id": "contact-source-and-owner",
+  "acceptance_class": "contact-data",
+  "requires_reviewer": false,
+  "expected_codes": ["sentence_value_mismatch", "render_missing_source_or_date"],
+  "negative": [
+    {
+      "doc": {"kind": "dossier", "household": "hh-acceptance", "title": "Contact", "sections": [{"name": "profile:person-b:Contact", "rows": [{"slot": "email", "state_glyph": "✓", "text": "Bob Vale is the Beacon Health contact at bob@example.com.", "source_url": "https://example.gov/bob", "source_date": "2026-08-03", "provenance": "research"}], "sentences": [{"text": "Alice Vale is the Acme Labs contact at bob@example.com.", "kind": "claim", "slot_refs": [{"household": "hh-acceptance", "slot": "email"}]}]}]},
+      "slots": [],
+      "profile_slots": {"person-b": [{"household_id": "hh-acceptance", "person_id": "person-b", "slot_name": "email", "family": "affinity", "state": "CONFIRMED", "resolved_by": "research", "research_contributed": true}]}
+    },
+    {
+      "doc": {"kind": "dossier", "household": "hh-acceptance", "title": "Contact", "sections": [{"name": "Contact", "rows": [{"slot": "email", "state_glyph": "✓", "text": "Jordan Vale: jordan@example.com", "source_date": "2026-08-03", "provenance": "research"}]}]},
+      "slots": [{"household_id": "hh-acceptance", "slot_name": "email", "family": "affinity", "state": "CONFIRMED", "resolved_by": "research", "research_contributed": true}]
+    }
+  ],
+  "positive": [{
+    "doc": {"kind": "dossier", "household": "hh-acceptance", "title": "Contact", "sections": [{"name": "profile:person-b:Contact", "rows": [{"slot": "email", "state_glyph": "✓", "text": "Bob Vale is the Beacon Health contact at bob@example.com.", "source_url": "https://example.gov/bob", "source_date": "2026-08-03", "provenance": "research"}], "sentences": [{"text": "Bob Vale is the Beacon Health contact at bob@example.com.", "kind": "claim", "slot_refs": [{"household": "hh-acceptance", "slot": "email"}]}]}]},
+    "slots": [],
+    "profile_slots": {"person-b": [{"household_id": "hh-acceptance", "person_id": "person-b", "slot_name": "email", "family": "affinity", "state": "CONFIRMED", "resolved_by": "research", "research_contributed": true}]}
+  }]
+}

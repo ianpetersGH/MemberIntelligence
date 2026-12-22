@@ -1,0 +1,21 @@
+{
+  "weights_version": "sixdim-provisional-1",
+  "kind": "provisional_heuristic",
+  "opportunity_point": null,
+  "ranking_opportunity_point": null,
+  "readiness_state": "unknown",
+  "readiness_point": null,
+  "confidence": 0.0,
+  "completeness": 0.0,
+  "unavailable_share": 0.0,
+  "assessment_state": "unassessed",
+  "lane": "unassessed",
+  "dimensions": [
+    {"dimension": "capacity", "title": "Capacity", "state": "unknown", "value": null, "confidence": 0.0, "statement": "This dimension is not yet known."},
+    {"dimension": "engagement", "title": "Engagement", "state": "unknown", "value": null, "confidence": 0.0, "statement": "This dimension is not yet known."},
+    {"dimension": "use_case_fit", "title": "Membership use-case fit", "state": "unknown", "value": null, "confidence": 0.0, "statement": "This dimension is not yet known."},
+    {"dimension": "regional_attachment", "title": "Regional attachment/access", "state": "unknown", "value": null, "confidence": 0.0, "statement": "This dimension is not yet known."},
+    {"dimension": "member_relationships", "title": "Member relationships", "state": "unknown", "value": null, "confidence": 0.0, "statement": "This dimension is not yet known."},
+    {"dimension": "buying_readiness", "title": "Buying readiness", "state": "unknown", "value": null, "confidence": 0.0, "statement": "This dimension is not yet known."}
+  ]
+}

@@ -1,0 +1,14 @@
+[Unit]
+Description=MIP source capture
+After=network.target
+
+[Service]
+Type=oneshot
+User=mip
+WorkingDirectory=@MIP_ROOT@
+Environment=MIP_ENV_FILE=@MIP_ENV_FILE@
+Environment=MIP_CONFIG=@MIP_CONFIG@
+ExecStart=@MIP_ROOT@/scripts/mip-cron.sh capture @CAPTURE_FILE@ --source @SOURCE_ID@ --format ndjson --scope production --completeness unestablished
+Restart=on-failure
+RestartSec=30
+NoNewPrivileges=true

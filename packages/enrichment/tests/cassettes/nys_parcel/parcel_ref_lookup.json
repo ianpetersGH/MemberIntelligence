@@ -1,0 +1,47 @@
+{
+  "_comment": "The join-key door: when the operator (or ingest) already holds Household.primary_residence_parcel, the roll is asked by tax map id rather than by name. The parcel id is a join key and never a rendered field (F9.6).",
+  "request": {
+    "url": "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/MapServer/1/query",
+    "params": {
+      "where": "PRINT_KEY IN ('104.00-2-14.100')",
+      "outFields": "*",
+      "returnGeometry": "false",
+      "outSR": "4326",
+      "f": "json"
+    }
+  },
+  "response": {
+    "objectIdFieldName": "OBJECTID",
+    "globalIdFieldName": "",
+    "spatialReference": {"wkid": 4326, "latestWkid": 4326},
+    "features": [
+      {
+        "attributes": {
+          "OBJECTID": 418223,
+          "PRINT_KEY": "104.00-2-14.100",
+          "SBL": "104.-2-14.1",
+          "SWIS": "994800",
+          "COUNTY_NAME": "Larkspur",
+          "MUNI_NAME": "Alderbrook",
+          "SCHOOL_NAME": "Larkspur Union CSD",
+          "PRIMARY_OWNER": "Marchetti Delphine & Marchetti Paul",
+          "OWNER_TYPE": "01",
+          "PROP_CLASS": "210",
+          "ROLL_YR": 2026,
+          "ASSESS_LAND": 210000,
+          "ASSESS_TOTAL": 1638000,
+          "FULL_MARKET_VAL": 1820000,
+          "LOC_STREET": "148 Juniper Meadow Rd",
+          "LOC_CITY": "Alderbrook",
+          "LOC_ZIP": "00041",
+          "MAIL_ADDR": "215 Sackett Street Apt 4B",
+          "MAIL_CITY": "Brooklyn",
+          "MAIL_STATE": "NY",
+          "MAIL_ZIP": "11231",
+          "CALC_ACRES": 4.31,
+          "LAST_UPDATE": "2026-04-14"
+        }
+      }
+    ]
+  }
+}

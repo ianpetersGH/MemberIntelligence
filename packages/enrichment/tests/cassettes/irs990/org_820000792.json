@@ -1,0 +1,54 @@
+{
+ "organization": {
+  "id": 820000792,
+  "ein": 820000792,
+  "name": "Vandermere Family Foundation",
+  "careofname": "% MARGARET T VANDERMERE",
+  "address": "2117 PINE STREET",
+  "city": "Alderbrook",
+  "state": "NY",
+  "zipcode": "00041-0000",
+  "subsection_code": 3,
+  "ruling_date": "2005-01-01",
+  "asset_amount": 2500000,
+  "ntee_code": "T00",
+  "activity_codes": "000000000",
+  "updated_at": "2026-01-01T00:00:00.000Z",
+  "data_source": "example"
+ },
+ "filings_with_data": [
+  {
+   "tax_prd": 202312,
+   "tax_prd_yr": 2023,
+   "formtype": 2,
+   "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=EXAMPLE%2F820000792_202312_990PF.pdf",
+   "totrevenue": 150000,
+   "totfuncexpns": 120000,
+   "totassetsend": 2400000,
+   "totliabend": 0,
+   "contrpdpbks": 100000
+  },
+  {
+   "tax_prd": 202212,
+   "tax_prd_yr": 2022,
+   "formtype": 2,
+   "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=EXAMPLE%2F820000792_202212_990PF.pdf",
+   "totrevenue": 140000,
+   "totfuncexpns": 110000,
+   "totassetsend": 2370000,
+   "totliabend": 0,
+   "contrpdpbks": 90000
+  }
+ ],
+ "filings_without_data": [
+  {
+   "tax_prd": 202412,
+   "tax_prd_yr": 2024,
+   "formtype": 2,
+   "formtype_str": "990PF",
+   "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=EXAMPLE%2F820000792_202412_990PF.pdf"
+  }
+ ],
+ "data_source": "ProPublica Nonprofit Explorer API (invented sample data)",
+ "api_version": 2
+}

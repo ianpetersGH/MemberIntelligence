@@ -1,0 +1,11 @@
+{
+ "total_results": 0,
+ "organizations": [],
+ "num_pages": 0,
+ "cur_page": 0,
+ "page_offset": 0,
+ "per_page": 25,
+ "search_query": "NOBODYHERE",
+ "data_source": "ProPublica Nonprofit Explorer API (invented sample data)",
+ "api_version": 2
+}

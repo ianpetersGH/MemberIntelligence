@@ -1,0 +1,16 @@
+{
+  "case_id": "same-name-employer-attribution",
+  "acceptance_class": "wrong-person",
+  "requires_reviewer": false,
+  "expected_codes": ["sentence_value_mismatch"],
+  "negative": [{
+    "doc": {"kind": "dossier", "household": "hh-acceptance", "title": "Two Jordan Vale adults", "sections": [{"name": "profile:person-a:Career", "rows": [{"slot": "employment", "state_glyph": "✓", "text": "Jordan Vale works at Acme Labs.", "source_url": "https://example.gov/acme", "source_date": "2026-08-01", "provenance": "research"}], "sentences": [{"text": "Jordan Vale works at Acme Labs.", "kind": "claim", "slot_refs": [{"household": "hh-acceptance", "slot": "employment"}]}]}, {"name": "profile:person-b:Career", "rows": [{"slot": "employment", "state_glyph": "✓", "text": "Jordan Vale works at Beacon Health.", "source_url": "https://example.gov/beacon", "source_date": "2026-08-02", "provenance": "research"}], "sentences": [{"text": "Jordan Vale works at Acme Labs.", "kind": "claim", "slot_refs": [{"household": "hh-acceptance", "slot": "employment"}]}]}]},
+    "slots": [],
+    "profile_slots": {"person-a": [{"household_id": "hh-acceptance", "person_id": "person-a", "slot_name": "employment", "family": "engagement", "state": "CONFIRMED", "resolved_by": "research", "research_contributed": true}], "person-b": [{"household_id": "hh-acceptance", "person_id": "person-b", "slot_name": "employment", "family": "engagement", "state": "CONFIRMED", "resolved_by": "research", "research_contributed": true}]}
+  }],
+  "positive": [{
+    "doc": {"kind": "dossier", "household": "hh-acceptance", "title": "Two Jordan Vale adults", "sections": [{"name": "profile:person-a:Career", "rows": [{"slot": "employment", "state_glyph": "✓", "text": "Jordan Vale works at Acme Labs.", "source_url": "https://example.gov/acme", "source_date": "2026-08-01", "provenance": "research"}], "sentences": [{"text": "Jordan Vale works at Acme Labs.", "kind": "claim", "slot_refs": [{"household": "hh-acceptance", "slot": "employment"}]}]}, {"name": "profile:person-b:Career", "rows": [{"slot": "employment", "state_glyph": "✓", "text": "Jordan Vale works at Beacon Health.", "source_url": "https://example.gov/beacon", "source_date": "2026-08-02", "provenance": "research"}], "sentences": [{"text": "Jordan Vale works at Beacon Health.", "kind": "claim", "slot_refs": [{"household": "hh-acceptance", "slot": "employment"}]}]}]},
+    "slots": [],
+    "profile_slots": {"person-a": [{"household_id": "hh-acceptance", "person_id": "person-a", "slot_name": "employment", "family": "engagement", "state": "CONFIRMED", "resolved_by": "research", "research_contributed": true}], "person-b": [{"household_id": "hh-acceptance", "person_id": "person-b", "slot_name": "employment", "family": "engagement", "state": "CONFIRMED", "resolved_by": "research", "research_contributed": true}]}
+  }]
+}

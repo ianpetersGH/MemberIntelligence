@@ -1,0 +1,18 @@
+{
+  "cohort": {
+    "cohort_ref": "0000000000000000000000000000000000000000000000000000000000000000",
+    "strata_by_profile": {"fixture-profile": "confirmed"},
+    "cells": [
+      {"profile_id": "fixture-profile", "arm": "A_direct_only", "replayed": true, "standard_version": "v1"},
+      {"profile_id": "fixture-profile", "arm": "B_parallel_base_x2", "replayed": true, "standard_version": "v1"},
+      {"profile_id": "fixture-profile", "arm": "F_combined_union", "replayed": true, "standard_version": "v1"}
+    ]
+  },
+  "claims": [
+    {"profile_id": "fixture-profile", "arm": "A_direct_only", "stratum": "confirmed", "claim_key": "direct-founder", "category": "career", "value": "Founder", "citation_url": "https://www.example.com/direct", "identity_confirmed": true, "adjudication_verdict": "supported", "citation_tier3_passed": true, "useful": true},
+    {"profile_id": "fixture-profile", "arm": "B_parallel_base_x2", "stratum": "confirmed", "claim_key": "retrieval-founder", "category": "career", "value": "Founder", "citation_url": "https://example.com/retrieval", "identity_confirmed": true, "adjudication_verdict": "supported", "citation_tier3_passed": true, "useful": true},
+    {"profile_id": "fixture-profile", "arm": "F_combined_union", "stratum": "confirmed", "claim_key": "union-founder", "category": "career", "value": "Founder", "citation_url": "https://example.com/retrieval", "identity_confirmed": true, "adjudication_verdict": "supported", "citation_tier3_passed": true, "useful": true}
+  ],
+  "identities": [],
+  "calls": []
+}

@@ -1,0 +1,16 @@
+# Phase 7.15 focused Bandit policy. XML parsing, URL opening, and SQL construction are
+# the actionable families for this repository; no family is globally skipped.
+tests:
+  - B310  # URL openers must validate their scheme before use.
+  - B405  # xml.etree imports are unsafe for untrusted XML.
+  - B406  # etree.parse requires safe parser handling.
+  - B407  # xml.dom.minidom imports are unsafe for untrusted XML.
+  - B408  # etree.parse calls require safe parser handling.
+  - B409  # XML entity expansion must remain blocked.
+  - B411  # etree calls require safe parser handling.
+  - B608  # SQL strings are reviewed at the mapping boundary.
+exclude_dirs:
+ - .git
+ - .venv
+ - tests
+ - bench

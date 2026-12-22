@@ -1,0 +1,10 @@
+# Load no secret here. scripts/mip-cron.sh reads MIP_ENV_FILE outside the repository.
+MIP_ENV_FILE=/etc/mip/runtime.env
+MIP_CONFIG=/srv/mip/current/config.yaml
+
+# Capture placeholder: replace path/source only after the source contract is approved.
+5 * * * * cd /srv/mip/current && scripts/mip-cron.sh capture /srv/mip/inbox/export.ndjson --source SOURCE_ID --format ndjson --scope production --completeness unestablished >> /var/log/mip/capture.log 2>&1
+15 * * * * cd /srv/mip/current && scripts/mip-cron.sh detect --since 2026-01-01T00:00:00Z >> /var/log/mip/detect.log 2>&1
+15 2 * * * cd /srv/mip/current && scripts/mip-cron.sh nightly >> /var/log/mip/nightly.log 2>&1
+30 3 * * 1 cd /srv/mip/current && scripts/mip-cron.sh weekly >> /var/log/mip/weekly.log 2>&1
+*/5 * * * * cd /srv/mip/current && scripts/mip-cron.sh fastlane --once >> /var/log/mip/fastlane.log 2>&1

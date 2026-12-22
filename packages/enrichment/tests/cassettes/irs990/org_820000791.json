@@ -1,0 +1,54 @@
+{
+ "organization": {
+  "id": 820000791,
+  "ein": 820000791,
+  "name": "Thornbury Family Foundation",
+  "careofname": "% C/O THE EXAMPLE ADVISORY COMPANY",
+  "address": "PO BOX 100",
+  "city": "Albany",
+  "state": "NY",
+  "zipcode": "12201-0100",
+  "subsection_code": 3,
+  "ruling_date": "2005-01-01",
+  "asset_amount": 4200000,
+  "ntee_code": "T00",
+  "activity_codes": "000000000",
+  "updated_at": "2026-01-01T00:00:00.000Z",
+  "data_source": "example"
+ },
+ "filings_with_data": [
+  {
+   "tax_prd": 202312,
+   "tax_prd_yr": 2023,
+   "formtype": 2,
+   "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=EXAMPLE%2F820000791_202312_990PF.pdf",
+   "totrevenue": 300000,
+   "totfuncexpns": 250000,
+   "totassetsend": 4100000,
+   "totliabend": 0,
+   "contrpdpbks": 200000
+  },
+  {
+   "tax_prd": 202212,
+   "tax_prd_yr": 2022,
+   "formtype": 2,
+   "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=EXAMPLE%2F820000791_202212_990PF.pdf",
+   "totrevenue": 280000,
+   "totfuncexpns": 240000,
+   "totassetsend": 4050000,
+   "totliabend": 0,
+   "contrpdpbks": 190000
+  }
+ ],
+ "filings_without_data": [
+  {
+   "tax_prd": 202112,
+   "tax_prd_yr": 2021,
+   "formtype": 2,
+   "formtype_str": "990PF",
+   "pdf_url": "https://projects.propublica.org/nonprofits/download-filing?path=EXAMPLE%2F820000791_202112_990PF.pdf"
+  }
+ ],
+ "data_source": "ProPublica Nonprofit Explorer API (invented sample data)",
+ "api_version": 2
+}

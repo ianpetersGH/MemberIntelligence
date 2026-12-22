@@ -1,0 +1,66 @@
+{
+  "api_version": "1.0",
+  "pagination": {"page": 1, "per_page": 100, "count": 5, "pages": 1},
+  "results": [
+    {
+      "contributor_name": "THORNBURY, PHIL",
+      "contributor_city": "ALDERBROOK",
+      "contributor_state": "NY",
+      "contributor_employer": "SELF",
+      "contributor_occupation": "INVESTOR",
+      "contribution_receipt_amount": 2900.0,
+      "contribution_receipt_date": "2024-03-11T00:00:00",
+      "committee_id": "C00401224",
+      "committee": {
+        "committee_id": "C00401224",
+        "name": "EXAMPLE FEDERAL COMMITTEE",
+        "party": "XYZ",
+        "party_full": "Example Party"
+      },
+      "recipient_committee_org_type": "W",
+      "candidate_name": "DOE, JANE",
+      "candidate_office_full": "Senate",
+      "party": "XYZ",
+      "memo_text": "EARMARKED FOR EXAMPLE FEDERAL COMMITTEE",
+      "line_number_label": "SA17A",
+      "load_date": "2024-04-15T09:14:22"
+    },
+    {
+      "contributor_name": "THORNBURY, PHILIP",
+      "contributor_city": "ALDERBROOK",
+      "contributor_state": "NY",
+      "contribution_receipt_amount": 5000.0,
+      "contribution_receipt_date": "2023-09-30T00:00:00",
+      "committee": {"name": "ANOTHER EXAMPLE PAC", "party": "ABC", "party_full": "Other Party"},
+      "candidate_name": "ROE, RICHARD",
+      "party": "ABC"
+    },
+    {
+      "contributor_name": "THORNBURY, PHIL",
+      "contributor_city": "ALDERBROOK",
+      "contributor_state": "NY",
+      "contribution_receipt_amount": 1000.0,
+      "contribution_receipt_date": "2022-06-02T00:00:00",
+      "committee": {"name": "A THIRD COMMITTEE", "party": "XYZ"},
+      "party": "XYZ"
+    },
+    {
+      "contributor_name": "THORNBURY, PHIL",
+      "contributor_city": "ALDERBROOK",
+      "contributor_state": "NY",
+      "contribution_receipt_amount": 250.0,
+      "contribution_receipt_date": "2021-10-19T00:00:00",
+      "committee": {"name": "A FOURTH COMMITTEE", "party": "ABC"},
+      "party": "ABC"
+    },
+    {
+      "contributor_name": "THORNBURY, PHIL",
+      "contributor_city": "SAN FRANCISCO",
+      "contributor_state": "CA",
+      "contribution_receipt_amount": 999999.0,
+      "contribution_receipt_date": "2025-01-05T00:00:00",
+      "committee": {"name": "A DIFFERENT PERSONS COMMITTEE", "party": "XYZ"},
+      "party": "XYZ"
+    }
+  ]
+}

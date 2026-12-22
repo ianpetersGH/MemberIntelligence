@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>org.mip.nightly</string>
+  <key>WorkingDirectory</key><string>@MIP_ROOT@</string>
+  <key>ProgramArguments</key><array><string>@MIP_ROOT@/scripts/mip-cron.sh</string><string>nightly</string></array>
+  <key>EnvironmentVariables</key><dict><key>MIP_ENV_FILE</key><string>@MIP_ENV_FILE@</string><key>MIP_CONFIG</key><string>@MIP_CONFIG@</string></dict>
+  <key>StartCalendarInterval</key><dict><key>Hour</key><integer>2</integer><key>Minute</key><integer>15</integer></dict>
+  <key>KeepAlive</key><dict><key>SuccessfulExit</key><false/></dict>
+</dict></plist>

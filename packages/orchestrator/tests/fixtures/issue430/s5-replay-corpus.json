@@ -1,0 +1,434 @@
+{
+ "cohort": {
+  "cohort_ref": "85c83b7ad3a45ac567d4b32ac688ad6d0172fa216b3b6825a74d94e1a58115e8",
+  "strata_by_profile": {
+   "fixture-profile-019ab5727dbca4fa21bd": "identity_hard_case",
+   "fixture-profile-20a7503f1da12e0bdd03": "identity_hard_case",
+   "fixture-profile-269e145650629273efbb": "confirmed",
+   "fixture-profile-59ba73c4b327d8e34d9c": "identity_hard_case",
+   "fixture-profile-8a35a94a6188501216ae": "confirmed",
+   "fixture-profile-b18d08c976c210175b70": "confirmed",
+   "fixture-profile-c0dba3bb39b6a67071ac": "identity_hard_case",
+   "fixture-profile-d2e3d82013d3b5f7336c": "identity_hard_case",
+   "fixture-profile-fa751ad40adc252f98e6": "confirmed",
+   "fixture-profile-fd45bb96a58ff462b95e": "confirmed"
+  },
+  "cells": [
+   {
+    "profile_id": "fixture-profile-019ab5727dbca4fa21bd",
+    "arm": "D_cascade_direct_then_base",
+    "replayed": true,
+    "standard_version": "v1"
+   },
+   {
+    "profile_id": "fixture-profile-019ab5727dbca4fa21bd",
+    "arm": "E_cascade_direct_then_pro",
+    "replayed": true,
+    "standard_version": "v1"
+   },
+   {
+    "profile_id": "fixture-profile-20a7503f1da12e0bdd03",
+    "arm": "D_cascade_direct_then_base",
+    "replayed": true,
+    "standard_version": "v1"
+   },
+   {
+    "profile_id": "fixture-profile-20a7503f1da12e0bdd03",
+    "arm": "E_cascade_direct_then_pro",
+    "replayed": true,
+    "standard_version": "v1"
+   },
+   {
+    "profile_id": "fixture-profile-269e145650629273efbb",
+    "arm": "D_cascade_direct_then_base",
+    "replayed": true,
+    "standard_version": "v1"
+   },
+   {
+    "profile_id": "fixture-profile-269e145650629273efbb",
+    "arm": "E_cascade_direct_then_pro",
+    "replayed": true,
+    "standard_version": "v1"
+   },
+   {
+    "profile_id": "fixture-profile-59ba73c4b327d8e34d9c",
+    "arm": "D_cascade_direct_then_base",
+    "replayed": true,
+    "standard_version": "v1"
+   },
+   {
+    "profile_id": "fixture-profile-59ba73c4b327d8e34d9c",
+    "arm": "E_cascade_direct_then_pro",
+    "replayed": true,
+    "standard_version": "v1"
+   },
+   {
+    "profile_id": "fixture-profile-8a35a94a6188501216ae",
+    "arm": "D_cascade_direct_then_base",
+    "replayed": true,
+    "standard_version": "v1"
+   },
+   {
+    "profile_id": "fixture-profile-8a35a94a6188501216ae",
+    "arm": "E_cascade_direct_then_pro",
+    "replayed": true,
+    "standard_version": "v1"
+   },
+   {
+    "profile_id": "fixture-profile-b18d08c976c210175b70",
+    "arm": "D_cascade_direct_then_base",
+    "replayed": true,
+    "standard_version": "v1"
+   },
+   {
+    "profile_id": "fixture-profile-b18d08c976c210175b70",
+    "arm": "E_cascade_direct_then_pro",
+    "replayed": true,
+    "standard_version": "v1"
+   },
+   {
+    "profile_id": "fixture-profile-c0dba3bb39b6a67071ac",
+    "arm": "D_cascade_direct_then_base",
+    "replayed": true,
+    "standard_version": "v1"
+   },
+   {
+    "profile_id": "fixture-profile-c0dba3bb39b6a67071ac",
+    "arm": "E_cascade_direct_then_pro",
+    "replayed": true,
+    "standard_version": "v1"
+   },
+   {
+    "profile_id": "fixture-profile-d2e3d82013d3b5f7336c",
+    "arm": "D_cascade_direct_then_base",
+    "replayed": true,
+    "standard_version": "v1"
+   },
+   {
+    "profile_id": "fixture-profile-d2e3d82013d3b5f7336c",
+    "arm": "E_cascade_direct_then_pro",
+    "replayed": true,
+    "standard_version": "v1"
+   },
+   {
+    "profile_id": "fixture-profile-fa751ad40adc252f98e6",
+    "arm": "D_cascade_direct_then_base",
+    "replayed": true,
+    "standard_version": "v1"
+   },
+   {
+    "profile_id": "fixture-profile-fa751ad40adc252f98e6",
+    "arm": "E_cascade_direct_then_pro",
+    "replayed": true,
+    "standard_version": "v1"
+   },
+   {
+    "profile_id": "fixture-profile-fd45bb96a58ff462b95e",
+    "arm": "D_cascade_direct_then_base",
+    "replayed": true,
+    "standard_version": "v1"
+   },
+   {
+    "profile_id": "fixture-profile-fd45bb96a58ff462b95e",
+    "arm": "E_cascade_direct_then_pro",
+    "replayed": true,
+    "standard_version": "v1"
+   }
+  ]
+ },
+ "claims": [
+  {
+   "profile_id": "fixture-profile-269e145650629273efbb",
+   "arm": "D_cascade_direct_then_base",
+   "stratum": "confirmed",
+   "claim_key": "d-06",
+   "category": "career",
+   "value": "fixture-06",
+   "citation_url": "https://example.test/06",
+   "identity_confirmed": true,
+   "adjudication_verdict": "supported",
+   "citation_tier3_passed": true,
+   "useful": true
+  },
+  {
+   "profile_id": "fixture-profile-269e145650629273efbb",
+   "arm": "E_cascade_direct_then_pro",
+   "stratum": "confirmed",
+   "claim_key": "e-06",
+   "category": "career",
+   "value": "fixture-06",
+   "citation_url": "https://example.test/06",
+   "identity_confirmed": true,
+   "adjudication_verdict": "supported",
+   "citation_tier3_passed": true,
+   "useful": true
+  },
+  {
+   "profile_id": "fixture-profile-8a35a94a6188501216ae",
+   "arm": "D_cascade_direct_then_base",
+   "stratum": "confirmed",
+   "claim_key": "d-03",
+   "category": "career",
+   "value": "fixture-03",
+   "citation_url": "https://example.test/03",
+   "identity_confirmed": true,
+   "adjudication_verdict": "supported",
+   "citation_tier3_passed": true,
+   "useful": true
+  },
+  {
+   "profile_id": "fixture-profile-8a35a94a6188501216ae",
+   "arm": "E_cascade_direct_then_pro",
+   "stratum": "confirmed",
+   "claim_key": "e-03",
+   "category": "career",
+   "value": "fixture-03",
+   "citation_url": "https://example.test/03",
+   "identity_confirmed": true,
+   "adjudication_verdict": "supported",
+   "citation_tier3_passed": true,
+   "useful": true
+  },
+  {
+   "profile_id": "fixture-profile-b18d08c976c210175b70",
+   "arm": "D_cascade_direct_then_base",
+   "stratum": "confirmed",
+   "claim_key": "d-07",
+   "category": "career",
+   "value": "fixture-07",
+   "citation_url": "https://example.test/07",
+   "identity_confirmed": true,
+   "adjudication_verdict": "supported",
+   "citation_tier3_passed": true,
+   "useful": true
+  },
+  {
+   "profile_id": "fixture-profile-b18d08c976c210175b70",
+   "arm": "E_cascade_direct_then_pro",
+   "stratum": "confirmed",
+   "claim_key": "e-07",
+   "category": "career",
+   "value": "fixture-07",
+   "citation_url": "https://example.test/07",
+   "identity_confirmed": true,
+   "adjudication_verdict": "supported",
+   "citation_tier3_passed": true,
+   "useful": true
+  },
+  {
+   "profile_id": "fixture-profile-fa751ad40adc252f98e6",
+   "arm": "D_cascade_direct_then_base",
+   "stratum": "confirmed",
+   "claim_key": "d-08",
+   "category": "career",
+   "value": "fixture-08",
+   "citation_url": "https://example.test/08",
+   "identity_confirmed": true,
+   "adjudication_verdict": "supported",
+   "citation_tier3_passed": true,
+   "useful": true
+  },
+  {
+   "profile_id": "fixture-profile-fa751ad40adc252f98e6",
+   "arm": "E_cascade_direct_then_pro",
+   "stratum": "confirmed",
+   "claim_key": "e-08",
+   "category": "career",
+   "value": "fixture-08",
+   "citation_url": "https://example.test/08",
+   "identity_confirmed": true,
+   "adjudication_verdict": "supported",
+   "citation_tier3_passed": true,
+   "useful": true
+  },
+  {
+   "profile_id": "fixture-profile-fd45bb96a58ff462b95e",
+   "arm": "D_cascade_direct_then_base",
+   "stratum": "confirmed",
+   "claim_key": "d-10",
+   "category": "career",
+   "value": "fixture-10",
+   "citation_url": "https://example.test/10",
+   "identity_confirmed": true,
+   "adjudication_verdict": "supported",
+   "citation_tier3_passed": true,
+   "useful": true
+  },
+  {
+   "profile_id": "fixture-profile-fd45bb96a58ff462b95e",
+   "arm": "E_cascade_direct_then_pro",
+   "stratum": "confirmed",
+   "claim_key": "e-10",
+   "category": "career",
+   "value": "fixture-10",
+   "citation_url": "https://example.test/10",
+   "identity_confirmed": true,
+   "adjudication_verdict": "supported",
+   "citation_tier3_passed": true,
+   "useful": true
+  }
+ ],
+ "identities": [],
+ "calls": [
+  {
+   "profile_id": "fixture-profile-019ab5727dbca4fa21bd",
+   "arm": "D_cascade_direct_then_base",
+   "stratum": "identity_hard_case",
+   "modeled_cost": 1,
+   "cost_basis": "modeled",
+   "duration_ms": 100
+  },
+  {
+   "profile_id": "fixture-profile-019ab5727dbca4fa21bd",
+   "arm": "E_cascade_direct_then_pro",
+   "stratum": "identity_hard_case",
+   "modeled_cost": 1,
+   "cost_basis": "modeled",
+   "duration_ms": 100
+  },
+  {
+   "profile_id": "fixture-profile-20a7503f1da12e0bdd03",
+   "arm": "D_cascade_direct_then_base",
+   "stratum": "identity_hard_case",
+   "modeled_cost": 1,
+   "cost_basis": "modeled",
+   "duration_ms": 100
+  },
+  {
+   "profile_id": "fixture-profile-20a7503f1da12e0bdd03",
+   "arm": "E_cascade_direct_then_pro",
+   "stratum": "identity_hard_case",
+   "modeled_cost": 1,
+   "cost_basis": "modeled",
+   "duration_ms": 100
+  },
+  {
+   "profile_id": "fixture-profile-269e145650629273efbb",
+   "arm": "D_cascade_direct_then_base",
+   "stratum": "confirmed",
+   "modeled_cost": 1,
+   "cost_basis": "modeled",
+   "duration_ms": 100
+  },
+  {
+   "profile_id": "fixture-profile-269e145650629273efbb",
+   "arm": "E_cascade_direct_then_pro",
+   "stratum": "confirmed",
+   "modeled_cost": 1,
+   "cost_basis": "modeled",
+   "duration_ms": 100
+  },
+  {
+   "profile_id": "fixture-profile-59ba73c4b327d8e34d9c",
+   "arm": "D_cascade_direct_then_base",
+   "stratum": "identity_hard_case",
+   "modeled_cost": 1,
+   "cost_basis": "modeled",
+   "duration_ms": 100
+  },
+  {
+   "profile_id": "fixture-profile-59ba73c4b327d8e34d9c",
+   "arm": "E_cascade_direct_then_pro",
+   "stratum": "identity_hard_case",
+   "modeled_cost": 1,
+   "cost_basis": "modeled",
+   "duration_ms": 100
+  },
+  {
+   "profile_id": "fixture-profile-8a35a94a6188501216ae",
+   "arm": "D_cascade_direct_then_base",
+   "stratum": "confirmed",
+   "modeled_cost": 1,
+   "cost_basis": "modeled",
+   "duration_ms": 100
+  },
+  {
+   "profile_id": "fixture-profile-8a35a94a6188501216ae",
+   "arm": "E_cascade_direct_then_pro",
+   "stratum": "confirmed",
+   "modeled_cost": 1,
+   "cost_basis": "modeled",
+   "duration_ms": 100
+  },
+  {
+   "profile_id": "fixture-profile-b18d08c976c210175b70",
+   "arm": "D_cascade_direct_then_base",
+   "stratum": "confirmed",
+   "modeled_cost": 1,
+   "cost_basis": "modeled",
+   "duration_ms": 100
+  },
+  {
+   "profile_id": "fixture-profile-b18d08c976c210175b70",
+   "arm": "E_cascade_direct_then_pro",
+   "stratum": "confirmed",
+   "modeled_cost": 1,
+   "cost_basis": "modeled",
+   "duration_ms": 100
+  },
+  {
+   "profile_id": "fixture-profile-c0dba3bb39b6a67071ac",
+   "arm": "D_cascade_direct_then_base",
+   "stratum": "identity_hard_case",
+   "modeled_cost": 1,
+   "cost_basis": "modeled",
+   "duration_ms": 100
+  },
+  {
+   "profile_id": "fixture-profile-c0dba3bb39b6a67071ac",
+   "arm": "E_cascade_direct_then_pro",
+   "stratum": "identity_hard_case",
+   "modeled_cost": 1,
+   "cost_basis": "modeled",
+   "duration_ms": 100
+  },
+  {
+   "profile_id": "fixture-profile-d2e3d82013d3b5f7336c",
+   "arm": "D_cascade_direct_then_base",
+   "stratum": "identity_hard_case",
+   "modeled_cost": 1,
+   "cost_basis": "modeled",
+   "duration_ms": 100
+  },
+  {
+   "profile_id": "fixture-profile-d2e3d82013d3b5f7336c",
+   "arm": "E_cascade_direct_then_pro",
+   "stratum": "identity_hard_case",
+   "modeled_cost": 1,
+   "cost_basis": "modeled",
+   "duration_ms": 100
+  },
+  {
+   "profile_id": "fixture-profile-fa751ad40adc252f98e6",
+   "arm": "D_cascade_direct_then_base",
+   "stratum": "confirmed",
+   "modeled_cost": 1,
+   "cost_basis": "modeled",
+   "duration_ms": 100
+  },
+  {
+   "profile_id": "fixture-profile-fa751ad40adc252f98e6",
+   "arm": "E_cascade_direct_then_pro",
+   "stratum": "confirmed",
+   "modeled_cost": 1,
+   "cost_basis": "modeled",
+   "duration_ms": 100
+  },
+  {
+   "profile_id": "fixture-profile-fd45bb96a58ff462b95e",
+   "arm": "D_cascade_direct_then_base",
+   "stratum": "confirmed",
+   "modeled_cost": 1,
+   "cost_basis": "modeled",
+   "duration_ms": 100
+  },
+  {
+   "profile_id": "fixture-profile-fd45bb96a58ff462b95e",
+   "arm": "E_cascade_direct_then_pro",
+   "stratum": "confirmed",
+   "modeled_cost": 1,
+   "cost_basis": "modeled",
+   "duration_ms": 100
+  }
+ ]
+}

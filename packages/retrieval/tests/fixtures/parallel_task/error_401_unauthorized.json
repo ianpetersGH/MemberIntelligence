@@ -1,0 +1,7 @@
+{
+  "type": "error",
+  "error": {
+    "ref_id": "fcb2b4f3-c75e-4186-87bc-caa1a8381331",
+    "message": "Unauthorized: invalid or missing credentials"
+  }
+}

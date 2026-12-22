@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mip://schemas/entity_hypotheses.schema.json",
+  "title": "Entity hypotheses output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["hypotheses"],
+  "properties": {
+    "hypotheses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["entity_name", "hypothesized_link", "rationale"],
+        "properties": {
+          "entity_name": {"type": "string", "minLength": 1},
+          "hypothesized_link": {"type": "string", "minLength": 1},
+          "rationale": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+[
+  {
+    "dos_id": "4417732",
+    "current_entity_name": "HEMLOCK RIDGE CAPITAL INC",
+    "initial_dos_filing_date": "2013-04-11T00:00:00.000",
+    "county": "New York",
+    "jurisdiction": "New York",
+    "entity_type": "DOMESTIC BUSINESS CORPORATION",
+    "dos_process_name": "C T CORPORATION SYSTEM",
+    "dos_process_address_1": "28 LIBERTY ST",
+    "dos_process_city": "NEW YORK",
+    "dos_process_state": "NY",
+    "dos_process_zip": "10005",
+    "registered_agent_name": "C T CORPORATION SYSTEM",
+    "registered_agent_address_1": "28 LIBERTY ST",
+    "registered_agent_city": "NEW YORK",
+    "registered_agent_state": "NY",
+    "registered_agent_zip": "10005",
+    "chairman_name": "PHILIP THORNBURY",
+    "chairman_address_1": "144 HOLLOW TREE RD",
+    "chairman_city": "ALDERBROOK",
+    "chairman_state": "NY",
+    "chairman_zip": "00041"
+  },
+  {
+    "dos_id": "5602118",
+    "current_entity_name": "THORNBURY FAMILY HOLDINGS LLC",
+    "initial_dos_filing_date": "2019-09-02T00:00:00.000",
+    "county": "Larkspur",
+    "jurisdiction": "New York",
+    "entity_type": "DOMESTIC LIMITED LIABILITY COMPANY",
+    "dos_process_name": "THORNBURY FAMILY HOLDINGS LLC",
+    "dos_process_address_1": "PO BOX 412",
+    "dos_process_city": "ALDERBROOK",
+    "dos_process_state": "NY",
+    "dos_process_zip": "00041",
+    "chairman_name": "PHILIP M THORNBURY",
+    "chairman_address_1": "144 HOLLOW TREE RD",
+    "chairman_city": "ALDERBROOK",
+    "chairman_state": "NY",
+    "chairman_zip": "00041"
+  }
+]

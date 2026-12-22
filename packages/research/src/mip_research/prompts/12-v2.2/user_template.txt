@@ -1,0 +1,36 @@
+Research the public footprint of the following prospective member household.
+
+SUBJECT
+- Primary name: {name}
+- Spouse/partner name, if known: {spouse | "unknown"}
+- Geography: {e.g., "Brooklyn NY area; possible second home in Larkspur County NY"}
+- Age band: {e.g., "40s"}
+- Occupation/employer hints, if known: {hints | "none"}
+- Disambiguators: {e.g., "household with young children; regular visitors to a
+  Highlands ski resort"; "adult child of current club members"}
+
+RESEARCH TARGETS — report each as CONFIRMED (with sources), UNKNOWN, or CONTRADICTED:
+1. Career & business — current role and employer; ownership stakes; board seats;
+   prior exits, acquisitions, funding events; professional recognition.
+2. Financial-capacity indicators (public only) — SEC filings and insider roles;
+   FEC donation amounts/dates; real-estate transactions in public deed records;
+   foundation/990 ties; reported deal or transaction values.
+3. Regional ties — property, business, or family connection to the Highlands /
+   Larkspur County NY area.
+4. Affiliations — club memberships, nonprofit boards, alumni bodies, philanthropy;
+   how they engage with institutions.
+5. Life-stage signals — publicly announced milestones: new venture, promotion,
+   relocation, award.
+6. Public profile — are they a public figure? Volume and tone of business-press
+   coverage (excluded categories stay excluded even if covered by press).
+7. Family & multi-generational — publicly evident family composition (children
+   count, age bands, family-oriented lifestyle); the subject's lineage and family
+   wealth; adult (18+) children and their own careers where relevant to
+   membership succession. Per rule 2, no research on individual minors.
+
+OUTPUT: return only the provided JSON schema. Build an atomic, cited evidence
+ledger; record explicit gaps and unresolved contradictions; and set narrative to
+the exact empty string "". Do not append prose, a summary, citation markup,
+whitespace, or a placeholder after the JSON. Unknown family-composition entries
+must use rule 5's broader safe wording and must not enumerate individual-minor
+concepts or describe excluded research.

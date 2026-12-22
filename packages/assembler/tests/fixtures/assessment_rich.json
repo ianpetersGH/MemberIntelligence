@@ -1,0 +1,23 @@
+{
+  "weights_version": "sixdim-provisional-1",
+  "kind": "provisional_heuristic",
+  "opportunity_point": 72.0,
+  "ranking_opportunity_point": 68.0,
+  "readiness_state": "signal",
+  "readiness_point": 42.0,
+  "confidence": 0.7,
+  "completeness": 0.6,
+  "unavailable_share": 0.16666666666666666,
+  "assessment_state": "partial",
+  "lane": "ranked",
+  "dimensions": [
+    {"dimension": "capacity", "title": "Capacity", "state": "observed", "value": 0.8, "confidence": 0.9, "statement": "Recorded evidence supports this dimension."},
+    {"dimension": "engagement", "title": "Engagement", "state": "unknown", "value": null, "confidence": 0.0, "statement": "This dimension is not yet known."},
+    {"dimension": "use_case_fit", "title": "Membership use-case fit", "state": "confirmed_low", "value": 0.2, "confidence": 0.8, "statement": "Recorded evidence confirms a low reading."},
+    {"dimension": "regional_attachment", "title": "Regional attachment/access", "state": "unavailable", "value": null, "confidence": 0.0, "unavailable_reason": "Club systems not connected.", "statement": "This input is unavailable."},
+    {"dimension": "member_relationships", "title": "Member relationships", "state": "conflicting", "value": 0.5, "confidence": 0.6, "statement": "Recorded evidence contains conflicting signals."},
+    {"dimension": "buying_readiness", "title": "Buying readiness", "state": "sparse_positive", "value": 0.4, "confidence": 0.5, "statement": "Recorded evidence shows a limited positive signal."}
+  ],
+  "caps_applied": ["family_proxy_max"],
+  "as_of": "2026-09-10T12:00:00+00:00"
+}

@@ -1,0 +1,12 @@
+{
+  "took": 11,
+  "timed_out": false,
+  "hits": {
+    "total": {
+      "value": 0,
+      "relation": "eq"
+    },
+    "max_score": null,
+    "hits": []
+  }
+}

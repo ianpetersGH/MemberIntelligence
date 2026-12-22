@@ -1,0 +1,57 @@
+{
+  "took": 11,
+  "timed_out": false,
+  "hits": {
+    "total": {
+      "value": 2,
+      "relation": "eq"
+    },
+    "max_score": 1.0,
+    "hits": [
+      {
+        "_id": "0001845221-23-000112:xslF345X02/wk-form3_1690412345.xml",
+        "_source": {
+          "adsh": "0001845221-23-000112",
+          "ciks": [
+            "0001845221",
+            "0001902344"
+          ],
+          "display_names": [
+            "Hudson Ridge Semiconductor Inc. (HRSC) (CIK 0001845221)",
+            "Okonjo Margaret A (CIK 0001902344)"
+          ],
+          "file_date": "2023-06-14",
+          "file_type": "3",
+          "root_forms": [
+            "3"
+          ],
+          "file_num": [
+            "001-40911"
+          ]
+        }
+      },
+      {
+        "_id": "0001845221-25-000308:xslF345X05/wk-form4_1740099887.xml",
+        "_source": {
+          "adsh": "0001845221-25-000308",
+          "ciks": [
+            "0001845221",
+            "0001902344"
+          ],
+          "display_names": [
+            "Hudson Ridge Semiconductor Inc. (HRSC) (CIK 0001845221)",
+            "Okonjo Margaret A (CIK 0001902344)"
+          ],
+          "file_date": "2025-03-11",
+          "file_type": "4",
+          "root_forms": [
+            "4"
+          ],
+          "file_num": [
+            "001-40911"
+          ]
+        }
+      }
+    ]
+  }
+}

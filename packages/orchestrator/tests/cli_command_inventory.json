@@ -1,0 +1,504 @@
+[
+  {
+    "command": "global + bench",
+    "parsed_command": "bench",
+    "flags": [
+      "--config",
+      "--llm-cost"
+    ],
+    "argv": [
+      "--config",
+      "config.yaml",
+      "--llm-cost",
+      "low",
+      "bench"
+    ]
+  },
+  {
+    "command": "seed",
+    "flags": [
+      "--kind",
+      "--run"
+    ],
+    "argv": [
+      "seed",
+      "person.yaml",
+      "--kind",
+      "candidate",
+      "--run"
+    ]
+  },
+  {
+    "command": "ingest",
+    "flags": [
+      "--source",
+      "--window"
+    ],
+    "argv": [
+      "ingest",
+      "--source",
+      "deeds",
+      "--window",
+      "2026-08"
+    ]
+  },
+  {
+    "command": "backfill-addresses",
+    "flags": [
+      "--dry-run",
+      "--with-parcels"
+    ],
+    "argv": [
+      "backfill-addresses",
+      "--dry-run",
+      "--with-parcels"
+    ]
+  },
+  {
+    "command": "detect",
+    "flags": [
+      "--since"
+    ],
+    "argv": [
+      "detect",
+      "--since",
+      "2026-08-01T00:00:00Z"
+    ]
+  },
+  {
+    "command": "nightly",
+    "flags": [
+      "--dry-run"
+    ],
+    "argv": [
+      "nightly",
+      "--dry-run"
+    ]
+  },
+  {
+    "command": "retention",
+    "flags": [],
+    "argv": [
+      "retention"
+    ]
+  },
+  {
+    "command": "delivery reconcile",
+    "flags": [
+      "--apply"
+    ],
+    "argv": [
+      "delivery",
+      "reconcile",
+      "--apply"
+    ]
+  },
+  {
+    "command": "vault encrypt",
+    "flags": [],
+    "argv": [
+      "vault",
+      "encrypt"
+    ]
+  },
+  {
+    "command": "vault rotate",
+    "flags": [
+      "--new-key-env"
+    ],
+    "argv": [
+      "vault",
+      "rotate",
+      "--new-key-env",
+      "MIP_NEW_KEY"
+    ]
+  },
+  {
+    "command": "weekly",
+    "flags": [
+      "--send",
+      "--dry-run"
+    ],
+    "argv": [
+      "weekly",
+      "--send",
+      "--dry-run"
+    ]
+  },
+  {
+    "command": "run",
+    "flags": [
+      "--all-queued",
+      "--restart",
+      "--verbose"
+    ],
+    "argv": [
+      "run",
+      "--all-queued",
+      "--restart",
+      "--verbose"
+    ]
+  },
+  {
+    "command": "status",
+    "flags": [],
+    "argv": [
+      "status"
+    ]
+  },
+  {
+    "command": "status --watch",
+    "flags": [
+      "--watch"
+    ],
+    "argv": [
+      "status",
+      "--watch"
+    ]
+  },
+  {
+    "command": "status --entity-report",
+    "flags": [
+      "--entity-report"
+    ],
+    "argv": [
+      "status",
+      "--entity-report"
+    ]
+  },
+  {
+    "command": "fastlane --once",
+    "flags": [
+      "--once"
+    ],
+    "argv": [
+      "fastlane",
+      "--once"
+    ]
+  },
+  {
+    "command": "fastlane --loop",
+    "flags": [
+      "--loop"
+    ],
+    "argv": [
+      "fastlane",
+      "--loop"
+    ]
+  },
+  {
+    "command": "evaluation-worker --once",
+    "flags": [
+      "--once",
+      "--worker-id",
+      "--poll-seconds"
+    ],
+    "argv": [
+      "evaluation-worker",
+      "--once",
+      "--worker-id",
+      "worker-1",
+      "--poll-seconds",
+      "2.5"
+    ]
+  },
+  {
+    "command": "evaluation-worker --loop",
+    "flags": [
+      "--loop",
+      "--worker-id",
+      "--poll-seconds"
+    ],
+    "argv": [
+      "evaluation-worker",
+      "--loop",
+      "--worker-id",
+      "worker-1",
+      "--poll-seconds",
+      "2.5"
+    ]
+  },
+  {
+    "command": "watch-precision",
+    "flags": [],
+    "argv": [
+      "watch-precision"
+    ]
+  },
+  {
+    "command": "monitor status",
+    "flags": [
+      "--limit"
+    ],
+    "argv": [
+      "monitor",
+      "status",
+      "--limit",
+      "5"
+    ]
+  },
+  {
+    "command": "monitor rehearse",
+    "flags": [
+      "--memory"
+    ],
+    "argv": [
+      "monitor",
+      "rehearse",
+      "--memory"
+    ]
+  },
+  {
+    "command": "monitor rehearse --live",
+    "flags": [
+      "--live",
+      "--send"
+    ],
+    "argv": [
+      "monitor",
+      "rehearse",
+      "--live",
+      "--send"
+    ]
+  },
+  {
+    "command": "dossier",
+    "flags": [
+      "--send"
+    ],
+    "argv": [
+      "dossier",
+      "hh-example",
+      "--send"
+    ]
+  },
+  {
+    "command": "digest",
+    "flags": [
+      "--send"
+    ],
+    "argv": [
+      "digest",
+      "--send"
+    ]
+  },
+  {
+    "command": "rereview",
+    "flags": [
+      "--full"
+    ],
+    "argv": [
+      "rereview",
+      "run-example",
+      "--full"
+    ]
+  },
+  {
+    "command": "remap",
+    "flags": [],
+    "argv": [
+      "remap",
+      "run-example"
+    ]
+  },
+  {
+    "command": "reprocess held-evidence",
+    "flags": [
+      "--dry-run",
+      "--checkpoint",
+      "--household",
+      "--json"
+    ],
+    "argv": [
+      "reprocess",
+      "held-evidence",
+      "--dry-run",
+      "--checkpoint",
+      "reprocess.json",
+      "--household",
+      "hh-example",
+      "--json"
+    ]
+  },
+  {
+    "command": "reprocess retention-classification",
+    "flags": [
+      "--operation-key",
+      "--json"
+    ],
+    "argv": [
+      "reprocess",
+      "retention-classification",
+      "--operation-key",
+      "retention-classification-v1",
+      "--json"
+    ]
+  },
+  {
+    "command": "correct",
+    "flags": [
+      "--disposition",
+      "--claim",
+      "--note"
+    ],
+    "argv": [
+      "correct",
+      "render-example",
+      "--disposition",
+      "corrected",
+      "--claim",
+      "claim-example",
+      "--note",
+      "operator note"
+    ]
+  },
+  {
+    "command": "rejections",
+    "flags": [
+      "--since"
+    ],
+    "argv": [
+      "rejections",
+      "--since",
+      "2026-08-01T00:00:00Z"
+    ]
+  },
+  {
+    "command": "dial get",
+    "flags": [],
+    "argv": [
+      "dial",
+      "get",
+      "surfacing_bar"
+    ]
+  },
+  {
+    "command": "dial set",
+    "flags": [
+      "--reason"
+    ],
+    "argv": [
+      "dial",
+      "set",
+      "surfacing_bar",
+      "0.5",
+      "--reason",
+      "inventory"
+    ]
+  },
+  {
+    "command": "retrieval execute",
+    "flags": [
+      "--manifest",
+      "--policy-id",
+      "--dry-run"
+    ],
+    "argv": [
+      "retrieval",
+      "execute",
+      "--manifest",
+      "manifest.enc",
+      "--policy-id",
+      "policy-1",
+      "--dry-run"
+    ]
+  },
+  {
+    "command": "retrieval policy create",
+    "flags": [
+      "--manifest",
+      "--policy-id",
+      "--policy-version",
+      "--database-name",
+      "--cluster-fingerprint",
+      "--runtime-role"
+    ],
+    "argv": [
+      "retrieval",
+      "policy",
+      "create",
+      "--manifest",
+      "manifest.enc",
+      "--policy-id",
+      "policy-1",
+      "--policy-version",
+      "1",
+      "--database-name",
+      "retrieval-test",
+      "--cluster-fingerprint",
+      "checksum",
+      "--runtime-role",
+      "retrieval-test"
+    ]
+  },
+  {
+    "command": "retrieval policy show",
+    "flags": [
+      "--policy-id"
+    ],
+    "argv": [
+      "retrieval",
+      "policy",
+      "show",
+      "--policy-id",
+      "policy-1"
+    ]
+  },
+  {
+    "command": "retrieval policy supersede",
+    "flags": [
+      "--policy-id",
+      "--superseded-by"
+    ],
+    "argv": [
+      "retrieval",
+      "policy",
+      "supersede",
+      "--policy-id",
+      "policy-1",
+      "--superseded-by",
+      "policy-2"
+    ]
+  },
+  {
+    "command": "bench",
+    "flags": [],
+    "argv": [
+      "bench"
+    ]
+  },
+  {
+    "command": "resume run",
+    "flags": [
+      "--batch",
+      "--retry-failed",
+      "--max-profiles"
+    ],
+    "argv": [
+      "resume",
+      "run",
+      "--batch",
+      "batch.json",
+      "--retry-failed",
+      "--max-profiles",
+      "1"
+    ]
+  },
+  {
+    "command": "outcomes",
+    "flags": [
+      "--source",
+      "--scope",
+      "--mapping-version"
+    ],
+    "argv": [
+      "outcomes",
+      "--source",
+      "crm",
+      "--scope",
+      "fixture",
+      "--mapping-version",
+      "behavior-v1"
+    ]
+  }
+]

@@ -1,0 +1,7 @@
+[
+  {"kind": "phone", "value": "(202) 555-0142", "types_as": "+12025550142"},
+  {"kind": "email", "value": "Dana.Vale@Example.org", "types_as": "dana.vale@example.org"},
+  {"kind": "phone", "value": "https://example.org/person/202-555-0142", "types_as": null},
+  {"kind": "phone", "value": "555-0142", "types_as": "5550142"},
+  {"kind": "email", "value": "dana at example dot org", "types_as": null}
+]

@@ -1,0 +1,48 @@
+TASK OVERRIDE — R1 FOOTPRINT TRIAGE (Functional F3.9).
+
+Every rule in the system prompt above still holds without exception: public sources
+only, two independent value-bearing anchors before anything is attributed to this
+person, no excluded categories, no phone/email/street address, no claim without a
+URL and an explicit date state, and narrative set to the exact empty string "".
+What changes is the QUESTION and the DEPTH.
+
+The question is not "what do we know about this person". It is:
+
+    Does this household have a findable public footprint, and where does it live?
+
+DEPTH: you have at most the search budget stated in this request — a handful of
+searches, not an investigation. Stop as soon as you can answer the question. Do not
+attempt the seven research targets listed below; they belong to the deep pass, and a
+half-done version of them is worse than none.
+
+WHAT TO RETURN
+
+`footprint_verdict` — exactly one of:
+  substantial — multiple independent, identity-anchored public sources exist.
+  thin        — the person is identifiable, but public material is sparse.
+  none_found  — nothing identity-anchored was located. This is a statement about the
+                PUBLIC WEB, not about the household. It is not a negative finding, it
+                does not lower anyone's standing, and it must never be phrased as
+                one: downstream it routes budget toward identity and property records
+                instead of more searching.
+  ambiguous   — two or more real people plausibly match the seed and no second anchor
+                separates them. Record the candidates and record NOTHING else — not a
+                claim, not a lead.
+
+`source_leads` — where the footprint lives: a URL, a short neutral label for what the
+source IS ("company leadership page", "county deed index entry"), its category, and
+its date if the page carries one. A lead says where to look next. It does not say
+anything about the person, so do not put findings in the label.
+
+`claims` — usually empty. Record a claim only if the triage search happened to
+establish one independently checkable proposition outright, and only under the full
+claim contract (URL + explicit date state + category + confidence + anchors). Use the
+source's relationship language and do not add evaluative wording. You are not being
+asked to build a picture.
+
+`narrative` — exactly "". Never write a triage summary, sentence, whitespace, or
+placeholder in this field. The verdict, leads, claims, unknowns, and contradictions
+are the complete triage transport.
+
+Return `none_found` honestly. A verdict invented to look productive costs money in
+exactly the place this pass exists to save it.

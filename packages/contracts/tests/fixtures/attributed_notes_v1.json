@@ -1,0 +1,112 @@
+{
+  "history": {
+    "subject": {
+      "kind": "person",
+      "household_id": "household-vale",
+      "person_id": "person-dana",
+      "effective_profile_id": "profile-dana-v2",
+      "effective_owner_version": 2
+    },
+    "revisions": [
+      {
+        "schema_version": "attributed-note.v1",
+        "note_id": "note-0000000000000000000000000000000000000000000000000000000000000001",
+        "revision": 1,
+        "subject": {
+          "kind": "person",
+          "household_id": "household-vale",
+          "person_id": "person-dana",
+          "effective_profile_id": "profile-dana-v1",
+          "effective_owner_version": 1
+        },
+        "source": {
+          "tenant_id": "example-club",
+          "kind": "operator",
+          "namespace": "operator-seed",
+          "source_record_id": "staff-note-41",
+          "source_revision": "1",
+          "author_state": "known",
+          "author_ref": "staff-17",
+          "author_display": "A. Rivera",
+          "raw_statement_ref": "vault://operator-seed/staff-note-41/1",
+          "raw_statement_checksum": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "asserted_time": {"value": "2026-08-30", "precision": "day"},
+        "observed_time": {"value": "2026-08", "precision": "month"},
+        "recorded_at": "2026-08-30T14:20:00Z",
+        "context_kind": "preference",
+        "support_state": "attributed",
+        "lifecycle": "active",
+        "statement": "Dana said she prefers a quiet table; staff have not independently verified that preference.",
+        "context_omission_reason": null,
+        "promise_status": null,
+        "promise_status_evidence_id": null,
+        "primary_evidence_id": "evidence-1111111111111111111111111111111111111111111111111111111111111111",
+        "evidence_ids": ["evidence-1111111111111111111111111111111111111111111111111111111111111111"],
+        "verification_evidence": [],
+        "underlying_event_key": "staff-note-41",
+        "extraction_version": "note-extract-1",
+        "predecessor_note_id": null,
+        "qualifies_note_id": null,
+        "correction_reason": null,
+        "untrusted_source_data": true
+      },
+      {
+        "schema_version": "attributed-note.v1",
+        "note_id": "note-0000000000000000000000000000000000000000000000000000000000000002",
+        "revision": 2,
+        "subject": {
+          "kind": "person",
+          "household_id": "household-vale",
+          "person_id": "person-dana",
+          "effective_profile_id": "profile-dana-v2",
+          "effective_owner_version": 2
+        },
+        "source": {
+          "tenant_id": "example-club",
+          "kind": "operator",
+          "namespace": "operator-seed",
+          "source_record_id": "staff-note-41",
+          "source_revision": "2",
+          "author_state": "known",
+          "author_ref": "staff-17",
+          "author_display": "A. Rivera",
+          "raw_statement_ref": "vault://operator-seed/staff-note-41/2",
+          "raw_statement_checksum": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "asserted_time": {"value": "2026-09-01", "precision": "day"},
+        "observed_time": null,
+        "recorded_at": "2026-09-01T16:05:00Z",
+        "context_kind": "correction",
+        "support_state": "attributed",
+        "lifecycle": "active",
+        "statement": "Correction from A. Rivera: Dana did not express a table preference.",
+        "context_omission_reason": null,
+        "promise_status": null,
+        "promise_status_evidence_id": null,
+        "primary_evidence_id": "evidence-2222222222222222222222222222222222222222222222222222222222222222",
+        "evidence_ids": ["evidence-2222222222222222222222222222222222222222222222222222222222222222"],
+        "verification_evidence": [],
+        "underlying_event_key": "staff-note-41-correction-2",
+        "extraction_version": "note-extract-1",
+        "predecessor_note_id": "note-0000000000000000000000000000000000000000000000000000000000000001",
+        "qualifies_note_id": null,
+        "correction_reason": "The original note attributed a preference Dana did not state.",
+        "untrusted_source_data": true
+      }
+    ],
+    "resolutions": []
+  },
+  "empty_context": {
+    "schema_version": "note-context-set.v1",
+    "subject": {
+      "kind": "household",
+      "household_id": "household-empty",
+      "person_id": null,
+      "effective_profile_id": null,
+      "effective_owner_version": 1
+    },
+    "as_of": "2026-09-08T12:00:00Z",
+    "notes": []
+  }
+}

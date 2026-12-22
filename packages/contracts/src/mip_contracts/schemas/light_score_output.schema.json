@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://membership-intelligence.local/schemas/light_score_output.schema.json",
+  "title": "Light score output (Tech §6 job 1)",
+  "description": "The Stage-1 screen's reply. One row per record in the batch, one scoring feature per row, no prose. Frozen: llm.complete(light_score, …) validates against THIS, not against a caller-supplied model, so an invalid reply fails closed rather than reaching scoring.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["scores"],
+  "properties": {
+    "scores": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["household_id", "verdict", "signal_strength"],
+        "properties": {
+          "household_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Echoed verbatim from the payload. A row for a household that was not asked about is a hallucinated record."
+          },
+          "verdict": {
+            "type": "string",
+            "enum": ["advance", "hold"],
+            "description": "hold defers, it never rejects (FR4)."
+          },
+          "signal_strength": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "The single scoring feature. Bounded so a mis-scaled reply cannot dominate anything downstream."
+          },
+          "families_of_interest": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": ["capacity", "engagement", "affinity", "intent", "life_stage"]
+            },
+            "uniqueItems": true
+          }
+        }
+      }
+    }
+  }
+}

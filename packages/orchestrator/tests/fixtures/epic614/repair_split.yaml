@@ -1,0 +1,20 @@
+fixture_id: epic614-repair-split
+kind: split
+reason: two people were filed under one source identity
+operator: fixture-operator
+disposition_ref: operator-disposition:epic614-split
+source:
+  household_id: hh-epic614-split-source
+  person_id: person-epic614-split-source
+  profile_id: profile-epic614-split-source
+  full_name: Jordan Pine
+  selected_source:
+    upstream_id: epic614-split-selected
+    payload_fingerprint: cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+  retained_source:
+    upstream_id: epic614-split-retained
+    payload_fingerprint: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+  confirmed_slot: capacity_band
+destination:
+  household_id: hh-epic614-split-destination
+  person_id: person-epic614-split-destination

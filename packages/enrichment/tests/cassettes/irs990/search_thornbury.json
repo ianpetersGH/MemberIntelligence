@@ -1,0 +1,56 @@
+{
+ "total_results": 4,
+ "organizations": [
+  {
+   "ein": 820000791,
+   "strein": "82-0000791",
+   "name": "Thornbury Family Foundation",
+   "sub_name": "Thornbury Family Foundation",
+   "city": "Albany",
+   "state": "NY",
+   "ntee_code": "T00",
+   "subseccd": 3,
+   "score": 90.0
+  },
+  {
+   "ein": 980000794,
+   "strein": "98-0000794",
+   "name": "Thornton Association Of America",
+   "sub_name": "Thornton Association Of America",
+   "city": "Dayton",
+   "state": "OH",
+   "ntee_code": "T00",
+   "subseccd": 3,
+   "score": 60.0
+  },
+  {
+   "ein": 470000796,
+   "strein": "47-0000796",
+   "name": "Thornberry Family Fund Inc",
+   "sub_name": "Thornberry Family Fund Inc",
+   "city": "Rochester",
+   "state": "NY",
+   "ntee_code": "T00",
+   "subseccd": 3,
+   "score": 50.0
+  },
+  {
+   "ein": 990000798,
+   "strein": "99-0000798",
+   "name": "Casey Thornberry Charity Foundation Inc",
+   "sub_name": "Casey Thornberry Charity Foundation Inc",
+   "city": "Tulsa",
+   "state": "OK",
+   "ntee_code": "T00",
+   "subseccd": 3,
+   "score": 40.0
+  }
+ ],
+ "num_pages": 1,
+ "cur_page": 0,
+ "page_offset": 0,
+ "per_page": 25,
+ "search_query": "THORNBURY",
+ "data_source": "ProPublica Nonprofit Explorer API (invented sample data)",
+ "api_version": 2
+}

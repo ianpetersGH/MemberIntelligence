@@ -1,0 +1,16 @@
+[project]
+name = "mip-research"
+version = "0.1.0"
+description = "The research pass subsystem (R1-R4) and the claim->slot mapper"
+requires-python = ">=3.12,<3.13"
+dependencies = ["mip-contracts", "jsonschema>=4.23"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mip_research"]
+
+[tool.uv.sources]
+mip-contracts = { workspace = true }

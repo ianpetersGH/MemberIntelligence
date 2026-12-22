@@ -1,0 +1,25 @@
+{
+  "profiles": [
+    {
+      "display_name": "Local Coverage Fixture",
+      "execution": "local",
+      "fixture_id": "local",
+      "profile": "local",
+      "search_backend": null
+    },
+    {
+      "display_name": "Remote Coverage Fixture",
+      "execution": "remote",
+      "fixture_id": "remote-medium",
+      "profile": "medium",
+      "search_backend": "provider_native"
+    },
+    {
+      "display_name": "Snapshotless Coverage Fixture",
+      "execution": null,
+      "fixture_id": "no-snapshot",
+      "profile": null,
+      "search_backend": null
+    }
+  ]
+}

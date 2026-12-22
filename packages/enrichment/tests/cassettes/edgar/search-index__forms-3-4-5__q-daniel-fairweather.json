@@ -1,0 +1,35 @@
+{
+  "took": 11,
+  "timed_out": false,
+  "hits": {
+    "total": {
+      "value": 1,
+      "relation": "eq"
+    },
+    "max_score": 1.0,
+    "hits": [
+      {
+        "_id": "0001633001-24-000041:xslF345X05/wk-form4_1712345678.xml",
+        "_source": {
+          "adsh": "0001633001-24-000041",
+          "ciks": [
+            "0001633001",
+            "0001744820"
+          ],
+          "display_names": [
+            "Harrowgate Data Systems Corp (CDSY) (CIK 0001633001)",
+            "Fairweather Daniel (CIK 0001744820)"
+          ],
+          "file_date": "2024-04-09",
+          "file_type": "4",
+          "root_forms": [
+            "4"
+          ],
+          "file_num": [
+            "001-40911"
+          ]
+        }
+      }
+    ]
+  }
+}

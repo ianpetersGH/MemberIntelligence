@@ -1,0 +1,7 @@
+people:
+  - source: manual_seed:j-smith-jr
+    name: J. Smith Jr.
+    municipality: Alderbrook, NY
+  - source: manual_seed:john-smith-sr
+    name: John Smith Sr.
+    municipality: Alderbrook, NY

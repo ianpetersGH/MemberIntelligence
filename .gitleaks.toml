@@ -1,0 +1,16 @@
+title = "Secret scan"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Known non-secret test literals."
+regexes = [
+  '''local-exit-token''',
+  '''browser-token''',
+  '''subprocess-local-token''',
+  '''postgresql://mip:mip@''',
+  '''^pos-[a-z0-9-]+$''',
+  '''^evt-[a-z0-9-]+$''',
+]
+paths = ['''(^|/)\.venv/''']

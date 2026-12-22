@@ -1,0 +1,9 @@
+people:
+  - source: manual_seed:john-a
+    name: John Smith
+    municipality: Alderbrook, NY
+    spouse: Mary Adams
+  - source: manual_seed:john-b
+    name: John Smith
+    municipality: Alderbrook, NY
+    spouse: Ellen Brown

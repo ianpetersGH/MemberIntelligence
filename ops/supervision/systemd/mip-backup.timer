@@ -1,0 +1,11 @@
+[Unit]
+Description=MIP nightly recovery set at 03:00 Eastern
+
+[Timer]
+OnCalendar=*-*-* 03:00:00 America/New_York
+AccuracySec=1min
+Persistent=true
+Unit=mip-backup.service
+
+[Install]
+WantedBy=timers.target

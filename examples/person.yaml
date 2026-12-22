@@ -1,0 +1,14 @@
+# A made-up person. Copy this file and edit the copy. Keep real people out of git.
+person:
+  name: "Jordan Example"
+  spouse_name: "Casey Example"
+  municipality: "Alderbrook, NY"
+  age_band: "40s"
+  occupation_hint: "robotics founder"
+kind: candidate
+facts:
+  - slot: second_home_owner
+    state: CONFIRMED
+    note: "Example note"
+    confidence: 0.7
+notes: "Free text. Stored encrypted, never shown in a report."

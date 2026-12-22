@@ -1,0 +1,38 @@
+[
+  {
+    "person_id": "person-alex-river",
+    "household_id": "hh-monitor-1",
+    "anchor_kind": "name_variant",
+    "value_normalized": "alex river",
+    "as_of": "2026-01-01",
+    "confirmed_at": "2026-06-01",
+    "stale": false
+  },
+  {
+    "person_id": "person-alex-river",
+    "household_id": "hh-monitor-1",
+    "anchor_kind": "employer",
+    "value_normalized": "northstar labs",
+    "as_of": "2026-01-01",
+    "confirmed_at": "2026-06-01",
+    "stale": false
+  },
+  {
+    "person_id": "person-namesake",
+    "household_id": "hh-other-2",
+    "anchor_kind": "name_variant",
+    "value_normalized": "alex river",
+    "as_of": "2026-01-01",
+    "confirmed_at": "2026-06-01",
+    "stale": false
+  },
+  {
+    "person_id": "person-namesake",
+    "household_id": "hh-other-2",
+    "anchor_kind": "employer",
+    "value_normalized": "southstar global",
+    "as_of": "2026-01-01",
+    "confirmed_at": "2026-06-01",
+    "stale": false
+  }
+]

@@ -1,0 +1,7 @@
+records:
+  - source: manual_seed:seed-overlap
+    name: Avery Overlap
+    municipality: Alderbrook, NY
+  - source: territorial_deed:deed-overlap
+    name: Avery Overlap
+    municipality: Alderbrook, NY

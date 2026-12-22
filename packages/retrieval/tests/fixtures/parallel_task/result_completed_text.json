@@ -1,0 +1,30 @@
+{
+  "run": {
+    "run_id": "trun_b8427c94ceeda47f2103fba51866fecc",
+    "interaction_id": "trun_b8427c94ceeda47f2103fba51866fecc",
+    "status": "completed",
+    "is_active": false,
+    "processor": "lite",
+    "metadata": null,
+    "created_at": "2026-08-30T14:30:01.000000Z",
+    "modified_at": "2026-08-30T14:30:45.000000Z"
+  },
+  "output": {
+    "type": "text",
+    "content": "Jane Doe is the District Data Coordinator at Example School District.",
+    "basis": [
+      {
+        "field": "output",
+        "citations": [
+          {
+            "url": "https://example.com/people/jane-doe",
+            "title": "Jane Doe — staff directory",
+            "excerpts": ["District Data Coordinator"]
+          }
+        ],
+        "reasoning": "Directory states the role directly.",
+        "confidence": "medium"
+      }
+    ]
+  }
+}

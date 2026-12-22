@@ -1,0 +1,1 @@
+[{"a.b":"literal dotted key","a":{"b":"nested key"},"items[]":"literal brackets","items":["array path"]}]

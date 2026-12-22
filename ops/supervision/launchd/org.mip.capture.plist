@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>org.mip.capture</string>
+  <key>WorkingDirectory</key><string>@MIP_ROOT@</string>
+  <key>ProgramArguments</key><array><string>@MIP_ROOT@/scripts/mip-cron.sh</string><string>capture</string><string>@CAPTURE_FILE@</string><string>--source</string><string>@SOURCE_ID@</string><string>--format</string><string>ndjson</string><string>--scope</string><string>production</string><string>--completeness</string><string>unestablished</string></array>
+  <key>EnvironmentVariables</key><dict><key>MIP_ENV_FILE</key><string>@MIP_ENV_FILE@</string><key>MIP_CONFIG</key><string>@MIP_CONFIG@</string></dict>
+  <key>StartInterval</key><integer>3600</integer>
+  <key>KeepAlive</key><dict><key>SuccessfulExit</key><false/></dict>
+</dict></plist>

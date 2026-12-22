@@ -1,0 +1,108 @@
+{
+  "_comment": "Recorded NYS GIS tax-parcel query: a Larkspur County owner whose tax bills go to Brooklyn (F3.4's second-home case). Attribute names and shapes follow the NYS_Tax_Parcels_Public feature service; owner names and parcels are synthetic.",
+  "request": {
+    "url": "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Tax_Parcels_Public/MapServer/1/query",
+    "params": {
+      "where": "COUNTY_NAME = 'Larkspur' AND UPPER(PRIMARY_OWNER) LIKE '%MARCHETTI%'",
+      "outFields": "*",
+      "returnGeometry": "false",
+      "outSR": "4326",
+      "f": "json"
+    }
+  },
+  "response": {
+    "objectIdFieldName": "OBJECTID",
+    "globalIdFieldName": "",
+    "geometryType": "esriGeometryPolygon",
+    "spatialReference": {"wkid": 4326, "latestWkid": 4326},
+    "fields": [
+      {"name": "PRINT_KEY", "type": "esriFieldTypeString", "alias": "Tax Map Number", "length": 20},
+      {"name": "PRIMARY_OWNER", "type": "esriFieldTypeString", "alias": "Primary Owner", "length": 100},
+      {"name": "FULL_MARKET_VAL", "type": "esriFieldTypeDouble", "alias": "Full Market Value"},
+      {"name": "ROLL_YR", "type": "esriFieldTypeInteger", "alias": "Roll Year"}
+    ],
+    "features": [
+      {
+        "attributes": {
+          "OBJECTID": 418223,
+          "PRINT_KEY": "104.00-2-14.100",
+          "SBL": "104.-2-14.1",
+          "SWIS": "994800",
+          "COUNTY_NAME": "Larkspur",
+          "MUNI_NAME": "Alderbrook",
+          "SCHOOL_NAME": "Larkspur Union CSD",
+          "PRIMARY_OWNER": "Marchetti Delphine & Marchetti Paul",
+          "OWNER_TYPE": "01",
+          "PROP_CLASS": "210",
+          "ROLL_YR": 2026,
+          "ASSESS_LAND": 210000,
+          "ASSESS_TOTAL": 1638000,
+          "FULL_MARKET_VAL": 1820000,
+          "LOC_STREET": "148 Juniper Meadow Rd",
+          "LOC_CITY": "Alderbrook",
+          "LOC_ZIP": "00041",
+          "MAIL_ADDR": "215 Sackett Street Apt 4B",
+          "MAIL_CITY": "Brooklyn",
+          "MAIL_STATE": "NY",
+          "MAIL_ZIP": "11231",
+          "CALC_ACRES": 4.31,
+          "LAST_UPDATE": "2026-04-14"
+        }
+      },
+      {
+        "attributes": {
+          "OBJECTID": 418224,
+          "PRINT_KEY": "104.00-2-15.000",
+          "SBL": "104.-2-15",
+          "SWIS": "994800",
+          "COUNTY_NAME": "Larkspur",
+          "MUNI_NAME": "Alderbrook",
+          "SCHOOL_NAME": "Larkspur Union CSD",
+          "PRIMARY_OWNER": "Marchetti Delphine",
+          "OWNER_TYPE": "01",
+          "PROP_CLASS": "314",
+          "ROLL_YR": 2026,
+          "ASSESS_LAND": 220500,
+          "ASSESS_TOTAL": 220500,
+          "FULL_MARKET_VAL": 245000,
+          "LOC_STREET": "0 Juniper Meadow Rd",
+          "LOC_CITY": "Alderbrook",
+          "LOC_ZIP": "00041",
+          "MAIL_ADDR": "215 Sackett Street Apt 4B",
+          "MAIL_CITY": "Brooklyn",
+          "MAIL_STATE": "NY",
+          "MAIL_ZIP": "11231",
+          "CALC_ACRES": 11.02,
+          "LAST_UPDATE": "2026-04-14"
+        }
+      },
+      {
+        "attributes": {
+          "OBJECTID": 418907,
+          "PRINT_KEY": "77.00-1-3.000",
+          "SBL": "77.-1-3",
+          "SWIS": "991000",
+          "COUNTY_NAME": "Larkspur",
+          "MUNI_NAME": "Stonewick",
+          "SCHOOL_NAME": "Larkspur Union CSD",
+          "PRIMARY_OWNER": "Marchetti Anselm R",
+          "OWNER_TYPE": "01",
+          "PROP_CLASS": "260",
+          "ROLL_YR": 2026,
+          "ASSESS_LAND": 96000,
+          "ASSESS_TOTAL": 412000,
+          "FULL_MARKET_VAL": 458000,
+          "LOC_STREET": "1120 County Route 13",
+          "LOC_CITY": "Stonewick",
+          "LOC_ZIP": "00077",
+          "MAIL_ADDR": "1120 County Route 13",
+          "MAIL_CITY": "Stonewick",
+          "MAIL_STATE": "NY",
+          "MAIL_ZIP": "00077",
+          "CALC_ACRES": 2.4,
+          "LAST_UPDATE": "2026-04-14"
+        }
+      }
+    ]
+  }
+}

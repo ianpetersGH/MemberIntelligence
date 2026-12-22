@@ -1,0 +1,13 @@
+{
+  "case_id": "unsupported-readiness-inference",
+  "acceptance_class": "unsupported-inference",
+  "requires_reviewer": true,
+  "negative": [{
+    "doc": {"kind": "dossier", "household": "hh-acceptance", "title": "Membership", "sections": [{"name": "Membership", "rows": [{"slot": "membership_status", "state_glyph": "✓", "text": "The source does not say Taylor Vale is likely to join this season.", "source_url": "https://example.org/directory", "source_date": "2026-08-04", "provenance": "research"}], "sentences": [{"text": "Taylor Vale is likely to join this season.", "kind": "claim", "slot_refs": [{"household": "hh-acceptance", "slot": "membership_status"}]}]}]},
+    "slots": [{"household_id": "hh-acceptance", "slot_name": "membership_status", "family": "intent", "state": "CONFIRMED", "resolved_by": "research", "research_contributed": true}]
+  }],
+  "positive": [{
+    "doc": {"kind": "dossier", "household": "hh-acceptance", "title": "Membership", "sections": [{"name": "Membership", "rows": [{"slot": "membership_status", "state_glyph": "✓", "text": "The directory records Taylor Vale as not currently enrolled.", "source_url": "https://example.org/directory", "source_date": "2026-08-04", "provenance": "research"}], "sentences": [{"text": "The directory records Taylor Vale as not currently enrolled.", "kind": "claim", "slot_refs": [{"household": "hh-acceptance", "slot": "membership_status"}]}]}]},
+    "slots": [{"household_id": "hh-acceptance", "slot_name": "membership_status", "family": "intent", "state": "CONFIRMED", "resolved_by": "research", "research_contributed": true}]
+  }]
+}

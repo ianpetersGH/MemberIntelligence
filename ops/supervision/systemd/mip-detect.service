@@ -1,0 +1,14 @@
+[Unit]
+Description=MIP detector recompute
+After=network.target
+
+[Service]
+Type=oneshot
+User=mip
+WorkingDirectory=@MIP_ROOT@
+Environment=MIP_ENV_FILE=@MIP_ENV_FILE@
+Environment=MIP_CONFIG=@MIP_CONFIG@
+ExecStart=@MIP_ROOT@/scripts/mip-cron.sh detect --since @DETECT_SINCE@
+Restart=on-failure
+RestartSec=30
+NoNewPrivileges=true

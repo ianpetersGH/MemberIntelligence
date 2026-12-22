@@ -1,0 +1,12 @@
+{
+  "run_id": "trun_b8427c94ceeda47f2103fba51866fecc",
+  "interaction_id": "trun_b8427c94ceeda47f2103fba51866fecc",
+  "status": "running",
+  "is_active": true,
+  "processor": "base",
+  "metadata": {
+    "idempotency_key": "call-123"
+  },
+  "created_at": "2026-08-30T14:21:48.037943Z",
+  "modified_at": "2026-08-30T14:21:49.037943Z"
+}

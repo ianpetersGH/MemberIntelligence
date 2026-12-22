@@ -1,0 +1,13 @@
+[Unit]
+Description=MIP database and vault backup before Restic
+After=postgresql.service
+
+[Service]
+Type=oneshot
+User=mip
+WorkingDirectory=@MIP_ROOT@
+Environment=MIP_BACKUP_ENV_FILE=@MIP_BACKUP_ENV_FILE@
+ExecStart=@MIP_ROOT@/scripts/backup-nightly.sh
+UMask=0077
+TimeoutStartSec=50min
+NoNewPrivileges=true

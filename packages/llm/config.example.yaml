@@ -1,0 +1,120 @@
+# Example `llm:` block for the MVP config.yaml (Tech §1 "Secrets/config").
+#
+# Everything here is DATA. Model IDs in particular are config values, never constants in
+# code — `12` §5 says "pick the default chain on results, not preference", and the step-9
+# bench is what decides. Copy this file, edit it, then run
+# `mip --config <path> <command>` (the global config option precedes the subcommand).
+#
+# Secrets are NOT here and never will be. See packages/llm/README.md for the env vars.
+
+llm:
+  # Remote is the existing API/OpenRouter lane. Local selects the installed Codex CLI and
+  # requires every configured route to use codex/gpt-5.6-luna|terra|sol.
+  execution:
+    kind: remote
+    local_only: true
+
+  # ------------------------------------------------------------------------------------
+  # Routing (Tech §6). The surface serves exactly these three task kinds; anything else
+  # raises NotInMVP by design (MVP §2, Phase 2 §2).
+  #
+  # THE CONSTRAINT, enforced at config load and not at runtime:
+  #   model(research_review) NOT IN {model(research_r1..r4)}
+  # A model may not grade its own output, at ANY call site (F8.2b). The chains below are
+  # deliberately disjoint. Making them overlap makes the process refuse to start.
+  # ------------------------------------------------------------------------------------
+  routing:
+    - task: light_score
+      # Stage 1, 100% of the pool, batched, resolved factors only (Tech §6 job 1). The
+      # cheapest row in the table on purpose: a hundred records should cost cents.
+      #
+      # A private OpenAI-compatible route uses local/<server-reported-model-id>. The
+      # namespace selects the transport and is stripped on the wire; the remainder must
+      # be the endpoint's actual model ID.
+      chain:
+        - google/gemini-2.5-flash-lite
+
+    - task: research_r2
+      # One attempt per model. Refusal advances the chain — never retry-hammer (F3.13).
+      # The chain is walked by `research`, which pins each rung via complete(model=...).
+      chain:
+        - anthropic/claude-opus-5
+        - anthropic/claude-sonnet-5
+      search_backend: provider_native
+
+    - task: research_r3
+      # ASSUMPTION(Phase 4.3): the plan permits any cheap model. Flash-lite is the existing
+      # economy structured-output lane; R3 is bounded and receives no web-search tools.
+      chain:
+        - google/gemini-2.5-flash-lite
+
+    - task: research_review
+      # A DIFFERENT vendor, not merely a different model: the reviewer must not share the
+      # producer's blind spots (F8.2, `13` §4 — no surveyed framework has a judge slot).
+      chain:
+        - google/gemini-2.5-pro
+
+  limits:
+    # Bounded retry on schema mismatch. Total provider calls per complete() is 1 + this.
+    max_schema_retries: 2
+    # R2 is a deep agentic pass; it is slow by design and bounded by max_searches (F3.14).
+    request_timeout_s: 900
+    max_output_tokens: 16000
+
+  # ------------------------------------------------------------------------------------
+  # Gateway vs direct SDKs — Tech §1 leaves this OPEN, gated on one smoke test (Q4a).
+  # Run `uv run mip-llm-gateway-smoke` once keys exist. If provider-native search survives
+  # the hop for both Claude and Gemini, flipping `enabled` to true is the entire change.
+  # ------------------------------------------------------------------------------------
+  gateway:
+    enabled: false
+    base_url: https://openrouter.ai/api/v1
+    online_suffix: ":online"
+    title: Membership Intelligence Program
+
+  # Optional private OpenAI-compatible endpoint. It coexists with the gateway: only
+  # local/* routes use it. The credential comes from MIP_LLM_LOCAL_HTTP_API_KEY, and the
+  # shared limits.request_timeout_s applies to its requests.
+  local_http:
+    enabled: false
+    base_url:
+
+  codex_cli:
+    executable: codex
+    minimum_version: 0.146.0
+    search_mode: live
+
+  anthropic:
+    # Model-generation dependent; older models want web_search_20250305.
+    web_search_tool_type: web_search_20260209
+    search_engine: anthropic_web_search
+
+  gemini:
+    search_engine: google_search_grounding
+
+  # ------------------------------------------------------------------------------------
+  # Pricing, in dollars. Used only to fill the call log's `cost` column — the number the
+  # per-record ceiling and the BudgetLease reconcile against (F3.3, Tech tenet 7).
+  # Unlisted models cost 0.00, which will read as "free" in the report; list every model
+  # you actually route to.
+  # ------------------------------------------------------------------------------------
+  pricing:
+    google/gemini-2.5-flash-lite:
+      input_per_mtok: "0.10"
+      output_per_mtok: "0.40"
+      per_search: "0.00"
+    anthropic/claude-opus-5:
+      input_per_mtok: "5.00"
+      output_per_mtok: "25.00"
+      per_search: "0.01"
+    anthropic/claude-sonnet-5:
+      input_per_mtok: "3.00"
+      output_per_mtok: "15.00"
+      per_search: "0.01"
+    google/gemini-2.5-pro:
+      input_per_mtok: "1.25"
+      output_per_mtok: "10.00"
+      per_search: "0.005"
+
+  # Domain exclusion policy is retired per #465 (2026-08-29). No blocked_domains,
+  # exclude_domains, or include_domains are sent to LLM providers.

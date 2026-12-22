@@ -1,0 +1,40 @@
+{
+  "sources": [
+    {
+      "url": "https://news.example.test/2026/08/01/alex-river-appointed-ceo",
+      "title": "https://news.example.test/2026/08/01/alex-river-appointed-ceo",
+      "excerpts": ["Alex River appointed Chief Executive Officer at Northstar Labs"],
+      "published_at": "2026-08-01",
+      "date_basis": "stated"
+    }
+  ],
+  "findings": [
+    {
+      "field_path": "executive_role",
+      "citations": [
+        {
+          "url": "https://news.example.test/2026/08/01/alex-river-appointed-ceo",
+          "title": "https://news.example.test/2026/08/01/alex-river-appointed-ceo",
+          "excerpts": ["Alex River appointed Chief Executive Officer at Northstar Labs"],
+          "published_at": "2026-08-01",
+          "date_basis": "stated"
+        }
+      ],
+      "reasoning": "Confirmed from news source",
+      "confidence": "high"
+    }
+  ],
+  "structured_output": {
+    "id": "duplicate_r4_retrieval",
+    "title": "Alex River appointed CEO"
+  },
+  "usage": {
+    "requests": 1,
+    "billable_units": 0,
+    "configured_price": null,
+    "computed_cost": "0",
+    "provider_reported_cost": null
+  },
+  "duration_ms": null,
+  "warnings": []
+}

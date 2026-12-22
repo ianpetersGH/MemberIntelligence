@@ -1,0 +1,23 @@
+{
+ "organization": {
+  "id": 330000793,
+  "ein": 330000793,
+  "name": "Quimblesworth Family Foundation",
+  "careofname": "% ALBERT R QUIMBLESWORTH",
+  "address": "1 EXAMPLE PLAZA",
+  "city": "Alderbrook",
+  "state": "NY",
+  "zipcode": "00041-0000",
+  "subsection_code": 3,
+  "ruling_date": "2005-01-01",
+  "asset_amount": 1500000,
+  "ntee_code": "T00",
+  "activity_codes": "000000000",
+  "updated_at": "2026-01-01T00:00:00.000Z",
+  "data_source": "example"
+ },
+ "filings_with_data": [],
+ "filings_without_data": [],
+ "data_source": "ProPublica Nonprofit Explorer API (invented sample data)",
+ "api_version": 2
+}

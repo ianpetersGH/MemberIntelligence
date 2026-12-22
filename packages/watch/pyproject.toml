@@ -1,0 +1,16 @@
+[project]
+name = "mip-watch"
+version = "0.1.0"
+description = "The folio watch loop"
+requires-python = ">=3.12,<3.13"
+dependencies = ["defusedxml>=0.7.1", "mip-contracts"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mip_watch"]
+
+[tool.uv.sources]
+mip-contracts = { workspace = true }

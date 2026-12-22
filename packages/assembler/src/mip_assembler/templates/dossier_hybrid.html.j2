@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ view.title }}</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 0.55cm;
+    }
+    body {
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: 8.1pt;
+      line-height: 1.28;
+      color: #17201d;
+      background-color: #f7f6f1;
+      margin: 0;
+      padding: 0;
+    }
+    table { border-collapse: collapse; }
+    .masthead {
+      width: 100%;
+      background-color: #ffffff;
+      border-bottom: 1px solid #d8d5cc;
+      margin-bottom: 6pt;
+    }
+    .masthead td { padding: 5pt 7pt; vertical-align: middle; }
+    .brand {
+      font-size: 10.5pt;
+      font-weight: bold;
+      color: #17201d;
+    }
+    .brand-mark {
+      border: 1px solid #17201d;
+      border-radius: 12pt;
+      padding: 2pt 5pt;
+      margin-right: 4pt;
+    }
+    .document-kind {
+      font-family: Courier, monospace;
+      font-size: 7pt;
+      letter-spacing: 1.1pt;
+      text-transform: uppercase;
+      color: #87918d;
+      text-align: right;
+    }
+    .summary {
+      background-color: #ede9de;
+      border: 1px solid #d8d5cc;
+      padding: 8pt 10pt;
+      margin-bottom: 6pt;
+      page-break-inside: avoid;
+    }
+    .summary-table { width: 100%; }
+    .summary-main { width: 68%; padding-right: 10pt; vertical-align: top; }
+    .eyebrow {
+      font-family: Courier, monospace;
+      font-size: 6.8pt;
+      font-weight: bold;
+      letter-spacing: 1.25pt;
+      text-transform: uppercase;
+      color: #87918d;
+      margin-bottom: 3pt;
+    }
+    h1 {
+      font-family: "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+      font-size: 23pt;
+      line-height: 1.05;
+      font-weight: normal;
+      color: #17201d;
+      margin: 0 0 5pt 0;
+    }
+    .tier-chip {
+      border: 1px solid #c9c4b7;
+      border-radius: 10pt;
+      background-color: #ffffff;
+      padding: 2pt 6pt;
+      font-size: 7pt;
+      font-family: Courier, monospace;
+      font-weight: bold;
+      letter-spacing: 0.6pt;
+      text-transform: uppercase;
+    }
+    .reason-table { width: 100%; margin-top: 3pt; table-layout: fixed; }
+    .reason-chip {
+      width: 33.33%;
+      border: 1px solid #c9c4b7;
+      border-radius: 8pt;
+      background-color: #ffffff;
+      padding: 2pt 4pt;
+      font-family: Courier, monospace;
+      font-size: 5.8pt;
+      color: #4b5652;
+      text-align: center;
+    }
+    .quadrant {
+      color: #1f5b49;
+      font-weight: bold;
+      margin-left: 4pt;
+    }
+    .thesis {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 12.5pt;
+      line-height: 1.25;
+      font-weight: bold;
+      margin: 7pt 0 6pt 0;
+    }
+    .review-notice { color: #68736f; font-size: 7pt; font-style: italic; margin: -2pt 0 5pt 0; }
+    .meta-line { color: #68736f; font-size: 7.2pt; margin-top: 2pt; }
+    .household-meta { width: 100%; background-color: #ffffff; border-bottom: 1px solid #d8d5cc; margin: -1pt 0 6pt 0; table-layout: fixed; }
+    .household-meta td { padding: 4pt 6pt; color: #68736f; font-size: 6.8pt; }
+    .assessment-panel {
+      background-color: #ffffff;
+      border: 1px solid #d8d5cc;
+      padding: 7pt 8pt;
+      margin-bottom: 6pt;
+      page-break-inside: avoid;
+    }
+    .assessment-table, .assessment-metrics { width: 100%; table-layout: fixed; }
+    .dim-row td { border-bottom: 1px solid #ece9e1; padding: 3pt 2pt; vertical-align: top; }
+    .dim-title { width: 22%; font-weight: bold; }
+    .dim-state { width: 14%; font-family: Courier, monospace; font-size: 6.2pt; }
+    .dim-value { width: 13%; font-weight: bold; }
+    .dim-statement { width: 51%; color: #4b5652; }
+    .meter { width: 100%; height: 6pt; background-color: #dfe2dd; border: 1px solid #c9c4b7; margin: 2pt 0; }
+    .meter-fill { height: 6pt; background-color: #1f5b49; }
+    .meter-unavailable { background-color: #9a7a20; }
+    .state-confirmed-low { color: #a64034; }
+    .state-unknown { color: #68736f; }
+    .state-unavailable { color: #9a7a20; }
+    .assessment-metric { width: 33.33%; padding: 5pt 6pt; vertical-align: top; border-top: 1px solid #d8d5cc; }
+    .assessment-metric-label { font-family: Courier, monospace; font-size: 6pt; font-weight: bold; text-transform: uppercase; color: #87918d; }
+    .assessment-metric-value { font-size: 13pt; font-weight: bold; margin-top: 2pt; }
+    .assessment-detail { font-size: 6.6pt; color: #68736f; margin-top: 2pt; }
+    .assessment-version { font-size: 6.2pt; color: #68736f; margin-top: 4pt; }
+    .profile-canvas {
+      background-color: #ffffff;
+      border: 1px solid #d8d5cc;
+      margin-bottom: 6pt;
+      page-break-inside: avoid;
+    }
+    .profile-header {
+      background-color: #f0eee6;
+      border-bottom: 1px solid #d8d5cc;
+      padding: 5pt 7pt;
+      margin: 0;
+      page-break-inside: avoid;
+    }
+    .quiet-profile {
+      padding: 7pt 9pt;
+      color: #68736f;
+      font-family: "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+      font-size: 10pt;
+    }
+    .profile-name {
+      font-family: "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+      font-size: 14pt;
+      font-weight: normal;
+      margin: 0;
+    }
+    .profile-kicker {
+      font-family: Courier, monospace;
+      color: #87918d;
+      font-size: 6.5pt;
+      letter-spacing: 0.9pt;
+      text-transform: uppercase;
+    }
+    .two-column { width: 100%; table-layout: fixed; }
+    .evidence-column {
+      width: 68%;
+      vertical-align: top;
+      padding: 6pt 8pt;
+      border-right: 1px solid #e3e0d8;
+    }
+    .rail-column {
+      width: 32%;
+      vertical-align: top;
+      padding: 6pt;
+      background-color: #faf9f5;
+    }
+    h2 {
+      font-family: Courier, monospace;
+      font-size: 7.4pt;
+      font-weight: bold;
+      letter-spacing: 1pt;
+      text-transform: uppercase;
+      color: #87918d;
+      margin: 2pt 0 5pt 0;
+    }
+    h3 {
+      font-size: 8.6pt;
+      font-weight: bold;
+      color: #17201d;
+      margin: 6pt 0 2pt 0;
+    }
+    .evidence-row {
+      width: 100%;
+      border-bottom: 1px solid #ece9e1;
+      page-break-inside: avoid;
+    }
+    .further-evidence {
+      background-color: #ffffff;
+      border: 1px solid #d8d5cc;
+      padding: 7pt 8pt;
+      margin-bottom: 8pt;
+      page-break-before: avoid;
+    }
+    .further-profile { font-size: 7pt; font-weight: bold; color: #4b5652; margin: 5pt 0 2pt 0; }
+    .evidence-row td { padding: 3pt 1pt; vertical-align: top; }
+    .state-cell { width: 54pt; text-align: center; }
+    .state-glyph {
+      font-size: 12pt;
+      font-weight: bold;
+      color: #1f5b49;
+    }
+    .evidence-family-label { font-size: 7pt; font-weight: bold; color: #4b5652; }
+    .evidence-claim { font-size: 8.8pt; line-height: 1.3; }
+    .evidence-state {
+      font-family: Courier, monospace;
+      font-size: 6pt;
+      color: #87918d;
+      margin-left: 3pt;
+    }
+    .evidence-meta {
+      font-family: Courier, monospace;
+      font-size: 6.2pt;
+      color: #68736f;
+      margin-top: 2pt;
+    }
+    .rail-card {
+      background-color: #ffffff;
+      border: 1px solid #d8d5cc;
+      padding: 6pt;
+      margin-bottom: 6pt;
+      page-break-inside: avoid;
+    }
+    .honest-line, .support-line, .projection-line, .source-line {
+      margin: 0 0 3pt 0;
+      page-break-inside: avoid;
+    }
+    .honest-line { color: #4b5652; }
+    .supporting-section { margin-top: 6pt; }
+    .connections {
+      background-color: #ffffff;
+      border: 1px solid #d8d5cc;
+      padding: 7pt 8pt;
+      margin-bottom: 8pt;
+      page-break-inside: avoid;
+    }
+    .connection-row { margin: 0 0 4pt 0; page-break-inside: avoid; }
+    .connection-status {
+      display: inline-block;
+      border: 1px solid #8eb3a4;
+      border-radius: 8pt;
+      background-color: #e8f0ec;
+      color: #1f5b49;
+      padding: 1pt 5pt;
+      margin-right: 4pt;
+      font-family: Courier, monospace;
+      font-size: 6.2pt;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+    .connection-source { color: #68736f; font-size: 6.8pt; margin-left: 4pt; }
+    .connection-availability { color: #68736f; font-size: 7pt; margin-top: 3pt; }
+    .contacts, .staff-context {
+      background-color: #ffffff;
+      border: 1px solid #d8d5cc;
+      padding: 7pt 8pt;
+      margin-bottom: 8pt;
+      page-break-inside: avoid;
+    }
+    .contact-row, .staff-context-row { margin: 0 0 4pt 0; page-break-inside: avoid; }
+    .contact-kind, .staff-context-status { font-family: Courier, monospace; font-size: 6.2pt; font-weight: bold; text-transform: uppercase; color: #1f5b49; }
+    .contact-source, .staff-context-meta, .staff-context-qualification { color: #68736f; font-size: 6.8pt; margin-top: 1pt; }
+    .staff-context-qualification { font-style: italic; }
+    .projection, .narrative, .sources, .appendix {
+      background-color: #ffffff;
+      border: 1px solid #d8d5cc;
+      padding: 7pt 8pt;
+      margin-bottom: 8pt;
+      page-break-inside: auto;
+    }
+    .appendix-new-page { page-break-before: always; }
+    .narrative {
+      background-color: #ede9de;
+      border-left: 3px solid #1f5b49;
+    }
+    .quote {
+      font-family: "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+      font-size: 10pt;
+      line-height: 1.4;
+      margin: 0 0 5pt 0;
+    }
+    .source-table { width: 100%; }
+    .source-group { padding: 3pt 0; page-break-inside: avoid; }
+    .source-label { font-weight: bold; font-size: 7.5pt; margin-bottom: 2pt; }
+    .inventory-group { margin-bottom: 8pt; page-break-inside: auto; }
+    .inventory-label { font-weight: bold; margin-bottom: 3pt; }
+    .coverage-table {
+      width: 100%;
+      font-size: 6pt;
+      table-layout: fixed;
+    }
+    .coverage-table th, .coverage-table td {
+      border: 1px solid #d8d5cc;
+      padding: 1.5pt 2.5pt;
+      text-align: left;
+      vertical-align: top;
+    }
+    .coverage-table th { background-color: #f0eee6; }
+    .footer-note {
+      border-top: 1px solid #d8d5cc;
+      padding-top: 4pt;
+      font-family: Courier, monospace;
+      font-size: 6.3pt;
+      color: #87918d;
+      text-align: right;
+    }
+    @media print {
+      body { background-color: #ffffff; }
+      .assessment-panel, .profile-header, .evidence-row, .rail-card, .further-evidence { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  {% macro assessment_graphics(assessment) %}
+    <div class="assessment-panel">
+      <h2>Assessment picture</h2>
+      <table class="assessment-table">
+        {% for dimension in assessment.dimensions %}
+          <tr class="dim-row state-{{ dimension.state }}">
+            <td class="dim-title">{{ dimension.title }}</td>
+            <td class="dim-state">{{ dimension.state_label }}</td>
+            <td class="dim-value">{{ dimension.value or "Not assessed" }}<div class="meter" aria-label="{{ dimension.accessible_label }}"><div class="meter-fill{% if dimension.state == 'unavailable' %} meter-unavailable{% endif %}" style="width: {{ dimension.value_pct }}%;"></div></div><div class="assessment-detail">Confidence {{ dimension.confidence }}</div></td>
+            <td class="dim-statement">{{ dimension.statement }}{% if dimension.unavailable_reason %} {{ dimension.unavailable_reason }}{% endif %}</td>
+          </tr>
+        {% endfor %}
+      </table>
+      <table class="assessment-metrics">
+        <tr>
+          <td class="assessment-metric"><div class="assessment-metric-label">Opportunity</div><div class="assessment-metric-value">{{ assessment.opportunity or "Unassessed" }}</div><div class="assessment-detail">{{ assessment.assessment_state }}{% if assessment.ranking_opportunity %} · Ranked lane {{ assessment.ranking_opportunity }}{% endif %}</div></td>
+          <td class="assessment-metric"><div class="assessment-metric-label">Readiness</div><div class="assessment-metric-value">{{ assessment.readiness_state }}</div><div class="assessment-detail">{% if assessment.readiness_point %}Intra-state point {{ assessment.readiness_point }}{% else %}No readiness point recorded{% endif %}</div></td>
+          <td class="assessment-metric"><div class="assessment-metric-label">Evidence picture</div><div class="assessment-metric-value">{{ assessment.completeness }}</div><div class="assessment-detail">Completeness · confidence {{ assessment.confidence }} · unavailable {{ assessment.unavailable_share }}</div><div class="meter" aria-label="Evidence completeness {{ assessment.completeness }}"><div class="meter-fill" style="width: {{ assessment.completeness_pct }}%;"></div></div></td>
+        </tr>
+      </table>
+      <div class="assessment-version">Measurement kind: {{ assessment.kind }} · Weights version: {{ assessment.weights_version }}{% if assessment.as_of %} · As of {{ assessment.as_of }}{% endif %}{% if assessment.caps %} · Caps: {{ assessment.caps|join(', ') }}{% endif %}</div>
+    </div>
+  {% endmacro %}
+
+  {% macro household_summary(position) %}
+    <div class="summary summary-{{ position }}">
+      <table class="summary-table">
+        <tr>
+          <td class="summary-main">
+            <div class="eyebrow">Household dossier · discovery brief</div>
+            <h1>{{ view.title }}</h1>
+            <div><span class="tier-chip">Tier {{ view.tier }}</span>&nbsp;·&nbsp;<span class="quadrant">{{ view.quadrant }}</span></div>
+            {% for line in view.thesis %}<div class="thesis">{{ line }}</div>{% endfor %}
+            {% if view.review_notice %}<div class="review-notice">{{ view.review_notice }}</div>{% endif %}
+            {% if view.reason_chips %}<table class="reason-table">
+                {% for row in view.reason_chips|batch(3, none) %}
+                  <tr>{% for reason in row %}{% if reason %}<td class="reason-chip">{{ reason }}</td>{% else %}<td></td>{% endif %}{% endfor %}</tr>
+                {% endfor %}
+            </table>{% endif %}
+          </td>
+        </tr>
+      </table>
+    </div>
+    {% if view.household_metadata %}
+      <table class="household-meta"><tr>{% for line in view.household_metadata %}<td>{{ line.text }}</td>{% endfor %}</tr></table>
+    {% endif %}
+  {% endmacro %}
+
+  {% macro profile_canvas(profile, is_first) %}
+    <div class="profile-canvas">
+      {% if view.profiled %}<div class="profile-header">
+        <div class="profile-kicker">Profile</div>
+        <div class="profile-name">{{ profile.name }}</div>
+        {% for line in profile.metadata %}<div class="meta-line">{{ line.text }}</div>{% endfor %}
+      </div>{% endif %}
+      {% if profile.quiet %}
+        <div class="quiet-profile">Little on public record.</div>
+      {% else %}
+      <table class="two-column">
+        <tr>
+          <td class="evidence-column">
+            <h2>Evidence by signal family</h2>
+            {% if profile.evidence %}
+              {% for family in profile.evidence %}
+                {% for line in family.lines %}
+                  {{ evidence_row(line) }}
+                {% endfor %}
+              {% endfor %}
+            {% elif not profile.supporting %}
+              <div class="support-line">Little on public record.</div>
+            {% endif %}
+            {% for section in profile.supporting %}
+              <div class="supporting-section">
+                <h3>{{ section.label }}</h3>
+                {% for line in section.lines %}<div class="support-line"{% if line.club_internal_minor %} data-club-internal-minor="true"{% endif %}>{{ line.text }}</div>{% endfor %}
+              </div>
+            {% endfor %}
+          </td>
+          <td class="rail-column">
+            <div class="rail-card">
+              <h2>The honest edge</h2>
+              {% if profile.honest_edge %}
+                {% for line in profile.honest_edge %}<div class="honest-line">{{ line.text }}</div>{% endfor %}
+              {% else %}
+                <div class="honest-line">No open-slot summary is recorded for this profile.</div>
+              {% endif %}
+            </div>
+          </td>
+        </tr>
+      </table>
+      {% endif %}
+    </div>
+  {% endmacro %}
+
+  {% macro evidence_row(line) %}
+    <table class="evidence-row"{% if line.club_internal_minor %} data-club-internal-minor="true"{% endif %}>
+      <tr>
+        <td class="state-cell"><div class="evidence-family-label">{{ line.families|join(' · ') }}</div><span class="state-glyph">{{ line.state_glyph }}</span></td>
+        <td>
+          <div class="evidence-claim">{{ line.claim }}</div>
+          <div class="evidence-meta">{{ line.method }}{% if line.corroboration %} · {{ line.corroboration }}{% endif %} · {{ line.source_date }} · {{ line.source }}</div>
+        </td>
+      </tr>
+    </table>
+  {% endmacro %}
+
+  <table class="masthead">
+    <tr>
+      <td class="brand"><span class="brand-mark">M</span> Member Intelligence</td>
+      <td class="document-kind">Variant A · household-first</td>
+    </tr>
+  </table>
+
+  <main>
+  {{ household_summary("opening") }}
+
+  {% if view.assessment %}
+    {{ assessment_graphics(view.assessment) }}
+  {% endif %}
+
+  {% for profile in view.profiles %}
+    {{ profile_canvas(profile, loop.first) }}
+  {% endfor %}
+
+  {% if view.further_evidence %}
+    <div class="further-evidence">
+      <h2>Further evidence</h2>
+      {% for continuation in view.further_evidence %}
+        {% if view.profiled %}<div class="further-profile">{{ continuation.profile_name }}</div>{% endif %}
+        {% for line in continuation.lines %}{{ evidence_row(line) }}{% endfor %}
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if view.contacts %}
+    <div class="contacts">
+      <h2>{{ view.contacts.label }}</h2>
+      {% for line in view.contacts.lines %}
+        <div class="contact-row">
+          <span class="contact-kind">{{ line.kind }}{% if line.label %} · {{ line.label }}{% endif %}</span>
+          <span>{{ line.value }}</span>
+          <div class="contact-source">{{ line.owner }} · {{ line.attribution }} · {{ line.source }} ({{ line.source_date }})</div>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if view.connections %}
+    <div class="connections">
+      <h2>{{ view.connections.label }}</h2>
+      {% for line in view.connections.lines %}
+        <div class="connection-row">
+          <span class="connection-status">{{ line.status }}</span>{{ line.text }}
+          <span class="connection-source">{{ line.source }} ({{ line.source_date }})</span>
+        </div>
+      {% endfor %}
+      {% for line in view.connections.availability %}
+        <div class="connection-availability">{{ line.text }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% for section in view.staff_context %}
+    <div class="staff-context">
+      <h2>{{ section.label }}</h2>
+      {% for line in section.lines %}
+        <div class="staff-context-row">
+          <div>{{ line.statement }}</div>
+          <div class="staff-context-status">{{ line.status }}</div>
+          <div class="staff-context-meta">{{ line.attribution }} · {{ line.timing }}</div>
+          <div class="staff-context-qualification">{{ line.qualification }}</div>
+        </div>
+      {% endfor %}
+    </div>
+  {% endfor %}
+
+  {% if view.household_projection %}
+    <div class="projection">
+      <h2>{{ view.household_projection.h2 }}</h2>
+      {% for line in view.household_projection.lines %}<div class="projection-line">{{ line.text }}</div>{% endfor %}
+    </div>
+  {% endif %}
+
+  {% for narrative in view.narratives %}
+    <div class="narrative">
+      <h2>Research narrative · {{ narrative.label }}</h2>
+      {% for line in narrative.lines %}<div class="quote">&ldquo;{{ line.text }}&rdquo;</div>{% endfor %}
+      <div class="meta-line">Condensed from the run's own words.</div>
+    </div>
+  {% endfor %}
+
+  {% if view.sources %}
+    <div class="sources">
+      <h2>Source register</h2>
+      <table class="source-table">
+        {% for source in view.sources %}
+          <tr><td class="source-group">
+            <div class="source-line"><a href="{{ source.url }}" rel="noreferrer">{{ source.marker }} {{ source.title }}</a></div>
+          </td></tr>
+        {% endfor %}
+      </table>
+    </div>
+  {% endif %}
+
+  {% if view.appendix %}
+    <div class="appendix{% if view.profiles|length > 1 %} appendix-new-page{% endif %}">
+      <h2>Slot inventory appendix</h2>
+      {% for item in view.appendix %}
+        <div class="inventory-group">
+          <div class="inventory-label">{{ item.label }}</div>
+          <table class="coverage-table">
+            <thead><tr><th>Family</th><th>Signal</th><th>State</th><th>Weight</th></tr></thead>
+            <tbody>
+              {% for segment in item.coverage.segments %}
+                <tr>
+                  <td>{{ segment.family_title }}</td>
+                  <td>{{ segment.label }} (<code>{{ segment.slot }}</code>)</td>
+                  <td>{{ segment.state_glyph }} {{ segment.state.value }}</td>
+                  <td>{{ segment.weight_str }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          <div class="coverage-note">{{ item.coverage.note_text }}</div>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+  </main>
+
+  <div class="footer-note">It grades and explains; it recommends nothing.</div>
+</body>
+</html>

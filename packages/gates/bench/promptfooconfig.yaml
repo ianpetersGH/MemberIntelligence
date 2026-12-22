@@ -1,0 +1,67 @@
+# The research bench (Functional §8, MVP step 9) — the operator's live harness.
+#
+# WHAT THIS IS. `promptfoo` fans the `12` research prompt across the routing chain on ~10
+# known member households and checks each result with THE PRODUCTION GATE'S OWN ASSERTION
+# FUNCTIONS, imported from `mip_gates.assertions` through `assert_shim.py`. Nothing is
+# restated here: "the bench assertions become the production research-review gate rather
+# than being written twice" (Functional §8, Architecture E.6).
+#
+# WHAT CI RUNS INSTEAD. CI has no node and spends no money, so the same assertions execute
+# there as a plain pytest run over the recorded golden fixtures:
+#
+#     uv run pytest packages/gates/tests/test_bench.py
+#
+# That is the regression half. This file is the live half, and it is the operator's to run.
+#
+# HOW THE OPERATOR RUNS IT (needs node + an OPENROUTER_API_KEY; MVP step 5 must have landed,
+# because `mip_research` owns the prompt this config renders):
+#
+#     export OPENROUTER_API_KEY=...
+#     export PROMPTFOO_PYTHON="$(cd ../../.. && uv run python -c 'import sys; print(sys.executable)')"
+#     cd packages/gates/bench
+#     npx promptfoo@latest eval -c promptfooconfig.yaml
+#     npx promptfoo@latest view
+#
+# PROMPTFOO_PYTHON must point at the workspace interpreter — the shim imports `mip_gates`,
+# and a system python has never heard of it.
+#
+# THE FIVE METRICS (Functional §8) come off the eval run per provider: refusal rate, claim
+# count, citation validity (sampled by hand — a URL that resolves AND supports the claim),
+# wrong-person rate, and cost + latency per run. The default chain is picked on these
+# results, not on preference.
+
+description: >-
+  Research-pass bench — the `12` §4 contract across the routing chain, checked by the
+  production research-review gate's own assertion library.
+
+# The routing chain from `12` §5, priority order. Kept in sync with the config routing
+# table by the operator; this file is the bench, not the source of truth for routing.
+providers:
+  - id: openrouter:anthropic/claude-sonnet-4
+    config:
+      temperature: 0
+  - id: openrouter:google/gemini-2.5-pro
+    config:
+      temperature: 0
+  - id: openrouter:x-ai/grok-4
+    config:
+      temperature: 0
+
+# `mip_research` owns prompt content (Architecture B.8). The bench renders it rather than
+# copying it — a copied prompt is a prompt that drifts.
+prompts:
+  - file://prompt.py:build_research_prompt
+
+# The bench households. `bench_cases.py` reads them from the operator's seed files so the
+# same ten households feed the bench and `mip seed --kind member` (MVP §5.2).
+tests: file://bench_cases.py:generate_bench_cases
+
+defaultTest:
+  assert:
+    # Layer 1: the frozen `12` §4 JSON Schema, straight out of `contracts`. No copy lives
+    # in this directory.
+    - type: is-json
+      value: file://../../contracts/src/mip_contracts/schemas/research_output.schema.json
+    # Layer 2: every hard reject, as the production gate itself evaluates them.
+    - type: python
+      value: file://assert_shim.py
