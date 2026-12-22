@@ -14,7 +14,8 @@ jobs:
       # CI=false: the database tests run in the job below, so they may skip here.
       - run: CI=false uv run pytest -n auto -m "not browser"
   postgres:
-    runs-on: ubuntu-latest
+    # 24.04 ships the Postgres 16 client tools; later images do not.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
